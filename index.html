@@ -835,7 +835,7 @@
           <div class="rounded-lg bg-card/85 border border-white/10 p-4 space-y-2 text-sm text-slate-300 leading-relaxed">
             <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberx">Start here</div>
             <p>
-              I reverse-engineer malicious Windows programs to find out what they do and how to detect them. My best-known work is a write-up on a wiper that overwrites a computer's disk partition table, and a free detection rule for it.
+              I reverse-engineer malicious Windows programs to find out what they do and how to detect them. My latest write-up dissects <strong>MedusaLocker ransomware</strong> (RSA+AES encryption, backup deletion, and network share spreading), alongside my earlier MBR/GPT wiper breakdown—both with free YARA detection rules.
             </p>
             <p class="text-xs text-slate-400">
               <span class="text-slate-200 font-semibold">Terms:</span> <em>Packer</em> = software that hides a program's real code (Themida, ElevenPack are commercial ones). <em>Unpacking</em> = recovering that hidden code. <em>Crackme</em> = a small puzzle program with a hidden password to find. <em>IAT</em> = the table of Windows functions a program uses. <em>YARA</em> = a pattern-matching rule format used to detect malware.
@@ -929,7 +929,7 @@
             <div id="term-collapsible" class="hidden border-t border-white/10">
               <div id="term-output" class="p-4 font-mono text-xs space-y-1.5 h-52 overflow-y-auto leading-relaxed bg-[#07090e]/80">
                 <div class="text-slate-500">[0.0000] kernel: ring0 analysis lab initialized (x86_64)</div>
-                <div class="text-cyanx">[0.0142] sync: connected to github.com/OmarRing0/WriteUps (16 repositories)</div>
+                <div class="text-cyanx">[0.0142] sync: connected to github.com/OmarRing0/WriteUps (17 repositories)</div>
                 <div class="text-slate-300 pt-1">
                   Type <span class="text-cyanx font-bold">help</span> or click a chip below. Use <span class="text-cyanx font-bold">Tab</span> to autocomplete &amp; <span class="text-cyanx font-bold">Up/Down</span> for history.
                 </div>
@@ -940,6 +940,7 @@
                 <button type="button" onclick="execCmd('help')" class="px-2 py-0.5 rounded bg-card hover:bg-cyanx/15 border border-white/10 hover:border-cyanx text-cyanx transition-colors">help</button>
                 <button type="button" onclick="execCmd('whoami')" class="px-2 py-0.5 rounded bg-card hover:bg-cyanx/15 border border-white/10 hover:border-cyanx text-slate-200 transition-colors">whoami</button>
                 <button type="button" onclick="execCmd('ls')" class="px-2 py-0.5 rounded bg-card hover:bg-cyanx/15 border border-white/10 hover:border-cyanx text-slate-200 transition-colors">ls</button>
+                <button type="button" onclick="execCmd('open medusa')" class="px-2 py-0.5 rounded bg-card hover:bg-rose-500/15 border border-white/10 hover:border-rose-400 text-rose-300 transition-colors">open medusa</button>
                 <button type="button" onclick="execCmd('open smokeloader')" class="px-2 py-0.5 rounded bg-card hover:bg-crimson/15 border border-white/10 hover:border-crimson text-crimson transition-colors">open smokeloader</button>
                 <button type="button" onclick="execCmd('open deo')" class="px-2 py-0.5 rounded bg-card hover:bg-cyanx/15 border border-white/10 hover:border-cyanx text-cyanx transition-colors">open deo</button>
                 <button type="button" onclick="execCmd('systorch')" class="px-2 py-0.5 rounded bg-card hover:bg-cyanx/15 border border-white/10 hover:border-cyanx text-cyanx transition-colors">systorch</button>
@@ -993,6 +994,14 @@
         <div class="flex flex-wrap gap-2 font-mono text-xs font-bold" role="tablist" aria-label="Filter Malware Reports">
           <button
             type="button"
+            onclick="filterMalware('latest')"
+            id="mw-filter-latest"
+            class="px-3.5 py-2 rounded-lg bg-crimson text-white transition-colors"
+          >
+            Most Recent
+          </button>
+          <button
+            type="button"
             onclick="filterMalware('all')"
             id="mw-filter-all"
             class="px-3.5 py-2 rounded-lg bg-card border border-white/10 text-slate-300 hover:border-cyanx transition-colors"
@@ -1005,7 +1014,7 @@
             id="mw-filter-published"
             class="px-3.5 py-2 rounded-lg bg-card border border-white/10 text-slate-300 hover:border-cyanx transition-colors"
           >
-            Published (1)
+            Published (2)
           </button>
           <button
             type="button"
@@ -1013,23 +1022,23 @@
             id="mw-filter-pipeline"
             class="px-3.5 py-2 rounded-lg bg-card border border-white/10 text-slate-300 hover:border-amberx transition-colors"
           >
-            Active Queue (7)
+            Active Queue (6)
           </button>
         </div>
       </div>
 
-      <!-- Behavior-Driven File Look Archetype Selector Strip (Defaults to Eraser / Wiper) -->
+      <!-- Behavior-Driven File Look Archetype Selector Strip (Automatically highlights most recent write-up) -->
       <div class="rounded-xl bg-card/90 backdrop-blur-sm border border-white/10 p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
           <span class="font-extrabold text-slate-200 uppercase tracking-wider">Filter by Payload Behavior &amp; File Look:</span>
-          <span id="file-look-active-label" class="text-cyanx">FILE LOOK: ERASER / WIPER (SCORCHED HAZARD MANILA)</span>
+          <span id="file-look-active-label" class="text-cyanx">MOST RECENT (2026-12-17) // RANSOMWARE — MEDUSALOCKER</span>
         </div>
         <div class="flex flex-wrap gap-2 font-mono text-[11px] font-bold">
-          <button type="button" onclick="filterMalware('wiper')" id="mw-filter-wiper" class="px-3 py-1.5 rounded-lg bg-[#1b120e] border border-red-500/45 text-red-300 hover:border-red-400 transition-colors inline-flex items-center gap-1.5 ring-2 ring-white/80 scale-[1.02]">
-            <span class="w-2 h-2 rounded-full bg-amberx"></span> Eraser / Wiper
-          </button>
-          <button type="button" onclick="filterMalware('ransomware')" id="mw-filter-ransomware" class="px-3 py-1.5 rounded-lg bg-[#210d17] border border-rose-500/45 text-rose-300 hover:border-rose-400 transition-colors inline-flex items-center gap-1.5">
+          <button type="button" onclick="filterMalware('ransomware')" id="mw-filter-ransomware" class="px-3 py-1.5 rounded-lg bg-[#210d17] border border-rose-500/45 text-rose-300 hover:border-rose-400 transition-colors inline-flex items-center gap-1.5 ring-2 ring-white/80 scale-[1.02]">
             <span class="w-2 h-2 rounded-full bg-rose-500"></span> Ransomware
+          </button>
+          <button type="button" onclick="filterMalware('wiper')" id="mw-filter-wiper" class="px-3 py-1.5 rounded-lg bg-[#1b120e] border border-red-500/45 text-red-300 hover:border-red-400 transition-colors inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amberx"></span> Eraser / Wiper
           </button>
           <button type="button" onclick="filterMalware('trojan')" id="mw-filter-trojan" class="px-3 py-1.5 rounded-lg bg-[#0d1826] border border-sky-500/45 text-sky-300 hover:border-sky-400 transition-colors inline-flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-sky-400"></span> Trojan / RAT
@@ -1065,12 +1074,58 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 font-mono">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono">
+          <!-- T1486 -->
+          <button
+            type="button"
+            onclick="jumpToCaseCard('case-02-rsm')"
+            onmouseenter="previewMitreCell('T1486 · RSA+AES File & Network Share Encryption → CASE 02-RSM-0002 (MedusaLocker)')"
+            onmouseleave="resetMitrePreview()"
+            class="group text-left p-3.5 rounded-lg bg-gradient-to-br from-rose-500/25 via-[#0b0e14] to-[#07090e] border border-rose-500/55 hover:border-rose-400 hover:shadow-[0_0_22px_rgba(244,63,94,0.32)] hover:-translate-y-0.5 transition-all"
+          >
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span>EXTORTION</span>
+              <span class="px-1.5 py-0.2 rounded bg-rose-500/25 text-rose-300 font-bold">HEAT 100%</span>
+            </div>
+            <div class="text-sm font-extrabold text-white group-hover:text-rose-300 mt-1 transition-colors">T1486</div>
+            <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Data Encrypted Impact</div>
+            <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
+              <div class="h-full bg-rose-500 w-full"></div>
+            </div>
+            <div class="mt-2 text-[10px] text-rose-300/90 group-hover:text-white flex items-center justify-between">
+              <span>CASE 02-RSM-0002 (NEW)</span>
+              <span>↘</span>
+            </div>
+          </button>
+
+          <!-- T1490 -->
+          <button
+            type="button"
+            onclick="jumpToCaseCard('case-02-rsm')"
+            onmouseenter="previewMitreCell('T1490 · vssadmin / bcdedit / wbadmin / wmic Backup Wipe → CASE 02-RSM-0002 (MedusaLocker)')"
+            onmouseleave="resetMitrePreview()"
+            class="group text-left p-3.5 rounded-lg bg-gradient-to-br from-amberx/20 via-[#0b0e14] to-[#07090e] border border-amberx/45 hover:border-amberx hover:shadow-[0_0_22px_rgba(255,184,0,0.28)] hover:-translate-y-0.5 transition-all"
+          >
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span>IMPACT</span>
+              <span class="px-1.5 py-0.2 rounded bg-amberx/20 text-amberx font-bold">HEAT 96%</span>
+            </div>
+            <div class="text-sm font-extrabold text-white group-hover:text-amberx mt-1 transition-colors">T1490</div>
+            <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Inhibit System Recovery</div>
+            <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
+              <div class="h-full bg-amberx w-[96%]"></div>
+            </div>
+            <div class="mt-2 text-[10px] text-amberx/90 group-hover:text-white flex items-center justify-between">
+              <span>CASE 02-RSM-0002 (NEW)</span>
+              <span>↘</span>
+            </div>
+          </button>
+
           <!-- T1548.002 -->
           <button
             type="button"
-            onclick="jumpToCaseCard('case-01-uac')"
-            onmouseenter="previewMitreCell('T1548.002 · COM Elevation Moniker UAC Bypass → CASE 01-UAC-0001 (Eraser)')"
+            onclick="jumpToCaseCard('case-02-rsm', 'published')"
+            onmouseenter="previewMitreCell('T1548.002 · COM Elevation Moniker UAC Bypass → MedusaLocker & SmokeLoader (2 Cases)')"
             onmouseleave="resetMitrePreview()"
             class="group text-left p-3.5 rounded-lg bg-gradient-to-br from-crimson/20 via-[#0b0e14] to-[#07090e] border border-crimson/45 hover:border-crimson hover:shadow-[0_0_22px_rgba(255,42,85,0.28)] hover:-translate-y-0.5 transition-all"
           >
@@ -1081,10 +1136,10 @@
             <div class="text-sm font-extrabold text-white group-hover:text-crimson mt-1 transition-colors">T1548.002</div>
             <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Bypass UAC Moniker</div>
             <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
-              <div class="h-full bg-crimson w-[96%]"></div>
+              <div class="h-full bg-crimson w-[98%]"></div>
             </div>
             <div class="mt-2 text-[10px] text-crimson/90 group-hover:text-white flex items-center justify-between">
-              <span>CASE 01-UAC-0001</span>
+              <span>2 PUBLISHED CASES</span>
               <span>↘</span>
             </div>
           </button>
@@ -1099,38 +1154,15 @@
           >
             <div class="flex items-center justify-between text-[10px] text-slate-400">
               <span>IMPACT</span>
-              <span class="px-1.5 py-0.2 rounded bg-crimson/25 text-crimson font-bold">HEAT 100%</span>
+              <span class="px-1.5 py-0.2 rounded bg-crimson/25 text-crimson font-bold">HEAT 95%</span>
             </div>
             <div class="text-sm font-extrabold text-white group-hover:text-crimson mt-1 transition-colors">T1561.002</div>
             <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Disk Structure Wipe</div>
             <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
-              <div class="h-full bg-crimson w-full"></div>
+              <div class="h-full bg-crimson w-[95%]"></div>
             </div>
             <div class="mt-2 text-[10px] text-crimson/90 group-hover:text-white flex items-center justify-between">
               <span>CASE 01-UAC-0001</span>
-              <span>↘</span>
-            </div>
-          </button>
-
-          <!-- T1486 -->
-          <button
-            type="button"
-            onclick="jumpToCaseCard('case-02-rsm')"
-            onmouseenter="previewMitreCell('T1486 · Hybrid RSA+ChaCha20 File Encryption → CASE 02-RSM-0002 (Ransomware)')"
-            onmouseleave="resetMitrePreview()"
-            class="group text-left p-3.5 rounded-lg bg-gradient-to-br from-rose-500/20 via-[#0b0e14] to-[#07090e] border border-rose-500/45 hover:border-rose-400 hover:shadow-[0_0_22px_rgba(244,63,94,0.28)] hover:-translate-y-0.5 transition-all"
-          >
-            <div class="flex items-center justify-between text-[10px] text-slate-400">
-              <span>EXTORTION</span>
-              <span class="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 font-bold">HEAT 94%</span>
-            </div>
-            <div class="text-sm font-extrabold text-white group-hover:text-rose-300 mt-1 transition-colors">T1486</div>
-            <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Data Encrypted Impact</div>
-            <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
-              <div class="h-full bg-rose-500 w-[94%]"></div>
-            </div>
-            <div class="mt-2 text-[10px] text-rose-300/90 group-hover:text-white flex items-center justify-between">
-              <span>CASE 02-RSM-0002</span>
               <span>↘</span>
             </div>
           </button>
@@ -1183,178 +1215,483 @@
         </div>
       </div>
 
-      <!-- Malware Report Cards (Dynamic Visual Look Per Payload Behavior) -->
+      <!-- Malware Report Cards (Dynamic Visual Look Per Payload Behavior, Sorted by Most Recent) -->
       <div class="space-y-8">
 
-        <!-- =============================================================== -->
-        <!-- TYPE 01 (DEFAULT VISIBLE): ERASER / WIPER — UACModuleSmokeLoader -->
-        <!-- =============================================================== -->
-        <article id="case-01-uac" data-mw-category="published" data-mw-type="wiper" class="dossier-jacket file-look-wiper rounded-xl border overflow-hidden">
-          <div class="file-stripe"></div>
+        <!-- Featured Published Reports Stack (Ordered Newest-First by data-date) -->
+        <div id="featured-malware-stack" class="space-y-8">
 
-          <!-- Dossier Folder Classification Tab Bar -->
-          <div class="dossier-tab px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-extrabold tracking-wider">
-            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-              <span class="px-2 py-0.5 rounded bg-[#181510] text-[#efe9dc]">CASE 01-UAC-0001</span>
-              <span class="px-2 py-0.5 rounded bg-[#b91c1c] text-white">TYPE // ERASER · WIPER</span>
-              <span class="text-[#7f1d1d]">CLASSIFIED // TLP:WHITE</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-[#292524]">
-              <span>FILED: 2026-12-15</span>
-              <span class="px-2 py-0.5 rounded bg-[#0e7490]/15 border border-[#0e7490]/50 text-[#0e7490]">STATUS: UNPACKED</span>
-            </div>
-          </div>
+          <!-- =============================================================== -->
+          <!-- LATEST (2026-12-17): RANSOMWARE — MedusaLocker                  -->
+          <!-- =============================================================== -->
+          <article id="case-02-rsm" data-mw-category="published" data-mw-type="ransomware" data-date="2026-12-17" class="dossier-jacket file-look-ransomware rounded-xl border overflow-hidden">
+            <div class="file-stripe"></div>
 
-          <div class="p-5 sm:p-7 lg:p-8">
-            <!-- Off-White / Manila Archival Dossier Sheet -->
-            <div class="dossier-sheet rounded-lg p-6 sm:p-8 relative overflow-hidden">
-              <!-- Rotated Status Rubber Stamp -->
-              <div class="intel-stamp stamp-neutralized top-5 right-5 sm:top-6 sm:right-7 text-xs sm:text-sm" aria-label="Status: Neutralized">
-                <div>NEUTRALIZED</div>
-                <div class="text-[8px] tracking-widest text-center opacity-85">YARA ACTIVE</div>
+            <!-- Dossier Folder Classification Tab Bar -->
+            <div class="dossier-tab px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-extrabold tracking-wider">
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <span class="px-2 py-0.5 rounded bg-[#4c0519] text-[#ffe4e6]">CASE 02-RSM-0002</span>
+                <span class="px-2 py-0.5 rounded bg-[#9f1239] text-white">TYPE // RANSOMWARE</span>
+                <span class="px-2 py-0.5 rounded bg-[#b45309] text-white">LATEST</span>
+                <span class="text-[#881337]">CLASSIFIED // TLP:WHITE</span>
               </div>
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-[#3b0a1c]">
+                <span>FILED: 2026-12-17</span>
+                <span class="px-2 py-0.5 rounded bg-[#9f1239]/15 border border-[#9f1239]/45 text-[#9f1239]">STATUS: ANALYZED</span>
+              </div>
+            </div>
 
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left Side: Technical Breakdown (7 cols) -->
-                <div class="lg:col-span-7 space-y-5">
-                  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold pr-28 sm:pr-36">
-                    <span class="px-2.5 py-0.5 rounded bg-[#15803d]/15 border border-[#15803d]/45 text-[#14532d]">UNPACKED // ANALYZED</span>
-                    <span class="px-2.5 py-0.5 rounded bg-[#b91c1c]/12 border border-[#b91c1c]/45 text-[#991b1b]">THEMIDA / WINLICENSE</span>
-                    <span class="px-2.5 py-0.5 rounded bg-[#0e7490]/12 border border-[#0e7490]/45 text-[#155e75]">MITRE T1548.002</span>
-                    <span class="px-2.5 py-0.5 rounded bg-[#b45309]/12 border border-[#b45309]/45 text-[#92400e]">MITRE T1561.002</span>
-                  </div>
-
-                  <h3 class="font-mono text-xl sm:text-2xl font-extrabold text-[#0f172a] leading-snug">
-                    UACModuleSmokeLoader — Themida-Packed MBR/GPT Wiper
-                  </h3>
-
-                  <ul class="space-y-3 text-[#1e293b] text-sm sm:text-base leading-relaxed">
-                    <li class="flex items-start gap-3">
-                      <span class="font-mono text-[#b91c1c] font-extrabold mt-0.5">01.</span>
-                      <span>
-                        Unpacked a 2.05 MB <strong class="text-[#0f172a]">Themida / WinLicense</strong> binary (<code class="font-mono text-xs text-[#0e7490] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">7.95 entropy</code>) via <strong class="text-[#0f172a]">PE-sieve</strong> memory diffing after debugger exception loops stalled for 30 minutes.
-                      </span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                      <span class="font-mono text-[#92400e] font-extrabold mt-0.5">02.</span>
-                      <span>
-                        Reversed <code class="font-mono text-xs text-[#92400e] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">APIresolve</code> dynamic hashing, PEB <code class="font-mono text-xs text-[#0e7490] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">explorer.exe</code> spoofing, and COM Elevation Moniker (<code class="font-mono text-xs text-[#991b1b] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">Elevation:Administrator!new:</code>) silent UAC bypass.
-                      </span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                      <span class="font-mono text-[#0e7490] font-extrabold mt-0.5">03.</span>
-                      <span>
-                        Confirmed raw <code class="font-mono text-xs text-[#0e7490] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">\\.\PHYSICALDRIVE0</code> Sector 0 overwrite targeting MBR and GPT (<code class="font-mono text-xs text-[#92400e] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">EFI PART</code>) partition tables, followed by <code class="font-mono text-xs text-[#991b1b] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">SeShutdownPrivilege</code> forced reboot.
-                      </span>
-                    </li>
-                  </ul>
-
-                  <!-- Secondary Internal Lab Note with Redaction Bar (Hashes/IOCs below remain 100% unredacted) -->
-                  <div class="font-mono text-[11px] text-[#475569] pt-1">
-                    <span class="font-bold text-[#334155]">INTERNAL LAB NOTE:</span>
-                    VM snapshot <span class="redacted-bar" title="Secondary internal note">WIN10-X64-ISO-04</span> · Detonation operator: <span class="redacted-bar" title="Secondary internal note">RING0-LOCAL</span>
-                  </div>
-
-                  <div class="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs font-bold">
-                    <button
-                      type="button"
-                      onclick="openReportModal('SmokeLoader-UACModule-Analysis', 'UACModuleSmokeLoader — Themida-Packed MBR/GPT Wiper')"
-                      class="px-5 py-3 rounded-lg bg-[#b91c1c] hover:bg-[#991b1b] text-white tracking-wider transition-colors shadow-md"
-                    >
-                      READ WRITEUP
-                    </button>
-                    <button
-                      type="button"
-                      id="toggle-yara-btn"
-                      onclick="toggleYaraDrawer()"
-                      class="px-5 py-3 rounded-lg bg-[#181510] hover:bg-[#292524] border border-[#181510] text-[#fbbf24] tracking-wider transition-colors"
-                    >
-                      VIEW YARA RULE
-                    </button>
-                    <a
-                      href="https://github.com/OmarRing0/WriteUps/tree/main/SmokeLoader-UACModule-Analysis"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="px-5 py-3 rounded-lg bg-[#e2d9c5] hover:bg-[#d5cab2] border border-[#b5a78c] text-[#0f172a] tracking-wider transition-colors"
-                    >
-                      GITHUB SOURCE ↗
-                    </a>
-                  </div>
+            <div class="p-5 sm:p-7 lg:p-8">
+              <div class="dossier-sheet rounded-lg p-6 sm:p-8 relative overflow-hidden">
+                <!-- Rotated Status Rubber Stamp -->
+                <div class="intel-stamp stamp-ransomware top-5 right-5 sm:top-6 sm:right-7 text-xs sm:text-sm" aria-label="Status: Neutralized">
+                  <div>NEUTRALIZED</div>
+                  <div class="text-[8px] tracking-widest text-center opacity-85">YARA ACTIVE</div>
                 </div>
 
-                <!-- Right Side: Heavy Eraser Specimen Viewport + Sample Telemetry & IOCs (5 cols) -->
-                <div class="lg:col-span-5 space-y-4">
-                  <!-- Heavy Eraser / Wiper Specimen Art Viewport -->
-                  <div class="specimen-bay rounded-lg h-48 sm:h-52">
-                    <canvas class="virus-specimen-canvas relative z-[2] w-full h-full block" data-virus-type="wiper"></canvas>
-                    <div class="absolute top-2.5 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[10px] font-bold tracking-wider pointer-events-none">
-                      <span class="px-2 py-0.5 rounded bg-black/75 border border-crimson/50 text-crimson">SPECIMEN // SECTOR-0 ANNIHILATOR</span>
-                      <span class="text-amberx/90">ENTROPY 7.95</span>
-                    </div>
-                    <div class="absolute bottom-2 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[9px] text-slate-400 pointer-events-none">
-                      <span>TARGET: \\.\PHYSICALDRIVE0</span>
-                      <span class="text-cyanx/80">MBR / GPT WIPE</span>
-                    </div>
-                  </div>
-
-                  <div class="dossier-sheet-sub rounded-lg p-5 sm:p-6 space-y-4">
-                    <div class="flex items-center justify-between border-b border-[#bfb399] pb-3">
-                      <span class="font-mono text-xs font-extrabold text-[#0f172a] uppercase tracking-wider">
-                        Sample Telemetry &amp; IOCs
-                      </span>
-                      <span class="font-mono text-[11px] font-bold text-[#57534e]">MalwareBazaar</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <!-- Left Side: Technical Breakdown (7 cols) -->
+                  <div class="lg:col-span-7 space-y-5">
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold pr-28 sm:pr-36">
+                      <span class="px-2.5 py-0.5 rounded bg-[#15803d]/15 border border-[#15803d]/45 text-[#14532d]">UNPACKED // STATIC RE</span>
+                      <span class="px-2.5 py-0.5 rounded bg-[#9f1239]/15 border border-[#9f1239]/45 text-[#881337]">MITRE T1486</span>
+                      <span class="px-2.5 py-0.5 rounded bg-[#b45309]/15 border border-[#b45309]/45 text-[#92400e]">MITRE T1490</span>
+                      <span class="px-2.5 py-0.5 rounded bg-[#0e7490]/12 border border-[#0e7490]/45 text-[#155e75]">MITRE T1548.002</span>
                     </div>
 
-                    <dl class="space-y-3 font-mono text-xs">
-                      <div>
-                        <dt class="text-[#57534e] text-[11px] font-bold">SHA-256</dt>
-                        <dd class="text-[#0f172a] font-semibold break-all mt-0.5 select-all">
-                          0b69da8d6c9a856b5180da500f2f2aa96b167716950b587077d6d751f776566d
-                        </dd>
-                      </div>
-                      <div class="grid grid-cols-2 gap-3 pt-1">
-                        <div>
-                          <dt class="text-[#57534e] text-[11px] font-bold">Signature</dt>
-                          <dd class="text-[#b91c1c] font-extrabold mt-0.5">UACModuleSmokeLoader</dd>
-                        </div>
-                        <div>
-                          <dt class="text-[#57534e] text-[11px] font-bold">ImpHash</dt>
-                          <dd class="text-[#92400e] font-bold mt-0.5 truncate select-all" title="2eabe9054cad5152567f0699947a2c5b">2eabe9054cad...</dd>
-                        </div>
-                      </div>
-                      <div>
-                        <dt class="text-[#57534e] text-[11px] font-bold">Target Device</dt>
-                        <dd class="text-[#0e7490] font-bold mt-0.5 select-all">\\.\PHYSICALDRIVE0 (Sector 0)</dd>
-                      </div>
-                    </dl>
+                    <h3 class="font-mono text-xl sm:text-2xl font-extrabold text-[#1f0912] leading-snug">
+                      MedusaLocker Ransomware — Static Analysis &amp; IOCs
+                    </h3>
 
-                    <div class="pt-2 border-t border-[#bfb399]">
+                    <ul class="space-y-3 text-[#31101d] text-sm sm:text-base leading-relaxed">
+                      <li class="flex items-start gap-3">
+                        <span class="font-mono text-[#9f1239] font-extrabold mt-0.5">01.</span>
+                        <span>
+                          Statically analyzed an unpacked PE in <strong class="text-[#1f0912]">Ghidra</strong>: guards single-instance execution via mutex <code class="font-mono text-xs text-[#881337] bg-[#ead3da] px-1.5 py-0.5 rounded border border-[#cfaab5] break-all">{8761ABBD-...-A76179687C63}</code>, elevates via <code class="font-mono text-xs text-[#9f1239] bg-[#ead3da] px-1.5 py-0.5 rounded border border-[#cfaab5]">Elevation:Administrator!new:</code> (<code class="font-mono text-xs">CoGetObject</code>), disables UAC (<code class="font-mono text-xs">EnableLUA = 0</code>), and marks <code class="font-mono text-xs text-[#0e7490] bg-[#ead3da] px-1.5 py-0.5 rounded border border-[#cfaab5]">HKCU\SOFTWARE\MDSLK</code>.
+                        </span>
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <span class="font-mono text-[#92400e] font-extrabold mt-0.5">02.</span>
+                        <span>
+                          Kills <strong>22+ Windows services</strong> (SQL Server, Sybase, Symantec, Qihoo 360, QuickBooks, VMware, Tomcat) and runs Toolhelp <code class="font-mono text-xs text-[#9f1239] bg-[#ead3da] px-1.5 py-0.5 rounded border border-[#cfaab5]">TerminateAllprocess</code> on 28 executables to release locked handles (<code class="font-mono text-xs">.mdf</code>, <code class="font-mono text-xs">.qbw</code>, <code class="font-mono text-xs">.vmdk</code>) before encryption.
+                        </span>
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <span class="font-mono text-[#0e7490] font-extrabold mt-0.5">03.</span>
+                        <span>
+                          Purges backups via <code class="font-mono text-xs text-[#881337] bg-[#ead3da] px-1.5 py-0.5 rounded border border-[#cfaab5]">vssadmin</code>, <code class="font-mono text-xs">bcdedit</code>, <code class="font-mono text-xs">wbadmin</code>, <code class="font-mono text-xs">wmic SHADOWCOPY</code>, and <code class="font-mono text-xs">EmptyRecycleBin</code>; toggles <code class="font-mono text-xs">EnableLinkedConnections</code>; enumerates local drives (<code class="font-mono text-xs">FindFirstVolumeW</code>) and network shares (<code class="font-mono text-xs">ScanSubnetAndEnumShare</code>) to run <code class="font-mono text-xs">EncryptFiles</code> (RSA+AES).
+                        </span>
+                      </li>
+                    </ul>
+
+                    <!-- Secondary Internal Lab Note with Redaction Bar -->
+                    <div class="font-mono text-[11px] text-[#5c2336] pt-1">
+                      <span class="font-bold text-[#3b0a1c]">LAB NOTE:</span>
+                      Matches Talos MedusaLocker GUID · Static Ghidra string offset <span class="redacted-bar" title="Onion string address">0x00496e20</span>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs font-bold">
                       <button
                         type="button"
-                        id="copy-yara-btn"
-                        onclick="copyYaraRule(this)"
-                        class="w-full px-4 py-2.5 rounded-lg bg-[#181510] hover:bg-[#292524] text-[#fbbf24] font-mono text-xs font-bold tracking-wider transition-colors"
+                        onclick="openReportModal('Medusa-Ransomware-Analysis', 'MedusaLocker Ransomware — Static Analysis & IOCs')"
+                        class="px-5 py-3 rounded-lg bg-[#9f1239] hover:bg-[#881337] text-white tracking-wider transition-colors shadow-md"
                       >
-                        [ COPY YARA RULE ]
+                        READ WRITEUP
                       </button>
+                      <button
+                        type="button"
+                        id="toggle-yara-medusa-btn"
+                        onclick="toggleMedusaYaraDrawer()"
+                        class="px-5 py-3 rounded-lg bg-[#2b0a17] hover:bg-[#4c0519] border border-[#2b0a17] text-[#fbbf24] tracking-wider transition-colors"
+                      >
+                        VIEW YARA RULE
+                      </button>
+                      <button
+                        type="button"
+                        id="toggle-ransom-note-btn"
+                        onclick="toggleRansomNoteDrawer()"
+                        class="px-5 py-3 rounded-lg bg-[#f4e7eb] hover:bg-[#ead3da] border border-[#9f1239]/60 text-[#881337] tracking-wider transition-colors"
+                      >
+                        VIEW RANSOM NOTE
+                      </button>
+                      <a
+                        href="https://github.com/OmarRing0/WriteUps/tree/main/Medusa-Ransomware-Analysis"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-5 py-3 rounded-lg bg-[#ead3da] hover:bg-[#dec0c9] border border-[#cfaab5] text-[#1f0912] tracking-wider transition-colors"
+                      >
+                        GITHUB SOURCE ↗
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Right Side: Heavy Ransomware Specimen Viewport + Sample Telemetry & IOCs (5 cols) -->
+                  <div class="lg:col-span-5 space-y-4">
+                    <!-- Heavy Ransomware Specimen Art Viewport -->
+                    <div class="specimen-bay rounded-lg h-48 sm:h-52">
+                      <canvas class="virus-specimen-canvas relative z-[2] w-full h-full block" data-virus-type="ransomware"></canvas>
+                      <div class="absolute top-2.5 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[10px] font-bold tracking-wider pointer-events-none">
+                        <span class="px-2 py-0.5 rounded bg-black/75 border border-rose-500/50 text-rose-400">SPECIMEN // MEDUSALOCKER</span>
+                        <span class="text-amber-300/90">UNPACKED PE</span>
+                      </div>
+                      <div class="absolute bottom-2 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[9px] text-rose-300/85 pointer-events-none">
+                        <span>MUTEX: {8761ABBD-7F85-...}</span>
+                        <span class="text-amber-300/85">RSA+AES // MDSLK</span>
+                      </div>
+                    </div>
+
+                    <div class="dossier-sheet-sub rounded-lg p-5 sm:p-6 space-y-4" style="background-color:#ebd6dc;border-color:#cfaab5;">
+                      <div class="flex items-center justify-between border-b border-[#cfaab5] pb-3">
+                        <span class="font-mono text-xs font-extrabold text-[#1f0912] uppercase tracking-wider">
+                          Sample Telemetry &amp; IOCs
+                        </span>
+                        <span class="font-mono text-[11px] font-bold text-[#6b2137]">MedusaLocker</span>
+                      </div>
+
+                      <dl class="space-y-2.5 font-mono text-xs">
+                        <div>
+                          <dt class="text-[#6b2137] text-[10px] font-bold uppercase">Mutex GUID</dt>
+                          <dd class="text-[#1f0912] font-semibold break-all mt-0.5 select-all">
+                            {8761ABBD-7F85-42EE-B272-A76179687C63}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt class="text-[#6b2137] text-[10px] font-bold uppercase">Onion Site (0x00496e20)</dt>
+                          <dd class="text-[#9f1239] font-extrabold break-all mt-0.5 select-all">
+                            http://gvlay6u4g53rxdi5.onion/
+                          </dd>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+                          <div>
+                            <dt class="text-[#6b2137] text-[10px] font-bold uppercase">Marker Registry</dt>
+                            <dd class="text-[#0e7490] font-bold mt-0.5 break-all select-all">HKCU\SOFTWARE\MDSLK (Self)</dd>
+                          </div>
+                          <div>
+                            <dt class="text-[#6b2137] text-[10px] font-bold uppercase">UAC Tampering</dt>
+                            <dd class="text-[#92400e] font-bold mt-0.5 select-all">EnableLUA = 0</dd>
+                          </div>
+                        </div>
+                        <div>
+                          <dt class="text-[#6b2137] text-[10px] font-bold uppercase">Extortion Emails</dt>
+                          <dd class="text-[#1f0912] font-semibold break-all mt-0.5 select-all">
+                            unlockmeplease@protonmail.com<br />unlockmeplease@airmail.cc
+                          </dd>
+                        </div>
+                      </dl>
+
+                      <div class="pt-2 border-t border-[#cfaab5] grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          id="copy-yara-medusa-btn"
+                          onclick="copyYaraRule(this, 'yara-rule-medusa-raw', 'MedusaLocker_Ransomware_Static')"
+                          class="w-full px-3 py-2.5 rounded-lg bg-[#2b0a17] hover:bg-[#4c0519] text-[#fbbf24] font-mono text-[11px] font-bold tracking-wider transition-colors"
+                        >
+                          [ COPY YARA ]
+                        </button>
+                        <button
+                          type="button"
+                          onclick="copyTextFromTextarea('ransom-note-raw', 'RANSOM NOTE', this)"
+                          class="w-full px-3 py-2.5 rounded-lg bg-[#9f1239] hover:bg-[#881337] text-white font-mono text-[11px] font-bold tracking-wider transition-colors"
+                        >
+                          [ COPY NOTE ]
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Collapsible Inline YARA Rule Drawer (Unredacted & Copyable) -->
-              <div id="yara-drawer" class="hidden mt-6 rounded-xl bg-[#07090e] border border-[#181510] overflow-hidden">
-                <div class="px-4 py-2.5 bg-panel border-b border-white/10 flex items-center justify-between font-mono text-xs">
-                  <span class="text-amberx font-bold">UACModuleSmokeLoader_Themida_MBR_GPT_Wiper.yar</span>
-                  <button
-                    type="button"
-                    onclick="copyYaraRule(this)"
-                    class="px-3 py-1 rounded bg-amberx/15 hover:bg-amberx/25 border border-amberx/50 text-amberx font-bold transition-colors"
-                  >
-                    COPY RULE
-                  </button>
+                <!-- Collapsible Inline YARA Rule Drawer (MedusaLocker) -->
+                <div id="yara-drawer-medusa" class="hidden mt-6 rounded-xl bg-[#07090e] border border-[#4c0519] overflow-hidden">
+                  <div class="px-4 py-2.5 bg-panel border-b border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                    <span class="text-rose-400 font-bold">MedusaLocker_Ransomware_Static.yar</span>
+                    <button
+                      type="button"
+                      onclick="copyYaraRule(this, 'yara-rule-medusa-raw', 'MedusaLocker_Ransomware_Static')"
+                      class="px-3 py-1 rounded bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/50 text-rose-300 font-bold transition-colors"
+                    >
+                      COPY RULE
+                    </button>
+                  </div>
+                  <pre class="p-4 font-mono text-xs text-slate-200 overflow-x-auto leading-relaxed">rule MedusaLocker_Ransomware_Static {
+    meta:
+        description = "Detects MedusaLocker ransomware based on extracted strings and IOCs"
+        author = "Omar"
+        date = "2026-12-17"
+    strings:
+        $mutex = "{8761ABBD-7F85-42EE-B272-A76179687C63}" wide ascii
+        $reg_key = "SOFTWARE\\MDSLK" wide ascii
+        $reg_val = "Self" wide ascii
+        $priv_admin = "[LOCKER] Priv: ADMIN" wide ascii
+        $priv_user = "[LOCKER] Priv: USER" wide ascii
+        $uac_bypass = "Elevation:Administrator!new:" wide ascii
+        $onion = "gvlay6u4g53rxdi5.onion" wide ascii
+        $email1 = "unlockmeplease@protonmail.com" wide ascii
+        $email2 = "unlockmeplease@airmail.cc" wide ascii
+        $note_id = "{{IDENTIFIER}}" ascii
+    condition:
+        uint16(0) == 0x5A4D and (
+            $reg_key or
+            ($priv_admin and $priv_user) or
+            $onion or
+            3 of ($mutex, $reg_val, $uac_bypass, $email1, $email2, $note_id)
+        )
+}</pre>
                 </div>
-                <pre class="p-4 font-mono text-xs text-slate-200 overflow-x-auto leading-relaxed">rule UACModuleSmokeLoader_Themida_MBR_GPT_Wiper {
+
+                <!-- Collapsible Inline Ransom Note Drawer (MedusaLocker) -->
+                <div id="ransom-note-drawer" class="hidden mt-4 rounded-xl bg-[#07090e] border border-[#9f1239]/60 overflow-hidden">
+                  <div class="px-4 py-2.5 bg-[#1b0b12] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                    <span class="text-amberx font-bold">EXTRACTED_RANSOM_NOTE.txt</span>
+                    <button
+                      type="button"
+                      onclick="copyTextFromTextarea('ransom-note-raw', 'RANSOM NOTE', this)"
+                      class="px-3 py-1 rounded bg-amberx/15 hover:bg-amberx/25 border border-amberx/50 text-amberx font-bold transition-colors"
+                    >
+                      COPY NOTE
+                    </button>
+                  </div>
+                  <pre class="p-4 font-mono text-xs text-rose-100/90 overflow-x-auto leading-relaxed whitespace-pre-wrap">Your personal ID:
+{{IDENTIFIER}}
+
+/!\ YOUR COMPANY NETWORK HAS BEEN PENETRATED /!\
+ALL YOUR IMPORTANT FILES HAVE BEEN ENCRYPTED!
+
+YOUR FILES ARE SAFE! JUST MODIFIED ONLY. (RSA+AES)
+
+ANY ATTEMPT TO RESTORE YOUR FILES WITH THIRD-PARTY SOFTWARE
+WILL PERMENANTLY DESTROY YOUR FILE.
+DO NOT MODIFY ENCRYPTED FILES. DO NOT RENAME ENCRYPTED FILES.
+
+NO SOFTWARE AVAILABLE ON INTERNET CAN HELP YOU. WE ONLY HAVE
+SOLUTION TO YOUR PROBLEM.
+
+WE GATHERED HIGHLY CONFIDENTIAL/PERSORNAL DATA. THESE DATA
+ARE CURRENTLY STORED ON A PRIVATE SERVER. THIS SERVER WILL BE
+IMMEDIATELY DESTROYED AFTER YOUR PAYMENT. WE ONLY SEEK MONEY
+AND DO NOT WANT TO DAMAGE YOUR REPUTATION. IF YOU DECIDE TO
+NOT PAY, WE WILL RELEASE THIS DATA TO PUBLIC OR RE-SELLER.
+
+YOU WILL CAN SEND US 2-3 NON-IMPORTANT FILES AND WE WILL
+DECRYPT IT FOR FREE TO PROVE WE ARE ABLE TO GIVE YOUR FILES
+BACK.
+
+Contact us for price and get decryption software.
+
+{{URL}}
+* Note that this server is available via Tor browser only
+
+Follow the instructions to open the link:
+1. Type the addres "https://www.torproject.org" in your Internet browser. It opens the Tor site.
+2. Press "Download Tor", then press "Download Tor Browser Bundle", install and run it.
+3. Now you have Tor browser. In the Tor Browser open "{{URL}}".
+4. Start a chat and follow the further instructions.
+
+If you can't use the above link, use the email:
+unlockmeplease@protonmail.com
+unlockmeplease@airmail.cc
+
+MAKE CONTACT AS SOON AS POSSIBLE. YOUR DECRYPTION KEY IS ONLY STORED
+TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</pre>
+                </div>
+
+                <!-- Collapsible Kill-List & Backup Wipe Telemetry Drawer -->
+                <details class="mt-4 rounded-xl bg-[#07090e] border border-[#cfaab5]/30 overflow-hidden">
+                  <summary class="px-4 py-2.5 bg-[#1b0b12] font-mono text-xs font-bold text-rose-300 cursor-pointer hover:text-cyanx transition-colors select-none">
+                    [+] EXPAND KILLED SERVICES, TERMINATED PROCESSES &amp; BACKUP-WIPE COMMANDS
+                  </summary>
+                  <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-[11px] text-slate-300 leading-relaxed">
+                    <div class="space-y-1.5">
+                      <div class="text-rose-400 font-bold">SERVICES STOPPED (HANDLE RELEASE)</div>
+                      <p><span class="text-slate-400">SQL Server:</span> sqlservr, sqlagent, sqlbrowser, sqlwriter, msmdsrv, sqladhlp</p>
+                      <p><span class="text-slate-400">SAP / Sybase:</span> dbsrv12, dbeng8</p>
+                      <p><span class="text-slate-400">AV / Security:</span> DefWatch, RTVscan, ccEvtMgr, ccSetMgr, SavRoam, zhudongfangyu</p>
+                      <p><span class="text-slate-400">QuickBooks / VMware / Web:</span> QBIDPService, QBCFMonitorService, Intuit.QuickBooks.FCS, vmware-usbarbitator64, vmware-converter, tomcat6, wrapper, Culserver</p>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="text-amberx font-bold">RECOVERY-KILLING COMMANDS</div>
+                      <ul class="space-y-0.5 text-slate-200">
+                        <li>• vssadmin.exe /Delete Shadows /All</li>
+                        <li>• bcdedit.exe /set {default} recov… / boots…</li>
+                        <li>• wbadmin DELETE SYSTEMSTATEBACKUP (×2)</li>
+                        <li>• wmic.exe SHADOWCOPY /nointeractive</li>
+                        <li>• EmptyRecycleBin + EnableLinkedConnections toggle</li>
+                      </ul>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <!-- =============================================================== -->
+          <!-- PUBLISHED (2026-12-15): ERASER / WIPER — UACModuleSmokeLoader   -->
+          <!-- =============================================================== -->
+          <article id="case-01-uac" data-mw-category="published" data-mw-type="wiper" data-date="2026-12-15" class="dossier-jacket file-look-wiper rounded-xl border overflow-hidden hidden">
+            <div class="file-stripe"></div>
+
+            <!-- Dossier Folder Classification Tab Bar -->
+            <div class="dossier-tab px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-extrabold tracking-wider">
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <span class="px-2 py-0.5 rounded bg-[#181510] text-[#efe9dc]">CASE 01-UAC-0001</span>
+                <span class="px-2 py-0.5 rounded bg-[#b91c1c] text-white">TYPE // ERASER · WIPER</span>
+                <span class="text-[#7f1d1d]">CLASSIFIED // TLP:WHITE</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-[#292524]">
+                <span>FILED: 2026-12-15</span>
+                <span class="px-2 py-0.5 rounded bg-[#0e7490]/15 border border-[#0e7490]/50 text-[#0e7490]">STATUS: UNPACKED</span>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-7 lg:p-8">
+              <!-- Off-White / Manila Archival Dossier Sheet -->
+              <div class="dossier-sheet rounded-lg p-6 sm:p-8 relative overflow-hidden">
+                <!-- Rotated Status Rubber Stamp -->
+                <div class="intel-stamp stamp-neutralized top-5 right-5 sm:top-6 sm:right-7 text-xs sm:text-sm" aria-label="Status: Neutralized">
+                  <div>NEUTRALIZED</div>
+                  <div class="text-[8px] tracking-widest text-center opacity-85">YARA ACTIVE</div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <!-- Left Side: Technical Breakdown (7 cols) -->
+                  <div class="lg:col-span-7 space-y-5">
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold pr-28 sm:pr-36">
+                      <span class="px-2.5 py-0.5 rounded bg-[#15803d]/15 border border-[#15803d]/45 text-[#14532d]">UNPACKED // ANALYZED</span>
+                      <span class="px-2.5 py-0.5 rounded bg-[#b91c1c]/12 border border-[#b91c1c]/45 text-[#991b1b]">THEMIDA / WINLICENSE</span>
+                      <span class="px-2.5 py-0.5 rounded bg-[#0e7490]/12 border border-[#0e7490]/45 text-[#155e75]">MITRE T1548.002</span>
+                      <span class="px-2.5 py-0.5 rounded bg-[#b45309]/12 border border-[#b45309]/45 text-[#92400e]">MITRE T1561.002</span>
+                    </div>
+
+                    <h3 class="font-mono text-xl sm:text-2xl font-extrabold text-[#0f172a] leading-snug">
+                      UACModuleSmokeLoader — Themida-Packed MBR/GPT Wiper
+                    </h3>
+
+                    <ul class="space-y-3 text-[#1e293b] text-sm sm:text-base leading-relaxed">
+                      <li class="flex items-start gap-3">
+                        <span class="font-mono text-[#b91c1c] font-extrabold mt-0.5">01.</span>
+                        <span>
+                          Unpacked a 2.05 MB <strong class="text-[#0f172a]">Themida / WinLicense</strong> binary (<code class="font-mono text-xs text-[#0e7490] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">7.95 entropy</code>) via <strong class="text-[#0f172a]">PE-sieve</strong> memory diffing after debugger exception loops stalled for 30 minutes.
+                        </span>
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <span class="font-mono text-[#92400e] font-extrabold mt-0.5">02.</span>
+                        <span>
+                          Reversed <code class="font-mono text-xs text-[#92400e] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">APIresolve</code> dynamic hashing, PEB <code class="font-mono text-xs text-[#0e7490] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">explorer.exe</code> spoofing, and COM Elevation Moniker (<code class="font-mono text-xs text-[#991b1b] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">Elevation:Administrator!new:</code>) silent UAC bypass.
+                        </span>
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <span class="font-mono text-[#0e7490] font-extrabold mt-0.5">03.</span>
+                        <span>
+                          Confirmed raw <code class="font-mono text-xs text-[#0e7490] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">\\.\PHYSICALDRIVE0</code> Sector 0 overwrite targeting MBR and GPT (<code class="font-mono text-xs text-[#92400e] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">EFI PART</code>) partition tables, followed by <code class="font-mono text-xs text-[#991b1b] bg-[#e2d9c5] px-1.5 py-0.5 rounded border border-[#bfb399]">SeShutdownPrivilege</code> forced reboot.
+                        </span>
+                      </li>
+                    </ul>
+
+                    <!-- Secondary Internal Lab Note with Redaction Bar -->
+                    <div class="font-mono text-[11px] text-[#475569] pt-1">
+                      <span class="font-bold text-[#334155]">INTERNAL LAB NOTE:</span>
+                      VM snapshot <span class="redacted-bar" title="Secondary internal note">WIN10-X64-ISO-04</span> · Detonation operator: <span class="redacted-bar" title="Secondary internal note">RING0-LOCAL</span>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-3 font-mono text-xs font-bold">
+                      <button
+                        type="button"
+                        onclick="openReportModal('SmokeLoader-UACModule-Analysis', 'UACModuleSmokeLoader — Themida-Packed MBR/GPT Wiper')"
+                        class="px-5 py-3 rounded-lg bg-[#b91c1c] hover:bg-[#991b1b] text-white tracking-wider transition-colors shadow-md"
+                      >
+                        READ WRITEUP
+                      </button>
+                      <button
+                        type="button"
+                        id="toggle-yara-btn"
+                        onclick="toggleYaraDrawer()"
+                        class="px-5 py-3 rounded-lg bg-[#181510] hover:bg-[#292524] border border-[#181510] text-[#fbbf24] tracking-wider transition-colors"
+                      >
+                        VIEW YARA RULE
+                      </button>
+                      <a
+                        href="https://github.com/OmarRing0/WriteUps/tree/main/SmokeLoader-UACModule-Analysis"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-5 py-3 rounded-lg bg-[#e2d9c5] hover:bg-[#d5cab2] border border-[#b5a78c] text-[#0f172a] tracking-wider transition-colors"
+                      >
+                        GITHUB SOURCE ↗
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Right Side: Heavy Eraser Specimen Viewport + Sample Telemetry & IOCs (5 cols) -->
+                  <div class="lg:col-span-5 space-y-4">
+                    <!-- Heavy Eraser / Wiper Specimen Art Viewport -->
+                    <div class="specimen-bay rounded-lg h-48 sm:h-52">
+                      <canvas class="virus-specimen-canvas relative z-[2] w-full h-full block" data-virus-type="wiper"></canvas>
+                      <div class="absolute top-2.5 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[10px] font-bold tracking-wider pointer-events-none">
+                        <span class="px-2 py-0.5 rounded bg-black/75 border border-crimson/50 text-crimson">SPECIMEN // SECTOR-0 WIPER</span>
+                        <span class="text-amberx/90">7.95 ENTROPY</span>
+                      </div>
+                      <div class="absolute bottom-2 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[9px] text-amberx/85 pointer-events-none">
+                        <span>\\.\PHYSICALDRIVE0</span>
+                        <span class="text-cyanx/85">THEMIDA // PE-SIEVE</span>
+                      </div>
+                    </div>
+
+                    <div class="dossier-sheet-sub rounded-lg p-5 sm:p-6 space-y-4">
+                      <div class="flex items-center justify-between border-b border-[#bfb399] pb-3">
+                        <span class="font-mono text-xs font-extrabold text-[#0f172a] uppercase tracking-wider">
+                          Sample Telemetry &amp; IOCs
+                        </span>
+                        <span class="font-mono text-[11px] font-bold text-[#57534e]">MalwareBazaar</span>
+                      </div>
+
+                      <dl class="space-y-3 font-mono text-xs">
+                        <div>
+                          <dt class="text-[#57534e] text-[11px] font-bold">SHA-256</dt>
+                          <dd class="text-[#0f172a] font-semibold break-all mt-0.5 select-all">
+                            0b69da8d6c9a856b5180da500f2f2aa96b167716950b587077d6d751f776566d
+                          </dd>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                          <div>
+                            <dt class="text-[#57534e] text-[11px] font-bold">Signature</dt>
+                            <dd class="text-[#b91c1c] font-extrabold mt-0.5">UACModuleSmokeLoader</dd>
+                          </div>
+                          <div>
+                            <dt class="text-[#57534e] text-[11px] font-bold">ImpHash</dt>
+                            <dd class="text-[#92400e] font-bold mt-0.5 truncate select-all" title="2eabe9054cad5152567f0699947a2c5b">2eabe9054cad...</dd>
+                          </div>
+                        </div>
+                        <div>
+                          <dt class="text-[#57534e] text-[11px] font-bold">Target Device</dt>
+                          <dd class="text-[#0e7490] font-bold mt-0.5 select-all">\\.\PHYSICALDRIVE0 (Sector 0)</dd>
+                        </div>
+                      </dl>
+
+                      <div class="pt-2 border-t border-[#bfb399]">
+                        <button
+                          type="button"
+                          id="copy-yara-btn"
+                          onclick="copyYaraRule(this, 'yara-rule-raw', 'UACModuleSmokeLoader_Themida_MBR_GPT_Wiper')"
+                          class="w-full px-4 py-2.5 rounded-lg bg-[#181510] hover:bg-[#292524] text-[#fbbf24] font-mono text-xs font-bold tracking-wider transition-colors"
+                        >
+                          [ COPY YARA RULE ]
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Collapsible Inline YARA Rule Drawer (Unredacted & Copyable) -->
+                <div id="yara-drawer" class="hidden mt-6 rounded-xl bg-[#07090e] border border-[#181510] overflow-hidden">
+                  <div class="px-4 py-2.5 bg-panel border-b border-white/10 flex items-center justify-between font-mono text-xs">
+                    <span class="text-amberx font-bold">UACModuleSmokeLoader_Themida_MBR_GPT_Wiper.yar</span>
+                    <button
+                      type="button"
+                      onclick="copyYaraRule(this, 'yara-rule-raw', 'UACModuleSmokeLoader_Themida_MBR_GPT_Wiper')"
+                      class="px-3 py-1 rounded bg-amberx/15 hover:bg-amberx/25 border border-amberx/50 text-amberx font-bold transition-colors"
+                    >
+                      COPY RULE
+                    </button>
+                  </div>
+                  <pre class="p-4 font-mono text-xs text-slate-200 overflow-x-auto leading-relaxed">rule UACModuleSmokeLoader_Themida_MBR_GPT_Wiper {
     meta:
         author = "Omar Salah (Os)"
         description = "Detects unpacked UACModuleSmokeLoader MBR/GPT wiper utilizing PEB spoofing and COM Elevation Moniker"
@@ -1371,92 +1708,34 @@
         uint16(0) == 0x5A4D and
         $drive and $uac and $priv and ($gpt1 or $gpt2) and $mbr_err
 }</pre>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- =============================================================== -->
-        <!-- ALL REMAINING MALWARE ARCHETYPES GRID (HIDDEN BY DEFAULT)       -->
-        <!-- =============================================================== -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-          <!-- TYPE 02: RANSOMWARE -->
-          <article id="case-02-rsm" data-mw-category="pipeline" data-mw-type="ransomware" class="dossier-jacket file-look-ransomware rounded-xl border overflow-hidden flex flex-col hidden">
-            <div class="file-stripe"></div>
-            <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
-              <div class="flex items-center gap-2">
-                <span class="px-1.5 py-0.5 rounded bg-[#4c0519] text-[#ffe4e6]">CASE 02-RSM-0002</span>
-                <span class="px-1.5 py-0.5 rounded bg-[#9f1239] text-white">TYPE // RANSOMWARE</span>
-              </div>
-              <span>CRYPTO-LOCKER · TLP:WHITE</span>
-            </div>
-
-            <div class="p-4 sm:p-5 flex-1 flex flex-col">
-              <div class="dossier-sheet rounded-lg p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5 relative overflow-hidden">
-                <div class="intel-stamp stamp-ransomware top-44 right-4 text-[10px]" aria-label="Status: Locked Vault">
-                  <div>CRYPTO-LOCKED</div>
-                  <div class="text-[7px] tracking-widest text-center opacity-85">RSA-2048 + CHACHA</div>
-                </div>
-
-                <div class="space-y-3.5">
-                  <!-- Heavy Ransomware Specimen Art Viewport -->
-                  <div class="specimen-bay rounded-lg h-44 sm:h-48">
-                    <canvas class="virus-specimen-canvas relative z-[2] w-full h-full block" data-virus-type="ransomware"></canvas>
-                    <div class="absolute top-2 left-2.5 right-2.5 z-[4] flex items-center justify-between font-mono text-[9px] font-bold tracking-wider pointer-events-none">
-                      <span class="px-1.5 py-0.5 rounded bg-black/75 border border-rose-500/45 text-rose-400">SPECIMEN // CRYPTO-VAULT</span>
-                      <span class="text-amber-300/90">RSA-2048</span>
-                    </div>
-                    <div class="absolute bottom-2 left-2.5 z-[4] font-mono text-[9px] text-rose-300/80 pointer-events-none">
-                      CHACHA20 + VSS WIPE
-                    </div>
-                  </div>
-
-                  <div class="flex items-center gap-2 font-mono text-[11px] font-bold pr-32">
-                    <span class="px-2 py-0.5 rounded bg-[#9f1239]/15 border border-[#9f1239]/45 text-[#881337]">KEY SCHEDULE</span>
-                    <span class="text-[#6b2137]">WIN32 CRYPTOAPI</span>
-                  </div>
-                  <h3 class="font-mono text-lg font-extrabold text-[#1f0912] pr-28">
-                    Hybrid RSA-2048 / ChaCha20 Ransomware &amp; VSS Wiper
-                  </h3>
-                  <p class="text-sm text-[#31101d] leading-relaxed">
-                    Reversing per-file ephemeral ChaCha20 stream encryption wrapped by an embedded RSA-2048 public blob, <code class="font-mono text-xs text-[#9f1239] bg-[#ead3da] px-1 rounded border border-[#cfaab5]">vssadmin</code> / <code class="font-mono text-xs text-[#9f1239] bg-[#ead3da] px-1 rounded border border-[#cfaab5]">wmic shadowcopy</code> deletion, and I/O completion port multithreading.
-                  </p>
-                  <div class="font-mono text-[11px] text-[#5c2336]">
-                    <span class="font-bold">EXTORTION ARTIFACT:</span> Ransom note <span class="redacted-bar" title="Ransom note artifact">README_RESTORE.txt</span>
-                  </div>
-                  <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
-                    <span class="px-2 py-0.5 rounded bg-[#ead3da] border border-[#cfaab5] text-[#881337]">CryptGenRandom</span>
-                    <span class="px-2 py-0.5 rounded bg-[#ead3da] border border-[#cfaab5] text-[#31101d]">VSS Deletion</span>
-                    <span class="px-2 py-0.5 rounded bg-[#ead3da] border border-[#cfaab5] text-[#9f1239]">MITRE T1486</span>
-                  </div>
-                </div>
-                <div class="pt-3 border-t border-[#cfaab5] flex items-center justify-between font-mono text-xs">
-                  <span class="text-[#4a1829]">Status: <strong class="text-[#9f1239]">Reversing PRNG seed</strong></span>
-                  <a href="https://github.com/OmarRing0/WriteUps" target="_blank" rel="noopener noreferrer" class="text-[#9f1239] hover:underline font-extrabold">
-                    Watch Repo ↗
-                  </a>
                 </div>
               </div>
             </div>
           </article>
+
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ALL REMAINING MALWARE ARCHETYPES GRID (ACTIVE QUEUE)            -->
+        <!-- =============================================================== -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
           <!-- TYPE 03: TROJAN / RAT / MASQUERADE LOADER -->
           <article id="case-03-trj" data-mw-category="pipeline" data-mw-type="trojan" class="dossier-jacket file-look-trojan rounded-xl border overflow-hidden flex flex-col hidden">
             <div class="file-stripe"></div>
             <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
               <div class="flex items-center gap-2">
-                <span class="px-1.5 py-0.5 rounded bg-[#082f49] text-[#e0f2fe]">CASE 03-TRJ-0003</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#0c243c] text-[#e0f2fe]">CASE 03-TRJ-0003</span>
                 <span class="px-1.5 py-0.5 rounded bg-[#0369a1] text-white">TYPE // TROJAN · RAT</span>
               </div>
-              <span>MASQUERADE · TLP:WHITE</span>
+              <span>COVERT LOADER · TLP:WHITE</span>
             </div>
 
             <div class="p-4 sm:p-5 flex-1 flex flex-col">
               <div class="dossier-sheet rounded-lg p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5 relative overflow-hidden">
-                <div class="intel-stamp stamp-trojan top-44 right-4 text-[10px]" aria-label="Status: Trojan Unmasked">
-                  <div>TROJAN // RAT</div>
-                  <div class="text-[7px] tracking-widest text-center opacity-85">DLL SIDELOAD</div>
+                <div class="intel-stamp stamp-trojan top-44 right-4 text-[10px]" aria-label="Status: Active Triage">
+                  <div>MASQUERADED</div>
+                  <div class="text-[7px] tracking-widest text-center opacity-85">RAT STUB</div>
                 </div>
 
                 <div class="space-y-3.5">
@@ -1465,34 +1744,34 @@
                     <canvas class="virus-specimen-canvas relative z-[2] w-full h-full block" data-virus-type="trojan"></canvas>
                     <div class="absolute top-2 left-2.5 right-2.5 z-[4] flex items-center justify-between font-mono text-[9px] font-bold tracking-wider pointer-events-none">
                       <span class="px-1.5 py-0.5 rounded bg-black/75 border border-sky-400/45 text-sky-300">SPECIMEN // JANUS CHIMERA</span>
-                      <span class="text-crimson/90">HOST_SPOOF</span>
+                      <span class="text-crimson/90">C2_BEACON</span>
                     </div>
                     <div class="absolute bottom-2 left-2.5 z-[4] font-mono text-[9px] text-sky-300/80 pointer-events-none">
-                      SIGNED.EXE → VERSION.DLL
+                      DLL SIDELOAD :: SIGNED HOST
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-2 font-mono text-[11px] font-bold pr-32">
-                    <span class="px-2 py-0.5 rounded bg-[#0369a1]/15 border border-[#0369a1]/45 text-[#075985]">COVERT LOADER</span>
-                    <span class="text-[#334e68]">SIGNED HOST EXE</span>
+                  <div class="flex items-center gap-2 font-mono text-[11px] font-bold pr-28">
+                    <span class="px-2 py-0.5 rounded bg-[#0369a1]/15 border border-[#0369a1]/45 text-[#0c4a6e]">UNDER REVIEW</span>
+                    <span class="text-[#2f4e6b]">STATIC TRIAGE</span>
                   </div>
-                  <h3 class="font-mono text-lg font-extrabold text-[#0b1f33] pr-28">
-                    Signed-Binary DLL Side-Loading Trojan &amp; Remote Access Stub
+                  <h3 class="font-mono text-lg font-extrabold text-[#0c243c] pr-24">
+                    DLL-Sideloaded Trojan Loader &amp; Remote Access Stub
                   </h3>
-                  <p class="text-sm text-[#16324f] leading-relaxed">
-                    Dissecting a trojanized utility that abuses a legitimate signed binary to side-load a malicious <code class="font-mono text-xs text-[#0369a1] bg-[#d4e3f0] px-1 rounded border border-[#adc6dc]">version.dll</code> export proxy, establishing Run-key persistence and encrypted operator shell dispatch.
+                  <p class="text-sm text-[#173652] leading-relaxed">
+                    Dissecting a legitimate signed host binary sideloading a trojanized DLL (<code class="font-mono text-xs text-[#0369a1] bg-[#d0e2f2] px-1 rounded border border-[#a8c5de]">version.dll</code>) that decrypts an in-memory RAT beacon and maintains persistence via Run key masquerading.
                   </p>
-                  <div class="font-mono text-[11px] text-[#334e68]">
-                    <span class="font-bold">DECOY PAYLOAD:</span> Legitimate installer wrapper <span class="redacted-bar" title="Decoy binary name">NetTool_v2.4.exe</span>
+                  <div class="font-mono text-[11px] text-[#2f4e6b]">
+                    <span class="font-bold">UNFINISHED NOTE:</span> Host certificate thumbprint <span class="redacted-bar" title="Sideloaded host thumbprint">A84C-9F02-E1</span>
                   </div>
                   <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
-                    <span class="px-2 py-0.5 rounded bg-[#d4e3f0] border border-[#adc6dc] text-[#075985]">DLL Side-Loading</span>
-                    <span class="px-2 py-0.5 rounded bg-[#d4e3f0] border border-[#adc6dc] text-[#16324f]">Export Forwarding</span>
-                    <span class="px-2 py-0.5 rounded bg-[#d4e3f0] border border-[#adc6dc] text-[#0369a1]">MITRE T1574.002</span>
+                    <span class="px-2 py-0.5 rounded bg-[#d0e2f2] border border-[#a8c5de] text-[#0c4a6e]">DLL Sideloading</span>
+                    <span class="px-2 py-0.5 rounded bg-[#d0e2f2] border border-[#a8c5de] text-[#173652]">Beacon Config</span>
+                    <span class="px-2 py-0.5 rounded bg-[#d0e2f2] border border-[#a8c5de] text-[#0369a1]">MITRE T1574.002</span>
                   </div>
                 </div>
-                <div class="pt-3 border-t border-[#adc6dc] flex items-center justify-between font-mono text-xs">
-                  <span class="text-[#244260]">Status: <strong class="text-[#0369a1]">Mapping RAT opcodes</strong></span>
+                <div class="pt-3 border-t border-[#a8c5de] flex items-center justify-between font-mono text-xs">
+                  <span class="text-[#1f415e]">Status: <strong class="text-[#0369a1]">Unpacking DLL stub</strong></span>
                   <a href="https://github.com/OmarRing0/WriteUps" target="_blank" rel="noopener noreferrer" class="text-[#0369a1] hover:underline font-extrabold">
                     Watch Repo ↗
                   </a>
@@ -1506,17 +1785,17 @@
             <div class="file-stripe"></div>
             <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
               <div class="flex items-center gap-2">
-                <span class="px-1.5 py-0.5 rounded bg-[#042f2e] text-[#ccfbf1]">CASE 04-INF-0004</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#0b2e2b] text-[#ccfbf1]">CASE 04-INF-0004</span>
                 <span class="px-1.5 py-0.5 rounded bg-[#0f766e] text-white">TYPE // INFOSTEALER</span>
               </div>
-              <span>EXFILTRATION · TLP:WHITE</span>
+              <span>EXFILTRIAGE · TLP:WHITE</span>
             </div>
 
             <div class="p-4 sm:p-5 flex-1 flex flex-col">
               <div class="dossier-sheet rounded-lg p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5 relative overflow-hidden">
-                <div class="intel-stamp stamp-stealer top-44 right-4 text-[10px]" aria-label="Status: Intercepted">
-                  <div>INTERCEPTED</div>
-                  <div class="text-[7px] tracking-widest text-center opacity-85">C2 WIRETAP</div>
+                <div class="intel-stamp stamp-stealer top-44 right-4 text-[10px]" aria-label="Status: In Progress">
+                  <div>EXFIL TRACE</div>
+                  <div class="text-[7px] tracking-widest text-center opacity-85">IN PROGRESS</div>
                 </div>
 
                 <div class="space-y-3.5">
@@ -1524,8 +1803,8 @@
                   <div class="specimen-bay rounded-lg h-44 sm:h-48">
                     <canvas class="virus-specimen-canvas relative z-[2] w-full h-full block" data-virus-type="stealer"></canvas>
                     <div class="absolute top-2 left-2.5 right-2.5 z-[4] flex items-center justify-between font-mono text-[9px] font-bold tracking-wider pointer-events-none">
-                      <span class="px-1.5 py-0.5 rounded bg-black/75 border border-teal-400/45 text-teal-300">SPECIMEN // SIPHON ARACHNID</span>
-                      <span class="text-amberx/90">DPAPI_TAP</span>
+                      <span class="px-1.5 py-0.5 rounded bg-black/75 border border-teal-400/45 text-teal-300">SPECIMEN // WIRETAP SIPHON</span>
+                      <span class="text-amberx/90">DPAPI</span>
                     </div>
                     <div class="absolute bottom-2 left-2.5 z-[4] font-mono text-[9px] text-teal-300/80 pointer-events-none">
                       HTTPS EXFIL :: RC4 STREAM
@@ -2264,12 +2543,12 @@
 
       </div>
 
-      <!-- Full 16-Folder GitHub Repository Archive Index -->
+      <!-- Full 17-Folder GitHub Repository Archive Index -->
       <div class="rounded-xl bg-card/90 backdrop-blur-sm border border-white/10 p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div class="space-y-1">
             <h3 class="font-mono text-lg sm:text-xl font-bold text-white">
-              Complete Repository Archive (<span class="text-cyanx">OmarRing0/WriteUps</span> · 16 Folders)
+              Complete Repository Archive (<span class="text-cyanx">OmarRing0/WriteUps</span> · 17 Folders)
             </h3>
             <p class="text-xs sm:text-sm text-slate-400">
               Select any folder below to load its live <code class="font-mono text-xs text-cyanx">README.md</code> and screenshots directly inside the built-in Reader Modal.
@@ -2286,7 +2565,7 @@
         </div>
 
         <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono text-xs">
-          <!-- Populated dynamically with all 16 exact GitHub folder names -->
+          <!-- Populated dynamically with all 17 exact GitHub folder names -->
         </div>
       </div>
     </section>
@@ -2673,6 +2952,74 @@
         uint16(0) == 0x5A4D and
         $drive and $uac and $priv and ($gpt1 or $gpt2) and $mbr_err
 }</textarea>
+
+  <textarea id="yara-rule-medusa-raw" class="hidden" aria-hidden="true">rule MedusaLocker_Ransomware_Static {
+    meta:
+        description = "Detects MedusaLocker ransomware based on extracted strings and IOCs"
+        author = "Omar"
+        date = "2026-12-17"
+    strings:
+        $mutex = "{8761ABBD-7F85-42EE-B272-A76179687C63}" wide ascii
+        $reg_key = "SOFTWARE\\MDSLK" wide ascii
+        $reg_val = "Self" wide ascii
+        $priv_admin = "[LOCKER] Priv: ADMIN" wide ascii
+        $priv_user = "[LOCKER] Priv: USER" wide ascii
+        $uac_bypass = "Elevation:Administrator!new:" wide ascii
+        $onion = "gvlay6u4g53rxdi5.onion" wide ascii
+        $email1 = "unlockmeplease@protonmail.com" wide ascii
+        $email2 = "unlockmeplease@airmail.cc" wide ascii
+        $note_id = "{{IDENTIFIER}}" ascii
+    condition:
+        uint16(0) == 0x5A4D and (
+            $reg_key or
+            ($priv_admin and $priv_user) or
+            $onion or
+            3 of ($mutex, $reg_val, $uac_bypass, $email1, $email2, $note_id)
+        )
+}</textarea>
+
+  <textarea id="ransom-note-raw" class="hidden" aria-hidden="true">Your personal ID:
+{{IDENTIFIER}}
+
+/!\ YOUR COMPANY NETWORK HAS BEEN PENETRATED /!\
+ALL YOUR IMPORTANT FILES HAVE BEEN ENCRYPTED!
+
+YOUR FILES ARE SAFE! JUST MODIFIED ONLY. (RSA+AES)
+
+ANY ATTEMPT TO RESTORE YOUR FILES WITH THIRD-PARTY SOFTWARE
+WILL PERMENANTLY DESTROY YOUR FILE.
+DO NOT MODIFY ENCRYPTED FILES. DO NOT RENAME ENCRYPTED FILES.
+
+NO SOFTWARE AVAILABLE ON INTERNET CAN HELP YOU. WE ONLY HAVE
+SOLUTION TO YOUR PROBLEM.
+
+WE GATHERED HIGHLY CONFIDENTIAL/PERSORNAL DATA. THESE DATA
+ARE CURRENTLY STORED ON A PRIVATE SERVER. THIS SERVER WILL BE
+IMMEDIATELY DESTROYED AFTER YOUR PAYMENT. WE ONLY SEEK MONEY
+AND DO NOT WANT TO DAMAGE YOUR REPUTATION. IF YOU DECIDE TO
+NOT PAY, WE WILL RELEASE THIS DATA TO PUBLIC OR RE-SELLER.
+
+YOU WILL CAN SEND US 2-3 NON-IMPORTANT FILES AND WE WILL
+DECRYPT IT FOR FREE TO PROVE WE ARE ABLE TO GIVE YOUR FILES
+BACK.
+
+Contact us for price and get decryption software.
+
+{{URL}}
+* Note that this server is available via Tor browser only
+
+Follow the instructions to open the link:
+1. Type the addres "https://www.torproject.org" in your Internet browser. It opens the Tor site.
+2. Press "Download Tor", then press "Download Tor Browser Bundle", install and run it.
+3. Now you have Tor browser. In the Tor Browser open "{{URL}}".
+4. Start a chat and follow the further instructions.
+
+If you can't use the above link, use the email:
+unlockmeplease@protonmail.com
+unlockmeplease@airmail.cc
+
+MAKE CONTACT AS SOON AS POSSIBLE. YOUR DECRYPTION KEY IS ONLY STORED
+TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</textarea>
 
   <script>
     // =========================================================================
@@ -3817,7 +4164,7 @@
         c.moveTo(tx, 74);
         c.lineTo(tx, 106);
       }
-      ctx.stroke();
+      c.stroke();
 
       c.restore();
     }
@@ -3833,6 +4180,7 @@
 
       drawCyberHudFrame(c, time, baseAlpha);
 
+      // Left Half: Solid Armored Cyber-Skull Plate
       c.shadowColor = 'rgba(255, 42, 85, 0.55)';
       c.shadowBlur = 16;
       c.fillStyle = `rgba(5, 6, 8, ${Math.min(0.95, baseAlpha * 3.4)})`;
@@ -3851,6 +4199,7 @@
       c.stroke();
       c.shadowBlur = 0;
 
+      // Right Half: Skeletal Wireframe Cage + Exposed Neural Lattice
       c.strokeStyle = `rgba(0, 240, 255, ${baseAlpha * 1.45})`;
       c.lineWidth = 2.0;
       c.beginPath();
@@ -3864,6 +4213,7 @@
       c.closePath();
       c.stroke();
 
+      // Exposed Cranial Neural Lattice on Right Hemisphere
       c.strokeStyle = `rgba(255, 42, 85, ${baseAlpha * 1.3})`;
       c.lineWidth = 1.3;
       c.beginPath();
@@ -3880,6 +4230,7 @@
       c.lineTo(64, 96);
       c.stroke();
 
+      // Glowing Exposed Neural Reactor Nodes on Right Hemisphere
       [
         [58, -112], [34, -74], [78, -64], [68, -34], [52, 42]
       ].forEach(([nx, ny], idx) => {
@@ -3891,6 +4242,7 @@
         c.fill();
       });
 
+      // Left Armored Eye Socket + Both Cursor-Tracking Crimson Optics
       c.fillStyle = 'rgba(5, 6, 8, 0.96)';
       c.strokeStyle = `rgba(255, 42, 85, ${baseAlpha * 1.7})`;
       c.lineWidth = 2.0;
@@ -3908,6 +4260,7 @@
       drawCyberOptic(c, -50, 5, 5.8, lookX, lookY, baseAlpha, 1.1);
       drawCyberOptic(c, 50, 5, 5.8, lookX, lookY, baseAlpha, 1.1);
 
+      // Left Teeth Grille
       c.strokeStyle = `rgba(0, 240, 255, ${baseAlpha * 1.4})`;
       c.lineWidth = 1.5;
       c.beginPath();
@@ -5010,9 +5363,10 @@
     // 2. MALWARE FILTER, MITRE HEAT MAP, STAMP OBSERVER, YARA & SYSTORCH CHARTS
     // =========================================================================
     const FILE_LOOK_LABELS = {
+      latest: 'MOST RECENT',
       all: 'FILE LOOK: ALL 8 PAYLOAD ARCHETYPES (ACTIVE)',
-      published: 'FILE LOOK: PUBLISHED REPORT (ERASER / WIPER)',
-      pipeline: 'FILE LOOK: ACTIVE LAB QUEUE (7 ARCHETYPES)',
+      published: 'FILE LOOK: PUBLISHED REPORTS (NEWEST FIRST — 2)',
+      pipeline: 'FILE LOOK: ACTIVE LAB QUEUE (6 ARCHETYPES)',
       wiper: 'FILE LOOK: ERASER / WIPER (SCORCHED HAZARD MANILA)',
       ransomware: 'FILE LOOK: RANSOMWARE (CRIMSON VAULT ROSE-IVORY)',
       trojan: 'FILE LOOK: TROJAN / RAT (COVERT NAVY BLUEPRINT)',
@@ -5023,18 +5377,52 @@
       miner: 'FILE LOOK: MINER / PUP (COPPER-SLATE RESOURCE HIJACK)'
     };
 
+    // Keep featured published dossiers sorted strictly newest-first by data-date
+    function sortFeaturedByMostRecent() {
+      const stack = document.getElementById('featured-malware-stack');
+      if (!stack) return;
+      const items = Array.from(stack.querySelectorAll('article[data-date]'));
+      items.sort((a, b) => (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || ''));
+      items.forEach((el) => stack.appendChild(el));
+    }
+
+    function getMostRecentCard() {
+      const cards = Array.from(document.querySelectorAll('[data-mw-category]'));
+      return cards.reduce((newest, card) => {
+        const curDate = card.getAttribute('data-date') || '';
+        const bestDate = newest ? (newest.getAttribute('data-date') || '') : '';
+        return curDate > bestDate ? card : newest;
+      }, null);
+    }
+
     function filterMalware(category) {
+      sortFeaturedByMostRecent();
       const cards = document.querySelectorAll('[data-mw-category]');
-      cards.forEach((card) => {
-        const cat = card.getAttribute('data-mw-category');
-        const mwType = card.getAttribute('data-mw-type');
-        const show = category === 'all' || cat === category || mwType === category;
-        if (show) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
+      let activeTypeForChip = category;
+      let dynamicLatestLabel = '';
+
+      if (category === 'latest') {
+        const newestCard = getMostRecentCard();
+        const newestDate = newestCard ? (newestCard.getAttribute('data-date') || '') : '';
+        const newestType = newestCard ? (newestCard.getAttribute('data-mw-type') || 'ransomware') : 'ransomware';
+        activeTypeForChip = newestType;
+        dynamicLatestLabel = `MOST RECENT (${newestDate}) // ${newestType.toUpperCase()} — ${newestCard && newestCard.id === 'case-02-rsm' ? 'MEDUSALOCKER' : 'REPORT'}`;
+        cards.forEach((card) => {
+          if (card === newestCard) card.classList.remove('hidden');
+          else card.classList.add('hidden');
+        });
+      } else {
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-mw-category');
+          const mwType = card.getAttribute('data-mw-type');
+          const show = category === 'all' || cat === category || mwType === category;
+          if (show) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
 
       // Immediately resize & render specimen canvases inside newly unhidden cards
       requestAnimationFrame(() => {
@@ -5052,10 +5440,10 @@
 
       const lookLabel = document.getElementById('file-look-active-label');
       if (lookLabel) {
-        lookLabel.textContent = FILE_LOOK_LABELS[category] || FILE_LOOK_LABELS.wiper;
+        lookLabel.textContent = dynamicLatestLabel || FILE_LOOK_LABELS[category] || FILE_LOOK_LABELS.all;
       }
 
-      ['all', 'published', 'pipeline'].forEach((key) => {
+      ['latest', 'all', 'published', 'pipeline'].forEach((key) => {
         const btn = document.getElementById(`mw-filter-${key}`);
         if (!btn) return;
         if (key === category) {
@@ -5068,7 +5456,7 @@
       ['wiper', 'ransomware', 'trojan', 'stealer', 'rootkit', 'worm', 'fileless', 'miner'].forEach((typeKey) => {
         const btn = document.getElementById(`mw-filter-${typeKey}`);
         if (!btn) return;
-        if (typeKey === category) {
+        if (typeKey === activeTypeForChip) {
           btn.classList.add('ring-2', 'ring-white/80', 'scale-[1.02]');
         } else {
           btn.classList.remove('ring-2', 'ring-white/80', 'scale-[1.02]');
@@ -5076,8 +5464,8 @@
       });
     }
 
-    // Default to showing the Eraser / Wiper dossier first on initial load
-    filterMalware('wiper');
+    // Default to the most recent write-up (MedusaLocker Ransomware, 2026-12-17)
+    filterMalware('latest');
 
     const mitreReadout = document.getElementById('mitre-hover-readout');
     function previewMitreCell(summary) {
@@ -5094,10 +5482,12 @@
       }
     }
 
-    function jumpToCaseCard(cardId) {
+    function jumpToCaseCard(cardId, filterOverride) {
       const target = document.getElementById(cardId);
       if (!target) return;
-      if (target.classList.contains('hidden')) {
+      if (filterOverride) {
+        filterMalware(filterOverride);
+      } else if (target.classList.contains('hidden')) {
         const targetType = target.getAttribute('data-mw-type') || 'all';
         filterMalware(targetType);
       }
@@ -5142,6 +5532,20 @@
       const btn = document.getElementById('toggle-yara-btn');
       const hidden = drawer.classList.toggle('hidden');
       btn.textContent = hidden ? 'VIEW YARA RULE' : 'HIDE YARA RULE';
+    }
+
+    function toggleMedusaYaraDrawer() {
+      const drawer = document.getElementById('yara-drawer-medusa');
+      const btn = document.getElementById('toggle-yara-medusa-btn');
+      const hidden = drawer.classList.toggle('hidden');
+      btn.textContent = hidden ? 'VIEW YARA RULE' : 'HIDE YARA RULE';
+    }
+
+    function toggleRansomNoteDrawer() {
+      const drawer = document.getElementById('ransom-note-drawer');
+      const btn = document.getElementById('toggle-ransom-note-btn');
+      const hidden = drawer.classList.toggle('hidden');
+      btn.textContent = hidden ? 'VIEW RANSOM NOTE' : 'HIDE RANSOM NOTE';
     }
 
     // Animated SysTorch Entropy Bars
@@ -5212,9 +5616,10 @@
     }
 
     // =========================================================================
-    // 3. ZERO-FAILURE GITHUB MARKDOWN + IMAGE RENDERER & LIGHTBOX
+    // 3. RESILIENT MULTI-MIRROR GITHUB MARKDOWN + IMAGE RENDERER & LIGHTBOX
     // =========================================================================
     const ARCHIVE_FOLDERS = [
+      { folder: 'Medusa-Ransomware-Analysis', title: 'MedusaLocker Ransomware — Static Analysis & IOCs', highlight: 'crimson' },
       { folder: 'SmokeLoader-UACModule-Analysis', title: 'UACModuleSmokeLoader — Themida-Packed MBR/GPT Wiper', highlight: 'crimson' },
       { folder: 'Find-the-Decryption-Key-Custom-Packer', title: 'Find the Decryption Key — Custom Packer (Difficulty 4.5)', highlight: 'cyan' },
       { folder: 'Kowfsun-Custom-Packed-Crackme', title: 'Custom Packed Crackme — Kowfsun (Difficulty 4.0)', highlight: 'cyan' },
@@ -5234,6 +5639,53 @@
     ];
 
     const OFFLINE_FALLBACK_MD = {
+      'Medusa-Ransomware-Analysis': `# MedusaLocker ransomware analysis
+
+> **SUMMARY:** Unpacked PE analyzed statically in Ghidra. Checks mutex \`{8761ABBD-7F85-42EE-B272-A76179687C63}\`, elevates via \`Elevation:Administrator!new:\`, disables UAC (\`EnableLUA = 0\`), marks \`HKCU\\SOFTWARE\\MDSLK\`, terminates 22+ services & 28 processes, deletes backups, and encrypts local drives + network shares with RSA+AES.
+
+## Indicators of Compromise
+
+| Indicator | Type | Notes |
+| :--- | :--- | :--- |
+| \`http://gvlay6u4g53rxdi5.onion/\` | Onion site | String at \`0x00496e20\` |
+| \`unlockmeplease@protonmail.com\` | Email | Contact address from ransom note |
+| \`unlockmeplease@airmail.cc\` | Email | Contact address from ransom note |
+| \`{8761ABBD-7F85-42EE-B272-A76179687C63}\` | Mutex GUID | Single-instance check |
+| \`HKCU\\SOFTWARE\\MDSLK\` (\`Self\`) | Registry | Marker key |
+| \`HKLM\\SOFTWARE\\Microsoft\\Windows\\Curre…\` | Registry | \`EnableLUA\`, \`ConsentPromptBehaviorAdmin\` |
+
+## Recovery-Killing Commands
+- \`vssadmin.exe /Delete Shadows /All\`
+- \`bcdedit.exe /set {default} recov…\` / \`boots…\`
+- \`wbadmin DELETE SYSTEMSTATEBACKUP\` (two variants)
+- \`wmic.exe SHADOWCOPY /nointeractive\`
+
+\`\`\`yara
+rule MedusaLocker_Ransomware_Static {
+    meta:
+        description = "Detects MedusaLocker ransomware based on extracted strings and IOCs"
+        author = "Omar"
+        date = "2026-12-17"
+    strings:
+        $mutex = "{8761ABBD-7F85-42EE-B272-A76179687C63}" wide ascii
+        $reg_key = "SOFTWARE\\\\MDSLK" wide ascii
+        $reg_val = "Self" wide ascii
+        $priv_admin = "[LOCKER] Priv: ADMIN" wide ascii
+        $priv_user = "[LOCKER] Priv: USER" wide ascii
+        $uac_bypass = "Elevation:Administrator!new:" wide ascii
+        $onion = "gvlay6u4g53rxdi5.onion" wide ascii
+        $email1 = "unlockmeplease@protonmail.com" wide ascii
+        $email2 = "unlockmeplease@airmail.cc" wide ascii
+        $note_id = "{{IDENTIFIER}}" ascii
+    condition:
+        uint16(0) == 0x5A4D and (
+            $reg_key or
+            ($priv_admin and $priv_user) or
+            $onion or
+            3 of ($mutex, $reg_val, $uac_bypass, $email1, $email2, $note_id)
+        )
+}
+\`\`\``,
       'SmokeLoader-UACModule-Analysis': `# SmokeLoader... or are we smoking it today?
 
 | Field | Value |
@@ -5359,6 +5811,8 @@ Calculating the final verification PIN required accounting for three low-level b
 
     let activeRawMarkdown = '';
     let codeBlockJumpIndex = 0;
+    let activeModalReqId = 0;
+    let activeFetchController = null;
 
     function formatSyncTimestamp(rawHeaderOrDate) {
       const parsed = rawHeaderOrDate ? new Date(rawHeaderOrDate) : new Date();
@@ -5406,6 +5860,10 @@ Calculating the final verification PIN required accounting for three low-level b
 
     function buildRepoRawBase(branch, folder) {
       return `https://raw.githubusercontent.com/OmarRing0/WriteUps/${branch}/${encodeFolderPath(folder)}`;
+    }
+
+    function buildCdnRawBase(branch, folder) {
+      return `https://cdn.jsdelivr.net/gh/OmarRing0/WriteUps@${branch}/${encodeFolderPath(folder)}`;
     }
 
     function encodeRelativeAssetPath(relPath) {
@@ -5570,22 +6028,30 @@ Calculating the final verification PIN required accounting for three low-level b
         if (u && u !== srcUrl && !candidates.includes(u)) candidates.push(u);
       };
 
+      const rawMatch = srcUrl.match(/^https:\/\/raw\.githubusercontent\.com\/OmarRing0\/WriteUps\/(main|master)\/(.+)$/);
+      const cdnMatch = srcUrl.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/OmarRing0\/WriteUps@(main|master)\/(.+)$/);
+
       let altBranchUrl = null;
-      if (srcUrl.includes('/WriteUps/main/')) {
+      if (rawMatch) {
+        const [, branch, rest] = rawMatch;
+        const other = branch === 'main' ? 'master' : 'main';
+        pushUnique(`https://cdn.jsdelivr.net/gh/OmarRing0/WriteUps@${branch}/${rest}`);
+        altBranchUrl = `https://raw.githubusercontent.com/OmarRing0/WriteUps/${other}/${rest}`;
+        pushUnique(altBranchUrl);
+        pushUnique(`https://github.com/OmarRing0/WriteUps/raw/${branch}/${rest}`);
+      } else if (cdnMatch) {
+        const [, branch, rest] = cdnMatch;
+        const other = branch === 'main' ? 'master' : 'main';
+        pushUnique(`https://raw.githubusercontent.com/OmarRing0/WriteUps/${branch}/${rest}`);
+        altBranchUrl = `https://cdn.jsdelivr.net/gh/OmarRing0/WriteUps@${other}/${rest}`;
+        pushUnique(altBranchUrl);
+        pushUnique(`https://github.com/OmarRing0/WriteUps/raw/${branch}/${rest}`);
+      } else if (srcUrl.includes('/WriteUps/main/')) {
         altBranchUrl = srcUrl.replace('/WriteUps/main/', '/WriteUps/master/');
         pushUnique(altBranchUrl);
       } else if (srcUrl.includes('/WriteUps/master/')) {
         altBranchUrl = srcUrl.replace('/WriteUps/master/', '/WriteUps/main/');
         pushUnique(altBranchUrl);
-      }
-
-      if (srcUrl.includes('raw.githubusercontent.com/OmarRing0/WriteUps/')) {
-        pushUnique(
-          srcUrl.replace(
-            'https://raw.githubusercontent.com/OmarRing0/WriteUps/',
-            'https://github.com/OmarRing0/WriteUps/raw/'
-          )
-        );
       }
 
       const extSwap = (url) => {
@@ -5663,34 +6129,178 @@ Calculating the final verification PIN required accounting for three low-level b
       });
     }
 
-    async function fetchLiveReadme(folder) {
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 4000, parentSignal = null) {
+      const controller = new AbortController();
+      let timedOut = false;
+
+      const onParentAbort = () => controller.abort();
+      if (parentSignal) {
+        if (parentSignal.aborted) {
+          const abortErr = new Error('Fetch cancelled');
+          abortErr.name = 'AbortError';
+          throw abortErr;
+        }
+        parentSignal.addEventListener('abort', onParentAbort, { once: true });
+      }
+
+      const timer = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, timeoutMs);
+
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal });
+        if (!res.ok) {
+          const httpErr = new Error(`HTTP ${res.status}`);
+          httpErr.status = res.status;
+          throw httpErr;
+        }
+        const text = await res.text();
+        return { text, headers: res.headers };
+      } catch (err) {
+        if (timedOut) {
+          const timeoutErr = new Error(`Timed out after ${(timeoutMs / 1000).toFixed(1)}s`);
+          timeoutErr.name = 'TimeoutError';
+          throw timeoutErr;
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+        if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+      }
+    }
+
+    async function fetchLiveReadme(folder, onProgress, parentSignal) {
+      const errors = [];
+      const encodedFolder = encodeFolderPath(folder);
+
+      const attemptSource = async (label, url, rawBase, branch, sourceTag, options = {}, timeoutMs = 4000) => {
+        if (onProgress) onProgress(label);
+        const { text, headers } = await fetchWithTimeout(url, options, timeoutMs, parentSignal);
+        const lastModified = headers ? headers.get('Last-Modified') : null;
+        return {
+          text,
+          rawBase,
+          branch,
+          sourceTag,
+          syncedAt: formatSyncTimestamp(lastModified)
+        };
+      };
+
+      // 1. Primary: raw.githubusercontent.com (simple GET with strict timeout, no cache:'no-store' overhead)
+      let rawHostDown = false;
       for (const branch of ['main', 'master']) {
+        if (parentSignal && parentSignal.aborted) {
+          const abortErr = new Error('Fetch cancelled');
+          abortErr.name = 'AbortError';
+          throw abortErr;
+        }
+        if (branch === 'master' && rawHostDown) break;
         const rawBase = buildRepoRawBase(branch, folder);
-        const rawUrl = `${rawBase}/README.md`;
         try {
-          const res = await fetch(rawUrl, { cache: 'no-store' });
-          if (res.ok) {
-            const text = await res.text();
-            const lastModified = res.headers.get('Last-Modified');
-            return { text, rawBase, branch, syncedAt: formatSyncTimestamp(lastModified) };
+          return await attemptSource(
+            `Fetching ${folder}/README.md via raw.githubusercontent.com (${branch})...`,
+            `${rawBase}/README.md`,
+            rawBase,
+            branch,
+            'GITHUB LIVE',
+            {},
+            4000
+          );
+        } catch (err) {
+          if (err.name === 'AbortError') throw err;
+          errors.push(`raw/${branch}: ${err.message}`);
+          if (err.status !== 404) {
+            rawHostDown = true;
           }
-        } catch (_) {
-          // Try next branch
         }
       }
 
-      const encodedFolder = encodeFolderPath(folder);
-      const apiUrl = `https://api.github.com/repos/OmarRing0/WriteUps/contents/${encodedFolder}/README.md`;
-      const apiRes = await fetch(apiUrl, {
-        headers: { Accept: 'application/vnd.github.v3.raw' },
-        cache: 'no-store'
-      });
-      if (!apiRes.ok) {
-        throw new Error(`GitHub returned HTTP ${apiRes.status}`);
+      // 2. Fallback: jsDelivr GitHub CDN mirror (fast when raw.githubusercontent.com is blocked or stalled)
+      let cdnHostDown = false;
+      for (const branch of ['main', 'master']) {
+        if (parentSignal && parentSignal.aborted) {
+          const abortErr = new Error('Fetch cancelled');
+          abortErr.name = 'AbortError';
+          throw abortErr;
+        }
+        if (branch === 'master' && cdnHostDown) break;
+        const cdnBase = buildCdnRawBase(branch, folder);
+        try {
+          return await attemptSource(
+            `raw.githubusercontent.com unavailable — trying jsDelivr CDN (${branch})...`,
+            `${cdnBase}/README.md`,
+            cdnBase,
+            branch,
+            'JSDELIVR CDN',
+            {},
+            3500
+          );
+        } catch (err) {
+          if (err.name === 'AbortError') throw err;
+          errors.push(`cdn/${branch}: ${err.message}`);
+          if (err.status !== 404) {
+            cdnHostDown = true;
+          }
+        }
       }
-      const text = await apiRes.text();
-      const apiLastModified = apiRes.headers.get('Last-Modified');
-      return { text, rawBase: buildRepoRawBase('main', folder), branch: 'main', syncedAt: formatSyncTimestamp(apiLastModified) };
+
+      // 3. Fallback: GitHub REST API raw endpoint
+      if (parentSignal && parentSignal.aborted) {
+        const abortErr = new Error('Fetch cancelled');
+        abortErr.name = 'AbortError';
+        throw abortErr;
+      }
+      try {
+        const apiUrl = `https://api.github.com/repos/OmarRing0/WriteUps/contents/${encodedFolder}/README.md`;
+        const assetBase = rawHostDown && !cdnHostDown
+          ? buildCdnRawBase('main', folder)
+          : buildRepoRawBase('main', folder);
+        return await attemptSource(
+          'Trying GitHub API mirror...',
+          apiUrl,
+          assetBase,
+          'main',
+          'GITHUB API',
+          { headers: { Accept: 'application/vnd.github.v3.raw' } },
+          4000
+        );
+      } catch (err) {
+        if (err.name === 'AbortError') throw err;
+        errors.push(`api: ${err.message}`);
+      }
+
+      throw new Error(errors.join(' | ') || 'All GitHub mirrors failed');
+    }
+
+    function renderOfflineFallback(folder, ghUrl, reasonText) {
+      if (OFFLINE_FALLBACK_MD[folder]) {
+        const rawBase = buildCdnRawBase('main', folder);
+        const fallbackMd = OFFLINE_FALLBACK_MD[folder];
+        const html = parseMarkdownWithBase(fallbackMd, rawBase);
+        activeRawMarkdown = fallbackMd;
+        readerStatus.textContent = 'OFFLINE SNAPSHOT';
+        if (readerSyncedAt) {
+          const snapDate = folder === 'Medusa-Ransomware-Analysis' ? '2026-12-17' : '2026-12-15';
+          readerSyncedAt.textContent = `LAST SYNCED: SNAPSHOT (${snapDate})`;
+        }
+        readerBody.innerHTML = html;
+        enhanceRenderedContent(readerBody, rawBase);
+      } else {
+        activeRawMarkdown = '';
+        readerStatus.textContent = 'OFFLINE // DIRECT LINK';
+        if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: UNAVAILABLE';
+        readerBody.innerHTML = `
+          <div class="py-10 space-y-4 font-mono text-xs">
+            <p class="text-amberx">Could not fetch live Markdown from GitHub right now (${escapeHtml(reasonText || 'Network timeout')}).</p>
+            <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2.5 rounded-lg bg-cyanx text-obsidian font-bold">
+              OPEN FOLDER ON GITHUB ↗
+            </a>
+          </div>
+        `;
+      }
+      readerBody.scrollTop = 0;
+      updateReaderHudState();
     }
 
     function updateReaderHudState() {
@@ -5727,6 +6337,12 @@ Calculating the final verification PIN required accounting for three low-level b
       const encodedFolder = encodeFolderPath(folder);
       const ghUrl = `https://github.com/OmarRing0/WriteUps/tree/main/${encodedFolder}`;
 
+      if (activeFetchController) {
+        activeFetchController.abort();
+        activeFetchController = null;
+      }
+      const reqId = ++activeModalReqId;
+
       readerTitle.textContent = title;
       readerGhLink.href = ghUrl;
       readerDockGh.href = ghUrl;
@@ -5738,7 +6354,7 @@ Calculating the final verification PIN required accounting for three low-level b
 
       if (mdCache[folder]) {
         activeRawMarkdown = mdCache[folder].rawMd;
-        readerStatus.textContent = 'SYNCED: GITHUB LIVE (CACHED)';
+        readerStatus.textContent = `SYNCED: ${mdCache[folder].sourceTag || 'GITHUB LIVE'} (CACHED)`;
         if (readerSyncedAt) readerSyncedAt.textContent = `LAST SYNCED: ${mdCache[folder].syncedAt}`;
         readerBody.innerHTML = mdCache[folder].html;
         enhanceRenderedContent(readerBody, mdCache[folder].rawBase);
@@ -5747,51 +6363,69 @@ Calculating the final verification PIN required accounting for three low-level b
         return;
       }
 
+      const controller = new AbortController();
+      activeFetchController = controller;
+
       readerStatus.textContent = 'FETCHING: GITHUB LIVE...';
       if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: SYNCING...';
       readerBody.innerHTML = `
-        <div class="py-16 text-center space-y-3 font-mono">
+        <div class="py-16 text-center space-y-4 font-mono">
           <div class="inline-block w-6 h-6 border-2 border-cyanx border-t-transparent rounded-full animate-spin"></div>
-          <p class="text-xs text-cyanx">Fetching ${escapeHtml(folder)}/README.md from OmarRing0/WriteUps...</p>
+          <p id="reader-fetch-stage" class="text-xs text-cyanx">Fetching ${escapeHtml(folder)}/README.md from OmarRing0/WriteUps...</p>
+          <div id="reader-fetch-actions" class="pt-2 flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-bold">
+            <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-panel hover:bg-slate-800 border border-white/15 hover:border-cyanx text-cyanx transition-colors">
+              [ OPEN ON GITHUB ↗ ]
+            </a>
+          </div>
         </div>
       `;
 
+      if (OFFLINE_FALLBACK_MD[folder]) {
+        const actionsEl = document.getElementById('reader-fetch-actions');
+        if (actionsEl) {
+          const snapBtn = document.createElement('button');
+          snapBtn.type = 'button';
+          snapBtn.textContent = '[ USE SNAPSHOT NOW ]';
+          snapBtn.className = 'px-3.5 py-2 rounded-lg bg-amberx/15 hover:bg-amberx/25 border border-amberx/50 text-amberx transition-colors';
+          snapBtn.addEventListener('click', () => {
+            if (activeFetchController) {
+              activeFetchController.abort();
+              activeFetchController = null;
+            }
+            activeModalReqId += 1;
+            renderOfflineFallback(folder, ghUrl, 'Loaded offline snapshot manually');
+          });
+          actionsEl.prepend(snapBtn);
+        }
+      }
+
       try {
-        const { text, rawBase, syncedAt } = await fetchLiveReadme(folder);
+        const { text, rawBase, syncedAt, sourceTag } = await fetchLiveReadme(
+          folder,
+          (stageMsg) => {
+            if (reqId !== activeModalReqId) return;
+            const stageEl = document.getElementById('reader-fetch-stage');
+            if (stageEl) stageEl.textContent = stageMsg;
+          },
+          controller.signal
+        );
+        if (reqId !== activeModalReqId) return;
         const html = parseMarkdownWithBase(text, rawBase);
-        mdCache[folder] = { html, rawBase, rawMd: text, syncedAt };
+        mdCache[folder] = { html, rawBase, rawMd: text, syncedAt, sourceTag };
         activeRawMarkdown = text;
         readerBody.innerHTML = html;
         enhanceRenderedContent(readerBody, rawBase);
-        readerStatus.textContent = 'SYNCED: GITHUB LIVE';
+        readerStatus.textContent = `SYNCED: ${sourceTag}`;
         if (readerSyncedAt) readerSyncedAt.textContent = `LAST SYNCED: ${syncedAt}`;
         readerBody.scrollTop = 0;
         updateReaderHudState();
       } catch (e) {
-        if (OFFLINE_FALLBACK_MD[folder]) {
-          const rawBase = buildRepoRawBase('main', folder);
-          const fallbackMd = OFFLINE_FALLBACK_MD[folder];
-          const html = parseMarkdownWithBase(fallbackMd, rawBase);
-          activeRawMarkdown = fallbackMd;
-          readerStatus.textContent = 'OFFLINE SNAPSHOT';
-          if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: SNAPSHOT (2026-12-15)';
-          readerBody.innerHTML = html;
-          enhanceRenderedContent(readerBody, rawBase);
-        } else {
-          activeRawMarkdown = '';
-          readerStatus.textContent = 'OFFLINE // DIRECT LINK';
-          if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: UNAVAILABLE';
-          readerBody.innerHTML = `
-            <div class="py-10 space-y-4 font-mono text-xs">
-              <p class="text-amberx">Could not fetch live Markdown from GitHub right now (${escapeHtml(e.message)}).</p>
-              <a href="${ghUrl}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2.5 rounded-lg bg-cyanx text-obsidian font-bold">
-                OPEN FOLDER ON GITHUB ↗
-              </a>
-            </div>
-          `;
+        if (reqId !== activeModalReqId || e.name === 'AbortError') return;
+        renderOfflineFallback(folder, ghUrl, e.message);
+      } finally {
+        if (activeFetchController === controller) {
+          activeFetchController = null;
         }
-        readerBody.scrollTop = 0;
-        updateReaderHudState();
       }
     }
 
@@ -5823,6 +6457,11 @@ Calculating the final verification PIN required accounting for three low-level b
     }
 
     function closeReportModal() {
+      if (activeFetchController) {
+        activeFetchController.abort();
+        activeFetchController = null;
+      }
+      activeModalReqId += 1;
       closeLightbox();
       readerModal.classList.add('hidden');
       document.body.style.overflow = '';
@@ -5919,7 +6558,7 @@ Calculating the final verification PIN required accounting for three low-level b
       }
     })();
 
-    // Fuzzy matcher across all 16 ARCHIVE_FOLDERS
+    // Fuzzy matcher across all 17 ARCHIVE_FOLDERS
     function resolveArchiveFolder(query) {
       const q = String(query || '').trim().toLowerCase();
       if (!q) return null;
@@ -6073,13 +6712,13 @@ Calculating the final verification PIN required accounting for three low-level b
         case 'help':
           writeTerm('Available Commands (Tab autocomplete enabled):', 'text-cyanx font-bold');
           writeTerm('  whoami           - Operator profile (Omar Salah / Os)');
-          writeTerm('  ls               - List 16 write-up folders in OmarRing0/WriteUps');
+          writeTerm('  ls               - List 17 write-up folders in OmarRing0/WriteUps');
           writeTerm('  malware          - Jump to 01 // Malware Analysis');
           writeTerm('  systorch         - Jump to 02 // SysTorch Tooling');
           writeTerm('  crackmes         - Jump to 03 // Crackme Archive');
-          writeTerm('  open <query>     - Fuzzy-open any of the 16 reports (e.g. open pitou)');
+          writeTerm('  open <query>     - Fuzzy-open any of the 17 reports (e.g. open medusa)');
           writeTerm('  scan random.exe  - Run simulated SysTorch triage verdict');
-          writeTerm('  yara             - Copy UACModuleSmokeLoader YARA rule');
+          writeTerm('  yara [rule]      - Copy YARA rule (medusa | smokeloader)');
           writeTerm('  crt              - Toggle optional CRT scanline overlay');
           writeTerm('  skills           - Display reversing & malware analysis stack');
           writeTerm('  certs            - Display education & certifications');
@@ -6094,17 +6733,24 @@ Calculating the final verification PIN required accounting for three low-level b
           break;
 
         case 'ls':
-          writeTerm('[+] OmarRing0/WriteUps (16 directories):', 'text-cyanx font-bold');
+          writeTerm('[+] OmarRing0/WriteUps (17 directories):', 'text-cyanx font-bold');
           ARCHIVE_FOLDERS.forEach((f) => {
             writeTerm(`  drwxr-xr-x  ${f.folder}`, 'text-slate-300');
           });
           break;
 
         case 'scan':
-          writeTerm(`[+] SysTorch Static Triage: ${arg || 'random.exe'}`, 'text-cyanx font-bold');
-          writeTerm('    Entropy: 7.95438 [PACKED 99%] | Stub: Themida / WinLicense (.taggant)', 'text-amberx');
-          writeTerm('    MITRE:   T1548.002 (COM Elevation), T1561.002 (MBR/GPT Wiper)', 'text-crimson');
-          writeTerm('    Verdict: 10.0 / 10.0 NIGHTMARE -> Dynamic PE-sieve dump required.', 'text-white');
+          if (arg.toLowerCase().includes('medusa')) {
+            writeTerm('[+] Static Triage Summary: MedusaLocker sample', 'text-rose-400 font-bold');
+            writeTerm('    Packer:  None (direct Ghidra static RE)', 'text-emerald-400');
+            writeTerm('    MITRE:   T1486 (RSA+AES), T1490 (Shadow Copy Wipe), T1548.002 (COM UAC)', 'text-crimson');
+            writeTerm('    IOC:     HKCU\\SOFTWARE\\MDSLK | gvlay6u4g53rxdi5.onion', 'text-amberx');
+          } else {
+            writeTerm(`[+] SysTorch Static Triage: ${arg || 'random.exe'}`, 'text-cyanx font-bold');
+            writeTerm('    Entropy: 7.95438 [PACKED 99%] | Stub: Themida / WinLicense (.taggant)', 'text-amberx');
+            writeTerm('    MITRE:   T1548.002 (COM Elevation), T1561.002 (MBR/GPT Wiper)', 'text-crimson');
+            writeTerm('    Verdict: 10.0 / 10.0 NIGHTMARE -> Dynamic PE-sieve dump required.', 'text-white');
+          }
           break;
 
         case 'malware':
@@ -6124,7 +6770,7 @@ Calculating the final verification PIN required accounting for three low-level b
 
         case 'open': {
           if (!arg) {
-            writeTerm('Usage: open <folder_or_keyword> (press Tab to autocomplete all 16 folders)', 'text-amberx');
+            writeTerm('Usage: open <folder_or_keyword> (press Tab to autocomplete all 17 folders)', 'text-amberx');
             break;
           }
           const matched = resolveArchiveFolder(arg);
@@ -6132,7 +6778,7 @@ Calculating the final verification PIN required accounting for three low-level b
             writeTerm(`[+] Opening ${matched.folder}...`, 'text-cyanx');
             openReportModal(matched.folder, matched.title);
           } else {
-            writeTerm(`[!] No write-up matched "${arg}". Run 'ls' to list all 16 folders.`, 'text-crimson');
+            writeTerm(`[!] No write-up matched "${arg}". Run 'ls' to list all 17 folders.`, 'text-crimson');
           }
           break;
         }
@@ -6143,8 +6789,13 @@ Calculating the final verification PIN required accounting for three low-level b
           break;
 
         case 'yara':
-          copyYaraRule();
-          writeTerm('[+] YARA rule UACModuleSmokeLoader_Themida_MBR_GPT_Wiper copied.', 'text-amberx');
+          if (arg.toLowerCase().includes('smoke') || arg.toLowerCase().includes('mbr')) {
+            copyYaraRule(null, 'yara-rule-raw', 'UACModuleSmokeLoader_Themida_MBR_GPT_Wiper');
+            writeTerm('[+] YARA rule UACModuleSmokeLoader_Themida_MBR_GPT_Wiper copied.', 'text-amberx');
+          } else {
+            copyYaraRule(null, 'yara-rule-medusa-raw', 'MedusaLocker_Ransomware_Static');
+            writeTerm('[+] YARA rule MedusaLocker_Ransomware_Static copied. (Use "yara smokeloader" for wiper rule.)', 'text-rose-300');
+          }
           break;
 
         case 'skills':
@@ -6196,33 +6847,43 @@ Calculating the final verification PIN required accounting for three low-level b
       temp.select();
       try {
         document.execCommand('copy');
-        showToast(`[ COPIED ${label.toUpperCase()}: ${text} ]`);
+        const safeLabel = String(label || 'TEXT').toUpperCase();
+        const preview = String(text || '');
+        showToast(preview.length > 48 ? `[ COPIED ${safeLabel} ]` : `[ COPIED ${safeLabel}: ${preview} ]`);
       } catch (_) {
         showToast('[ COPY FAILED ]');
       }
       document.body.removeChild(temp);
     }
 
-    function copyYaraRule(btnEl) {
-      const ruleText = document.getElementById('yara-rule-raw').value;
+    function copyTextFromTextarea(textareaId, label, btnEl) {
+      const el = document.getElementById(textareaId);
+      if (!el) {
+        showToast(`[ ${label.toUpperCase()} NOT FOUND ]`);
+        return;
+      }
       const temp = document.createElement('textarea');
-      temp.value = ruleText;
+      temp.value = el.value;
       temp.style.position = 'fixed';
       temp.style.opacity = '0';
       document.body.appendChild(temp);
       temp.select();
       try {
         document.execCommand('copy');
-        showToast('[ YARA RULE COPIED TO CLIPBOARD ]');
+        showToast(`[ ${label.toUpperCase()} COPIED TO CLIPBOARD ]`);
         if (btnEl) {
           const orig = btnEl.textContent;
-          btnEl.textContent = '[ COPIED YARA RULE ✓ ]';
+          btnEl.textContent = `[ COPIED ✓ ]`;
           setTimeout(() => { btnEl.textContent = orig; }, 2000);
         }
       } catch (_) {
         showToast('[ COPY FAILED ]');
       }
       document.body.removeChild(temp);
+    }
+
+    function copyYaraRule(btnEl, textareaId = 'yara-rule-medusa-raw', label = 'MedusaLocker_Ransomware_Static') {
+      copyTextFromTextarea(textareaId, `YARA RULE (${label})`, btnEl);
     }
 
     let toastTimer;
