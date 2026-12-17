@@ -985,7 +985,7 @@
             Malware Research &amp; Threat Intelligence Reports
           </h2>
           <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
-            Static and dynamic dissection of real-world Windows malware families. Each dossier jacket, classification bar, paper stock, and stamp adapts visually to what the binary does.
+            Static and dynamic dissection of real-world Windows malware families. Each dossier jacket, classification bar, specimen art, paper stock, and stamp adapts visually to what the binary does.
           </p>
         </div>
 
@@ -995,7 +995,7 @@
             type="button"
             onclick="filterMalware('all')"
             id="mw-filter-all"
-            class="px-3.5 py-2 rounded-lg bg-crimson text-white transition-colors"
+            class="px-3.5 py-2 rounded-lg bg-card border border-white/10 text-slate-300 hover:border-cyanx transition-colors"
           >
             All Types (8)
           </button>
@@ -1018,14 +1018,14 @@
         </div>
       </div>
 
-      <!-- Behavior-Driven File Look Archetype Selector Strip -->
+      <!-- Behavior-Driven File Look Archetype Selector Strip (Defaults to Eraser / Wiper) -->
       <div class="rounded-xl bg-card/90 backdrop-blur-sm border border-white/10 p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
           <span class="font-extrabold text-slate-200 uppercase tracking-wider">Filter by Payload Behavior &amp; File Look:</span>
-          <span id="file-look-active-label" class="text-cyanx">SHOWING: ALL THREAT ARCHETYPES (8 DOSSIERS)</span>
+          <span id="file-look-active-label" class="text-cyanx">FILE LOOK: ERASER / WIPER (SCORCHED HAZARD MANILA)</span>
         </div>
         <div class="flex flex-wrap gap-2 font-mono text-[11px] font-bold">
-          <button type="button" onclick="filterMalware('wiper')" id="mw-filter-wiper" class="px-3 py-1.5 rounded-lg bg-[#1b120e] border border-red-500/45 text-red-300 hover:border-red-400 transition-colors inline-flex items-center gap-1.5">
+          <button type="button" onclick="filterMalware('wiper')" id="mw-filter-wiper" class="px-3 py-1.5 rounded-lg bg-[#1b120e] border border-red-500/45 text-red-300 hover:border-red-400 transition-colors inline-flex items-center gap-1.5 ring-2 ring-white/80 scale-[1.02]">
             <span class="w-2 h-2 rounded-full bg-amberx"></span> Eraser / Wiper
           </button>
           <button type="button" onclick="filterMalware('ransomware')" id="mw-filter-ransomware" class="px-3 py-1.5 rounded-lg bg-[#210d17] border border-rose-500/45 text-rose-300 hover:border-rose-400 transition-colors inline-flex items-center gap-1.5">
@@ -1187,7 +1187,7 @@
       <div class="space-y-8">
 
         <!-- =============================================================== -->
-        <!-- TYPE 01: ERASER / WIPER (Published)                             -->
+        <!-- TYPE 01 (DEFAULT VISIBLE): ERASER / WIPER — UACModuleSmokeLoader -->
         <!-- =============================================================== -->
         <article id="case-01-uac" data-mw-category="published" data-mw-type="wiper" class="dossier-jacket file-look-wiper rounded-xl border overflow-hidden">
           <div class="file-stripe"></div>
@@ -1196,8 +1196,8 @@
           <div class="dossier-tab px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-extrabold tracking-wider">
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
               <span class="px-2 py-0.5 rounded bg-[#181510] text-[#efe9dc]">CASE 01-UAC-0001</span>
-              <span class="px-2 py-0.5 rounded bg-[#991b1b] text-white">TYPE // ERASER · WIPER</span>
-              <span class="text-[#7f1d1d]">TLP:WHITE</span>
+              <span class="px-2 py-0.5 rounded bg-[#b91c1c] text-white">TYPE // ERASER · WIPER</span>
+              <span class="text-[#7f1d1d]">CLASSIFIED // TLP:WHITE</span>
             </div>
             <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-[#292524]">
               <span>FILED: 2026-12-15</span>
@@ -1206,11 +1206,12 @@
           </div>
 
           <div class="p-5 sm:p-7 lg:p-8">
+            <!-- Off-White / Manila Archival Dossier Sheet -->
             <div class="dossier-sheet rounded-lg p-6 sm:p-8 relative overflow-hidden">
               <!-- Rotated Status Rubber Stamp -->
               <div class="intel-stamp stamp-neutralized top-5 right-5 sm:top-6 sm:right-7 text-xs sm:text-sm" aria-label="Status: Neutralized">
                 <div>NEUTRALIZED</div>
-                <div class="text-[8px] tracking-widest text-center opacity-85">SECTOR-0 WIPER</div>
+                <div class="text-[8px] tracking-widest text-center opacity-85">YARA ACTIVE</div>
               </div>
 
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -1248,6 +1249,7 @@
                     </li>
                   </ul>
 
+                  <!-- Secondary Internal Lab Note with Redaction Bar (Hashes/IOCs below remain 100% unredacted) -->
                   <div class="font-mono text-[11px] text-[#475569] pt-1">
                     <span class="font-bold text-[#334155]">INTERNAL LAB NOTE:</span>
                     VM snapshot <span class="redacted-bar" title="Secondary internal note">WIN10-X64-ISO-04</span> · Detonation operator: <span class="redacted-bar" title="Secondary internal note">RING0-LOCAL</span>
@@ -1280,18 +1282,18 @@
                   </div>
                 </div>
 
-                <!-- Right Side: Heavy Wiper Specimen Art + Sample Telemetry & IOCs (5 cols) -->
+                <!-- Right Side: Heavy Eraser Specimen Viewport + Sample Telemetry & IOCs (5 cols) -->
                 <div class="lg:col-span-5 space-y-4">
-                  <!-- Heavy Wiper Specimen Art Viewport -->
+                  <!-- Heavy Eraser / Wiper Specimen Art Viewport -->
                   <div class="specimen-bay rounded-lg h-48 sm:h-52">
                     <canvas class="virus-specimen-canvas relative z-[2] w-full h-full block" data-virus-type="wiper"></canvas>
-                    <div class="absolute top-2 left-2.5 right-2.5 z-[4] flex items-center justify-between font-mono text-[9px] font-bold tracking-wider pointer-events-none">
-                      <span class="px-1.5 py-0.5 rounded bg-black/75 border border-red-500/40 text-red-400">SPECIMEN // SECTOR-0 WIPER</span>
-                      <span class="text-amberx/90">PHYSDRIVE0</span>
+                    <div class="absolute top-2.5 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[10px] font-bold tracking-wider pointer-events-none">
+                      <span class="px-2 py-0.5 rounded bg-black/75 border border-crimson/50 text-crimson">SPECIMEN // SECTOR-0 ANNIHILATOR</span>
+                      <span class="text-amberx/90">ENTROPY 7.95</span>
                     </div>
-                    <div class="absolute bottom-2 left-2.5 right-2.5 z-[4] flex items-center justify-between font-mono text-[9px] text-slate-400 pointer-events-none">
-                      <span>MBR / GPT DESTRUCTOR</span>
-                      <span class="text-red-400/90">ENTROPY 7.95</span>
+                    <div class="absolute bottom-2 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[9px] text-slate-400 pointer-events-none">
+                      <span>TARGET: \\.\PHYSICALDRIVE0</span>
+                      <span class="text-cyanx/80">MBR / GPT WIPE</span>
                     </div>
                   </div>
 
@@ -1340,7 +1342,7 @@
                 </div>
               </div>
 
-              <!-- Collapsible Inline YARA Rule Drawer -->
+              <!-- Collapsible Inline YARA Rule Drawer (Unredacted & Copyable) -->
               <div id="yara-drawer" class="hidden mt-6 rounded-xl bg-[#07090e] border border-[#181510] overflow-hidden">
                 <div class="px-4 py-2.5 bg-panel border-b border-white/10 flex items-center justify-between font-mono text-xs">
                   <span class="text-amberx font-bold">UACModuleSmokeLoader_Themida_MBR_GPT_Wiper.yar</span>
@@ -1375,12 +1377,12 @@
         </article>
 
         <!-- =============================================================== -->
-        <!-- ALL REMAINING MALWARE ARCHETYPES GRID                           -->
+        <!-- ALL REMAINING MALWARE ARCHETYPES GRID (HIDDEN BY DEFAULT)       -->
         <!-- =============================================================== -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
           <!-- TYPE 02: RANSOMWARE -->
-          <article id="case-02-rsm" data-mw-category="pipeline" data-mw-type="ransomware" class="dossier-jacket file-look-ransomware rounded-xl border overflow-hidden flex flex-col">
+          <article id="case-02-rsm" data-mw-category="pipeline" data-mw-type="ransomware" class="dossier-jacket file-look-ransomware rounded-xl border overflow-hidden flex flex-col hidden">
             <div class="file-stripe"></div>
             <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
               <div class="flex items-center gap-2">
@@ -1440,7 +1442,7 @@
           </article>
 
           <!-- TYPE 03: TROJAN / RAT / MASQUERADE LOADER -->
-          <article id="case-03-trj" data-mw-category="pipeline" data-mw-type="trojan" class="dossier-jacket file-look-trojan rounded-xl border overflow-hidden flex flex-col">
+          <article id="case-03-trj" data-mw-category="pipeline" data-mw-type="trojan" class="dossier-jacket file-look-trojan rounded-xl border overflow-hidden flex flex-col hidden">
             <div class="file-stripe"></div>
             <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
               <div class="flex items-center gap-2">
@@ -1500,7 +1502,7 @@
           </article>
 
           <!-- TYPE 04: INFOSTEALER / SPYWARE -->
-          <article id="case-04-inf" data-mw-category="pipeline" data-mw-type="stealer" class="dossier-jacket file-look-stealer rounded-xl border overflow-hidden flex flex-col">
+          <article id="case-04-inf" data-mw-category="pipeline" data-mw-type="stealer" class="dossier-jacket file-look-stealer rounded-xl border overflow-hidden flex flex-col hidden">
             <div class="file-stripe"></div>
             <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
               <div class="flex items-center gap-2">
@@ -1560,7 +1562,7 @@
           </article>
 
           <!-- TYPE 05: ROOTKIT / BOOTKIT (RING-0) -->
-          <article id="case-05-rtk" data-mw-category="pipeline" data-mw-type="rootkit" class="dossier-jacket file-look-rootkit rounded-xl border overflow-hidden flex flex-col">
+          <article id="case-05-rtk" data-mw-category="pipeline" data-mw-type="rootkit" class="dossier-jacket file-look-rootkit rounded-xl border overflow-hidden flex flex-col hidden">
             <div class="file-stripe"></div>
             <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
               <div class="flex items-center gap-2">
@@ -1620,7 +1622,7 @@
           </article>
 
           <!-- TYPE 06: WORM / NETWORK PROPAGATOR -->
-          <article id="case-06-wrm" data-mw-category="pipeline" data-mw-type="worm" class="dossier-jacket file-look-worm rounded-xl border overflow-hidden flex flex-col">
+          <article id="case-06-wrm" data-mw-category="pipeline" data-mw-type="worm" class="dossier-jacket file-look-worm rounded-xl border overflow-hidden flex flex-col hidden">
             <div class="file-stripe"></div>
             <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
               <div class="flex items-center gap-2">
@@ -1680,7 +1682,7 @@
           </article>
 
           <!-- TYPE 07: FILELESS / MEMORY INJECTOR -->
-          <article id="case-07-fls" data-mw-category="pipeline" data-mw-type="fileless" class="dossier-jacket file-look-fileless rounded-xl border overflow-hidden flex flex-col">
+          <article id="case-07-fls" data-mw-category="pipeline" data-mw-type="fileless" class="dossier-jacket file-look-fileless rounded-xl border overflow-hidden flex flex-col hidden">
             <div class="file-stripe"></div>
             <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
               <div class="flex items-center gap-2">
@@ -1740,7 +1742,7 @@
           </article>
 
           <!-- TYPE 08: CRYPTOMINER / PUP -->
-          <article id="case-08-mnr" data-mw-category="pipeline" data-mw-type="miner" class="dossier-jacket file-look-miner rounded-xl border overflow-hidden flex flex-col">
+          <article id="case-08-mnr" data-mw-category="pipeline" data-mw-type="miner" class="dossier-jacket file-look-miner rounded-xl border overflow-hidden flex flex-col hidden">
             <div class="file-stripe"></div>
             <div class="dossier-tab px-5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-extrabold tracking-wider">
               <div class="flex items-center gap-2">
@@ -1822,18 +1824,18 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <!-- Left Column: Live Canvas Entity Mascot (Synced to Active Background Entity) + Links (5 cols) -->
+        <!-- Left Column: Live Canvas Entity Mascot (Distinct from Active Background Entity) + Links (5 cols) -->
         <div class="lg:col-span-5 rounded-xl bg-card/90 backdrop-blur-sm border border-white/10 overflow-hidden">
           <div class="px-4 py-2.5 bg-panel border-b border-white/10 flex items-center justify-between font-mono text-xs">
-            <span class="text-cyanx font-bold">systorch.exe // <span id="systorch-entity-label">SKULL</span></span>
+            <span class="text-cyanx font-bold">systorch.exe // <span id="systorch-entity-label">REAPER</span></span>
             <span class="text-slate-500">Live Mascot</span>
           </div>
 
           <div class="relative bg-[#06080c] h-64 sm:h-72 flex items-center justify-center overflow-hidden">
             <canvas id="systorch-mascot-canvas" class="w-full h-full block"></canvas>
             <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-slate-500 pointer-events-none">
-              <span>ENTITY_SYNC: ACTIVE</span>
-              <span id="systorch-entity-hex" class="text-cyanx/80">RING0::MASCOT</span>
+              <span>ALT_SPECIMEN: ACTIVE</span>
+              <span id="systorch-entity-hex" class="text-cyanx/80">ALT_ENTITY::REAPER</span>
             </div>
           </div>
 
@@ -2722,7 +2724,7 @@
     let prefersReducedMotion = reducedMotionQuery.matches;
 
     // =========================================================================
-    // 1. BATTERY & MOTION-AWARE RANDOM CYBERNETIC ENTITY CANVAS (+ SYSTORCH SYNC)
+    // 1. BATTERY & MOTION-AWARE RANDOM CYBERNETIC ENTITY CANVAS (+ SYSTORCH ALT)
     // =========================================================================
     const bgCanvas = document.getElementById('entity-canvas');
     const ctx = bgCanvas.getContext('2d');
@@ -2737,29 +2739,42 @@
     const ENTITY_KEYS = ['SKULL', 'REAPER', 'DAEMON', 'PHANTOM', 'OVERRIDER', 'WIDOW', 'SILICON', 'CFG_NODE', 'RING_0', 'CIPHER', 'PE_STRUCT'];
     const ENTITY_ALPHA = 0.82;
     let currentEntity = 'SKULL';
+    let systorchEntity = 'REAPER';
 
     function selectRandomEntity() {
       let prevEntity = null;
+      let prevMascot = null;
       try {
         prevEntity = sessionStorage.getItem('os_ring0_prev_entity');
+        prevMascot = sessionStorage.getItem('os_ring0_prev_mascot');
       } catch (_) {
         // Ignore storage restrictions in sandboxed environments
       }
 
-      const pool = prevEntity && ENTITY_KEYS.includes(prevEntity)
+      const bgPool = prevEntity && ENTITY_KEYS.includes(prevEntity)
         ? ENTITY_KEYS.filter((k) => k !== prevEntity)
         : ENTITY_KEYS;
 
-      const selected = pool[Math.floor(Math.random() * pool.length)];
-      currentEntity = selected;
+      const selectedBg = bgPool[Math.floor(Math.random() * bgPool.length)];
+      currentEntity = selectedBg;
+
+      // Always pick SysTorch art from the other entities so it differs from the running background
+      let mascotPool = ENTITY_KEYS.filter((k) => k !== selectedBg);
+      if (prevMascot && mascotPool.includes(prevMascot) && mascotPool.length > 1) {
+        mascotPool = mascotPool.filter((k) => k !== prevMascot);
+      }
+
+      const selectedMascot = mascotPool[Math.floor(Math.random() * mascotPool.length)];
+      systorchEntity = selectedMascot;
 
       const mascotLabel = document.getElementById('systorch-entity-label');
       const mascotHex = document.getElementById('systorch-entity-hex');
-      if (mascotLabel) mascotLabel.textContent = selected;
-      if (mascotHex) mascotHex.textContent = `ENTITY::${selected}`;
+      if (mascotLabel) mascotLabel.textContent = selectedMascot;
+      if (mascotHex) mascotHex.textContent = `ALT_ENTITY::${selectedMascot}`;
 
       try {
-        sessionStorage.setItem('os_ring0_prev_entity', selected);
+        sessionStorage.setItem('os_ring0_prev_entity', selectedBg);
+        sessionStorage.setItem('os_ring0_prev_mascot', selectedMascot);
       } catch (_) {
         // Ignore storage restrictions
       }
@@ -2770,10 +2785,14 @@
     const mouse = { x: cw * 0.52, y: ch * 0.34, tx: cw * 0.52, ty: ch * 0.34 };
 
     function resizeMascotCanvas() {
-      if (!mascotCanvas || !mascotCanvas.parentElement) return;
-      const rect = mascotCanvas.parentElement.getBoundingClientRect();
-      mw = mascotCanvas.width = Math.max(220, Math.floor(rect.width));
-      mh = mascotCanvas.height = Math.max(220, Math.floor(rect.height));
+      if (!mascotCanvas) return;
+      const rect = mascotCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      mw = Math.max(1, Math.floor(rect.width));
+      mh = Math.max(1, Math.floor(rect.height));
+      mascotCanvas.width = mw * dpr;
+      mascotCanvas.height = mh * dpr;
+      if (mascotCtx) mascotCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     window.addEventListener('resize', () => {
@@ -2781,10 +2800,8 @@
       ch = bgCanvas.height = window.innerHeight;
       resizeMascotCanvas();
       initScene();
-      if (prefersReducedMotion) {
-        drawBgFrame(0);
-        drawMascotFrame(0);
-      }
+      if (prefersReducedMotion || !isHeroInView) drawBackgroundFrame(performance.now());
+      drawMascotFrame(performance.now());
     });
 
     window.addEventListener('mousemove', (e) => {
@@ -2843,25 +2860,23 @@
     }
 
     initScene();
-    resizeMascotCanvas();
 
     function getEntityAnchor() {
-      const paraX = Math.max(-14, Math.min(14, ((mouse.x / Math.max(1, cw)) - 0.5) * 26));
-      const paraY = Math.max(-14, Math.min(14, ((mouse.y / Math.max(1, ch)) - 0.5) * 26));
+      const paraX = prefersReducedMotion ? 0 : Math.max(-14, Math.min(14, ((mouse.x / Math.max(1, cw)) - 0.5) * 26));
+      const paraY = prefersReducedMotion ? 0 : Math.max(-14, Math.min(14, ((mouse.y / Math.max(1, ch)) - 0.5) * 26));
       const cx = (cw >= 1024 ? cw * 0.52 : cw * 0.50) + paraX;
       const cy = (cw >= 1024 ? Math.min(ch * 0.35, 300) : Math.min(ch * 0.32, 260)) + paraY;
       const scale = Math.min(cw, ch) * (cw >= 1024 ? 0.0024 : 0.0021);
-      return { cx, cy, scale };
+      return { cx, cy, scale, lookTargetX: mouse.x, lookTargetY: mouse.y };
     }
 
     function getMascotAnchor() {
       const cx = mw * 0.5;
-      const cy = mh * 0.5;
-      const scale = Math.min(mw, mh) * 0.0022;
-      return { cx, cy, scale };
+      const cy = mh * 0.48;
+      const scale = Math.min(mw, mh) * 0.00255;
+      return { cx, cy, scale, lookTargetX: cx + Math.sin(performance.now() * 0.0012) * 35, lookTargetY: cy - 8 };
     }
 
-    // Shared Cyber-Anatomical PCB Traces & Dual Targeting Reticles
     function drawCyberHudFrame(c, time, baseAlpha) {
       const traces = [
         [[-108, -70], [-165, -70], [-195, -100], [-255, -100]],
@@ -2915,7 +2930,6 @@
       c.setLineDash([]);
     }
 
-    // Shared Cursor-Tracking Crimson Cyber-Optic with Cyan Reticle Ring
     function drawCyberOptic(c, x, y, radius, lookX, lookY, baseAlpha, ringScale = 1) {
       c.save();
       c.shadowColor = '#ff2a55';
@@ -2934,11 +2948,8 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 0: SKULL
-    // -------------------------------------------------------------------------
     function drawEntitySkull(c, anchor, time, baseAlpha) {
-      const { cx, cy, scale } = anchor;
+      const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0022) * 0.022;
 
       c.save();
@@ -3011,8 +3022,8 @@
       c.fill();
       c.stroke();
 
-      const lookX = Math.max(-5, Math.min(5, (mouse.x - cx) * 0.012));
-      const lookY = Math.max(-4, Math.min(4, (mouse.y - cy) * 0.012));
+      const lookX = Math.max(-5, Math.min(5, (lookTargetX - cx) * 0.012));
+      const lookY = Math.max(-4, Math.min(4, (lookTargetY - cy) * 0.012));
       drawCyberOptic(c, -50, 6, 6, lookX, lookY, baseAlpha, 1.0);
       drawCyberOptic(c, 50, 6, 6, lookX, lookY, baseAlpha, 1.0);
 
@@ -3058,11 +3069,8 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 1: WIDOW (Cybernetic Arachnid / Widow)
-    // -------------------------------------------------------------------------
     function drawEntityWidow(c, anchor, time, baseAlpha) {
-      const { cx, cy, scale } = anchor;
+      const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const breath = Math.sin(time * 0.003) * 4;
 
       c.save();
@@ -3172,8 +3180,8 @@
       c.lineTo(5, 55);
       c.stroke();
 
-      const scanX = Math.max(-4, Math.min(4, (mouse.x - cx) * 0.01));
-      const scanY = Math.max(-3, Math.min(3, (mouse.y - cy) * 0.01));
+      const scanX = Math.max(-4, Math.min(4, (lookTargetX - cx) * 0.01));
+      const scanY = Math.max(-3, Math.min(3, (lookTargetY - cy) * 0.01));
       const eyes = [
         { x: -8, y: 22, r: 4.2, crimson: true },
         { x: 8,  y: 22, r: 4.2, crimson: true },
@@ -3195,9 +3203,6 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 2: SILICON (CPU Die / Silicon Wafer)
-    // -------------------------------------------------------------------------
     function drawEntitySilicon(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3280,9 +3285,6 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 3: CFG_NODE (Control Flow Graph / Disassembly Tree)
-    // -------------------------------------------------------------------------
     function drawEntityCfgNode(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3372,9 +3374,6 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 4: RING_0 (Concentric Protection Rings)
-    // -------------------------------------------------------------------------
     function drawEntityRing0(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3433,9 +3432,6 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 5: CIPHER (Hexagonal Keyhole / Cryptographic Core)
-    // -------------------------------------------------------------------------
     function drawEntityCipher(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3491,9 +3487,6 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 6: PE_STRUCT (Binary / PE Header Anatomy Monolith)
-    // -------------------------------------------------------------------------
     function drawEntityPeStruct(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3555,11 +3548,8 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 7: REAPER (Cyber-Wraith Skull & Crossed Execution Blades)
-    // -------------------------------------------------------------------------
     function drawEntityReaper(c, anchor, time, baseAlpha) {
-      const { cx, cy, scale } = anchor;
+      const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0022) * 0.022;
 
       c.save();
@@ -3667,8 +3657,8 @@
       c.fill();
       c.stroke();
 
-      const lookX = Math.max(-4, Math.min(4, (mouse.x - cx) * 0.012));
-      const lookY = Math.max(-3, Math.min(3, (mouse.y - cy) * 0.012));
+      const lookX = Math.max(-4, Math.min(4, (lookTargetX - cx) * 0.012));
+      const lookY = Math.max(-3, Math.min(3, (lookTargetY - cy) * 0.012));
       drawCyberOptic(c, -35, -9, 5.2, lookX, lookY, baseAlpha, 1.1);
       drawCyberOptic(c, 35, -9, 5.2, lookX, lookY, baseAlpha, 1.1);
 
@@ -3691,11 +3681,8 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 8: DAEMON (Horned Kernel Oni-Skull)
-    // -------------------------------------------------------------------------
     function drawEntityDaemon(c, anchor, time, baseAlpha) {
-      const { cx, cy, scale } = anchor;
+      const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0024) * 0.02;
       const slitPulse = (Math.sin(time * 0.004) + 1) / 2;
 
@@ -3795,8 +3782,8 @@
       c.fill();
       c.stroke();
 
-      const lookX = Math.max(-5, Math.min(5, (mouse.x - cx) * 0.012));
-      const lookY = Math.max(-4, Math.min(4, (mouse.y - cy) * 0.012));
+      const lookX = Math.max(-5, Math.min(5, (lookTargetX - cx) * 0.012));
+      const lookY = Math.max(-4, Math.min(4, (lookTargetY - cy) * 0.012));
       drawCyberOptic(c, -50, 0, 5.8, lookX, lookY, baseAlpha, 1.15);
       drawCyberOptic(c, 50, 0, 5.8, lookX, lookY, baseAlpha, 1.15);
 
@@ -3830,16 +3817,13 @@
         c.moveTo(tx, 74);
         c.lineTo(tx, 106);
       }
-      c.stroke();
+      ctx.stroke();
 
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 9: PHANTOM (Split-Face Biomechanical Skull / Exposed Neural Core)
-    // -------------------------------------------------------------------------
     function drawEntityPhantom(c, anchor, time, baseAlpha) {
-      const { cx, cy, scale } = anchor;
+      const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0023) * 0.02;
       const coreBeat = (Math.sin(time * 0.0045) + 1) / 2;
 
@@ -3919,8 +3903,8 @@
       c.fill();
       c.stroke();
 
-      const lookX = Math.max(-5, Math.min(5, (mouse.x - cx) * 0.012));
-      const lookY = Math.max(-4, Math.min(4, (mouse.y - cy) * 0.012));
+      const lookX = Math.max(-5, Math.min(5, (lookTargetX - cx) * 0.012));
+      const lookY = Math.max(-4, Math.min(4, (lookTargetY - cy) * 0.012));
       drawCyberOptic(c, -50, 5, 5.8, lookX, lookY, baseAlpha, 1.1);
       drawCyberOptic(c, 50, 5, 5.8, lookX, lookY, baseAlpha, 1.1);
 
@@ -3938,11 +3922,8 @@
       c.restore();
     }
 
-    // -------------------------------------------------------------------------
-    // ENTITY 10: OVERRIDER (Sector-0 Wiper Warhead Skull)
-    // -------------------------------------------------------------------------
     function drawEntityOverrider(c, anchor, time, baseAlpha) {
-      const { cx, cy, scale } = anchor;
+      const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0022) * 0.02;
       const turbineRot = time * 0.0012;
 
@@ -4020,8 +4001,8 @@
       c.fill();
       c.stroke();
 
-      const lookX = Math.max(-5, Math.min(5, (mouse.x - cx) * 0.012));
-      const lookY = Math.max(-4, Math.min(4, (mouse.y - cy) * 0.012));
+      const lookX = Math.max(-5, Math.min(5, (lookTargetX - cx) * 0.012));
+      const lookY = Math.max(-4, Math.min(4, (lookTargetY - cy) * 0.012));
       drawCyberOptic(c, -52, -2, 6.0, lookX, lookY, baseAlpha, 1.15);
       drawCyberOptic(c, 52, -2, 6.0, lookX, lookY, baseAlpha, 1.15);
 
@@ -4053,8 +4034,8 @@
       c.restore();
     }
 
-    function renderEntityToTarget(targetCtx, anchor, time, alpha) {
-      switch (currentEntity) {
+    function renderEntityToTarget(targetCtx, anchor, time, alpha, entityKey = currentEntity) {
+      switch (entityKey) {
         case 'WIDOW':
           drawEntityWidow(targetCtx, anchor, time, alpha);
           break;
@@ -4092,13 +4073,11 @@
       }
     }
 
-    function drawBgFrame(time) {
+    function drawBackgroundFrame(time) {
       ctx.clearRect(0, 0, cw, ch);
 
-      if (!prefersReducedMotion) {
-        mouse.x += (mouse.tx - mouse.x) * 0.06;
-        mouse.y += (mouse.ty - mouse.y) * 0.06;
-      }
+      mouse.x += (mouse.tx - mouse.x) * 0.06;
+      mouse.y += (mouse.ty - mouse.y) * 0.06;
 
       // Ambient radial cursor glow
       const grad = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 340);
@@ -4108,7 +4087,7 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, cw, ch);
 
-      renderEntityToTarget(ctx, getEntityAnchor(), time, ENTITY_ALPHA);
+      renderEntityToTarget(ctx, getEntityAnchor(), time, ENTITY_ALPHA, currentEntity);
 
       // Drifting Opcodes
       ctx.font = '11px "JetBrains Mono", monospace';
@@ -4165,1005 +4144,915 @@
       mascotCtx.fillStyle = mGrad;
       mascotCtx.fillRect(0, 0, mw, mh);
 
-      renderEntityToTarget(mascotCtx, getMascotAnchor(), time, 0.9);
+      renderEntityToTarget(mascotCtx, getMascotAnchor(), time, 0.9, systorchEntity);
     }
 
     // Battery & Visibility Lifecycle: Pause RAF when tab hidden, hero/mascot off-screen, or reduced-motion active
-    let isHeroVisible = true;
-    let isMascotVisible = false;
+    let isHeroInView = true;
+    let isMascotInView = false;
     let bgRafId = null;
     let mascotRafId = null;
 
-    function bgRenderLoop(time) {
-      bgRafId = null;
-      if (prefersReducedMotion || document.hidden || !isHeroVisible) return;
-      drawBgFrame(time);
-      bgRafId = requestAnimationFrame(bgRenderLoop);
-    }
-
-    function syncBgAnimation() {
-      if (prefersReducedMotion) {
-        if (bgRafId) {
-          cancelAnimationFrame(bgRafId);
-          bgRafId = null;
-        }
-        drawBgFrame(0);
+    function bgAnimationStep(time) {
+      if (document.hidden || !isHeroInView || prefersReducedMotion) {
+        bgRafId = null;
         return;
       }
+      drawBackgroundFrame(time);
+      bgRafId = requestAnimationFrame(bgAnimationStep);
+    }
 
-      if (!document.hidden && isHeroVisible) {
-        if (!bgRafId) bgRafId = requestAnimationFrame(bgRenderLoop);
-      } else if (bgRafId) {
+    function startBackgroundLoop() {
+      if (prefersReducedMotion) {
+        drawBackgroundFrame(performance.now());
+        return;
+      }
+      if (!document.hidden && isHeroInView && bgRafId === null) {
+        bgRafId = requestAnimationFrame(bgAnimationStep);
+      }
+    }
+
+    function stopBackgroundLoop() {
+      if (bgRafId !== null) {
         cancelAnimationFrame(bgRafId);
         bgRafId = null;
       }
     }
 
-    function mascotRenderLoop(time) {
-      mascotRafId = null;
-      if (prefersReducedMotion || document.hidden || !isMascotVisible) return;
-      drawMascotFrame(time);
-      mascotRafId = requestAnimationFrame(mascotRenderLoop);
-    }
-
-    function syncMascotAnimation() {
-      if (!mascotCanvas) return;
-      if (prefersReducedMotion) {
-        if (mascotRafId) {
-          cancelAnimationFrame(mascotRafId);
-          mascotRafId = null;
-        }
-        drawMascotFrame(0);
+    function mascotAnimationStep(time) {
+      if (document.hidden || !isMascotInView || prefersReducedMotion) {
+        mascotRafId = null;
         return;
       }
+      drawMascotFrame(time);
+      mascotRafId = requestAnimationFrame(mascotAnimationStep);
+    }
 
-      if (!document.hidden && isMascotVisible) {
-        if (!mascotRafId) mascotRafId = requestAnimationFrame(mascotRenderLoop);
-      } else if (mascotRafId) {
+    function startMascotLoop() {
+      if (!mascotCanvas) return;
+      resizeMascotCanvas();
+      if (prefersReducedMotion) {
+        drawMascotFrame(performance.now());
+        return;
+      }
+      if (!document.hidden && isMascotInView && mascotRafId === null) {
+        mascotRafId = requestAnimationFrame(mascotAnimationStep);
+      }
+    }
+
+    function stopMascotLoop() {
+      if (mascotRafId !== null) {
         cancelAnimationFrame(mascotRafId);
         mascotRafId = null;
       }
     }
 
-    document.addEventListener('visibilitychange', () => {
-      syncBgAnimation();
-      syncMascotAnimation();
-    });
-
+    const heroEl = document.getElementById('hero-section');
     if ('IntersectionObserver' in window) {
-      const heroEl = document.getElementById('hero-section');
       if (heroEl) {
-        const heroObserver = new IntersectionObserver((entries) => {
-          isHeroVisible = entries.some((entry) => entry.isIntersecting);
-          syncBgAnimation();
-        }, { threshold: 0.02 });
+        const heroObserver = new IntersectionObserver(
+          (entries) => {
+            isHeroInView = entries[0].isIntersecting;
+            if (isHeroInView) startBackgroundLoop();
+            else stopBackgroundLoop();
+          },
+          { threshold: 0.02 }
+        );
         heroObserver.observe(heroEl);
       }
 
       if (mascotCanvas) {
-        const mascotObserver = new IntersectionObserver((entries) => {
-          isMascotVisible = entries.some((entry) => entry.isIntersecting);
-          if (isMascotVisible) resizeMascotCanvas();
-          syncMascotAnimation();
-        }, { threshold: 0.05 });
+        const mascotObserver = new IntersectionObserver(
+          (entries) => {
+            isMascotInView = entries[0].isIntersecting;
+            if (isMascotInView) startMascotLoop();
+            else stopMascotLoop();
+          },
+          { threshold: 0.05 }
+        );
         mascotObserver.observe(mascotCanvas);
       }
     }
 
-    reducedMotionQuery.addEventListener('change', (e) => {
-      prefersReducedMotion = e.matches;
-      syncBgAnimation();
-      syncMascotAnimation();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopBackgroundLoop();
+        stopMascotLoop();
+        if (typeof pauseAllSpecimenLoops === 'function') pauseAllSpecimenLoops();
+      } else {
+        startBackgroundLoop();
+        startMascotLoop();
+        if (typeof resumeVisibleSpecimenLoops === 'function') resumeVisibleSpecimenLoops();
+      }
     });
 
-    // Initial render
-    drawBgFrame(0);
-    drawMascotFrame(0);
-    syncBgAnimation();
-
-    // =========================================================================
-    // 1B. HEAVY BIOMECHANICAL / CYBER-THREAT SPECIMEN ARTWORKS (ALL 8 TYPES)
-    // =========================================================================
-    function drawSpecimenReticle(c, radiusOuter, radiusInner, primaryRgba, secondaryRgba, time) {
-      const rot1 = time * 0.00045;
-      const rot2 = -time * 0.0007;
-
-      c.save();
-      c.rotate(rot1);
-      c.strokeStyle = primaryRgba;
-      c.lineWidth = 1.4;
-      c.setLineDash([16, 8]);
-      c.beginPath();
-      c.arc(0, 0, radiusOuter, 0, Math.PI * 2);
-      c.stroke();
-      c.restore();
-
-      c.save();
-      c.rotate(rot2);
-      c.strokeStyle = secondaryRgba;
-      c.lineWidth = 1.2;
-      c.setLineDash([5, 9]);
-      c.beginPath();
-      c.arc(0, 0, radiusInner, 0, Math.PI * 2);
-      c.stroke();
-      c.restore();
-      c.setLineDash([]);
-
-      // Heavy corner armor bracket ticks
-      const b = radiusOuter + 10;
-      c.strokeStyle = primaryRgba;
-      c.lineWidth = 1.8;
-      [
-        [-b, -b + 14, -b, -b, -b + 14, -b],
-        [b - 14, -b, b, -b, b, -b + 14],
-        [-b, b - 14, -b, b, -b + 14, b],
-        [b - 14, b, b, b, b, b - 14]
-      ].forEach(([x1, y1, x2, y2, x3, y3]) => {
-        c.beginPath();
-        c.moveTo(x1, y1);
-        c.lineTo(x2, y2);
-        c.lineTo(x3, y3);
-        c.stroke();
+    if (reducedMotionQuery.addEventListener) {
+      reducedMotionQuery.addEventListener('change', (e) => {
+        prefersReducedMotion = e.matches;
+        if (prefersReducedMotion) {
+          stopBackgroundLoop();
+          stopMascotLoop();
+          drawBackgroundFrame(performance.now());
+          drawMascotFrame(performance.now());
+          if (typeof drawAllStaticSpecimens === 'function') drawAllStaticSpecimens();
+        } else {
+          startBackgroundLoop();
+          startMascotLoop();
+          if (typeof resumeVisibleSpecimenLoops === 'function') resumeVisibleSpecimenLoops();
+        }
       });
     }
 
-    // 01. ERASER / WIPER: Sector-0 Annihilator Warhead & Twin Platter Saws
-    function drawVirusSpecimenWiper(c, time, look) {
-      drawSpecimenReticle(c, 92, 74, 'rgba(255, 42, 85, 0.45)', 'rgba(255, 184, 0, 0.45)', time);
+    resizeMascotCanvas();
+    drawMascotFrame(performance.now());
+    startBackgroundLoop();
 
-      // Twin counter-rotating tungsten circular saw-blades shredding disk platter
-      [-86, 86].forEach((sx, idx) => {
+    // =========================================================================
+    // 1B. HEAVY BIOMECHANICAL CYBER-THREAT SPECIMEN ARTWORKS (ALL 8 ARCHETYPES)
+    // =========================================================================
+    function drawSpecimenWiper(c, w, h, t, mx, my) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const sc = Math.min(w / 320, h / 185);
+      c.save();
+      c.translate(cx, cy);
+      c.scale(sc, sc);
+
+      // Counter-rotating tungsten drive-platter saw blades
+      [-1, 1].forEach((dir) => {
         c.save();
-        c.translate(sx, 14);
-        c.rotate((idx === 0 ? 1 : -1) * time * 0.0028);
-        c.fillStyle = '#07090e';
-        c.strokeStyle = 'rgba(255, 184, 0, 0.85)';
-        c.lineWidth = 1.8;
+        c.rotate(t * 0.0016 * dir);
+        c.strokeStyle = dir < 0 ? 'rgba(255, 184, 0, 0.34)' : 'rgba(255, 42, 85, 0.34)';
+        c.lineWidth = 1.4;
         const teeth = 12;
         c.beginPath();
         for (let i = 0; i < teeth; i++) {
           const a1 = (i * Math.PI * 2) / teeth;
           const a2 = a1 + Math.PI / teeth;
-          const rOut = 32;
-          const rIn = 22;
-          if (i === 0) c.moveTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
-          else c.lineTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
-          c.lineTo(Math.cos(a2) * rIn, Math.sin(a2) * rIn);
+          const r1 = dir < 0 ? 64 : 74;
+          const r2 = dir < 0 ? 73 : 84;
+          if (i === 0) c.moveTo(Math.cos(a1) * r1, Math.sin(a1) * r1);
+          else c.lineTo(Math.cos(a1) * r1, Math.sin(a1) * r1);
+          c.lineTo(Math.cos(a2) * r2, Math.sin(a2) * r2);
         }
         c.closePath();
-        c.fill();
-        c.stroke();
-
-        c.beginPath();
-        c.arc(0, 0, 9, 0, Math.PI * 2);
-        c.strokeStyle = 'rgba(255, 42, 85, 0.9)';
         c.stroke();
         c.restore();
       });
 
-      // Heavy Industrial Demolition Skull Chassis
+      // Heavy armored warhead skull chassis
       c.shadowColor = 'rgba(255, 42, 85, 0.65)';
-      c.shadowBlur = 18;
+      c.shadowBlur = 14;
       c.fillStyle = '#07090e';
       c.strokeStyle = '#ff2a55';
-      c.lineWidth = 2.6;
+      c.lineWidth = 2.2;
       c.beginPath();
-      c.moveTo(-42, -68);
-      c.lineTo(42, -68);
-      c.lineTo(66, -36);
-      c.lineTo(72, 12);
-      c.lineTo(50, 38);
-      c.lineTo(36, 68);
-      c.lineTo(-36, 68);
-      c.lineTo(-50, 38);
-      c.lineTo(-72, 12);
-      c.lineTo(-66, -36);
+      c.moveTo(-36, -62);
+      c.lineTo(36, -62);
+      c.lineTo(54, -34);
+      c.lineTo(58, 12);
+      c.lineTo(40, 36);
+      c.lineTo(30, 66);
+      c.lineTo(-30, 66);
+      c.lineTo(-40, 36);
+      c.lineTo(-58, 12);
+      c.lineTo(-54, -34);
       c.closePath();
       c.fill();
       c.stroke();
       c.shadowBlur = 0;
 
-      // Vertical plasma laser scribe line cutting down center
-      const beamPulse = 0.65 + Math.sin(time * 0.008) * 0.35;
-      c.strokeStyle = `rgba(255, 184, 0, ${beamPulse})`;
+      // Vertical plasma sector-0 laser beam slicing across forehead
+      const laserPulse = 0.65 + 0.35 * Math.sin(t * 0.006);
+      c.strokeStyle = `rgba(255, 184, 0, ${laserPulse})`;
       c.lineWidth = 2.2;
       c.beginPath();
       c.moveTo(0, -76);
-      c.lineTo(0, 76);
+      c.lineTo(0, -14);
       c.stroke();
 
-      // Armored brow plates & glowing crimson-amber optics
+      // Visor eye sockets + cursor-reactive crimson optics
       c.fillStyle = '#040507';
       c.strokeStyle = '#ffb800';
-      c.lineWidth = 1.8;
-      c.beginPath();
-      c.moveTo(-52, -16);
-      c.lineTo(-14, -6);
-      c.lineTo(-18, 14);
-      c.lineTo(-48, 10);
-      c.closePath();
-      c.fill();
-      c.stroke();
-
-      c.beginPath();
-      c.moveTo(52, -16);
-      c.lineTo(14, -6);
-      c.lineTo(18, 14);
-      c.lineTo(48, 10);
-      c.closePath();
-      c.fill();
-      c.stroke();
-
-      c.shadowColor = '#ff2a55';
-      c.shadowBlur = 14;
-      c.fillStyle = '#ff2a55';
-      c.beginPath();
-      c.arc(-32 + look.x, 3 + look.y, 4.5, 0, Math.PI * 2);
-      c.arc(32 + look.x, 3 + look.y, 4.5, 0, Math.PI * 2);
-      c.fill();
-      c.shadowBlur = 0;
-
-      // Heavy Mandible Piston Grille
-      c.strokeStyle = '#ffb800';
       c.lineWidth = 1.6;
-      c.strokeRect(-28, 34, 56, 22);
-      for (let tx = -18; tx <= 18; tx += 9) {
+      c.beginPath();
+      c.moveTo(-42, -12);
+      c.lineTo(-10, -4);
+      c.lineTo(-13, 14);
+      c.lineTo(-40, 10);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      c.beginPath();
+      c.moveTo(42, -12);
+      c.lineTo(10, -4);
+      c.lineTo(13, 14);
+      c.lineTo(40, 10);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      const lx = (mx - 0.5) * 6;
+      const ly = (my - 0.5) * 4;
+      [-26, 26].forEach((ex) => {
+        c.fillStyle = '#ff2a55';
         c.beginPath();
+        c.arc(ex + lx, 3 + ly, 4.2, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = '#00f0ff';
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.arc(ex + lx, 3 + ly, 8.2, 0, Math.PI * 2);
+        c.stroke();
+      });
+
+      // Heavy respirator mandible & teeth grille
+      c.strokeStyle = '#00f0ff';
+      c.lineWidth = 1.4;
+      c.strokeRect(-26, 34, 52, 22);
+      c.beginPath();
+      c.moveTo(-26, 45);
+      c.lineTo(26, 45);
+      for (let tx = -18; tx <= 18; tx += 9) {
         c.moveTo(tx, 34);
         c.lineTo(tx, 56);
-        c.stroke();
       }
+      c.stroke();
+      c.restore();
     }
 
-    // 02. RANSOMWARE: Crypto-Vault Leviathan & Interlocking Extortion Chains
-    function drawVirusSpecimenRansomware(c, time, look) {
-      drawSpecimenReticle(c, 92, 72, 'rgba(244, 63, 94, 0.5)', 'rgba(251, 191, 36, 0.45)', time);
+    function drawSpecimenRansomware(c, w, h, t) {
+      const cx = w * 0.5;
+      const cy = h * 0.53;
+      const sc = Math.min(w / 320, h / 185);
+      c.save();
+      c.translate(cx, cy);
+      c.scale(sc, sc);
 
-      // Diagonal heavy cyber-chains locking the vault
-      c.strokeStyle = 'rgba(251, 191, 36, 0.65)';
-      c.lineWidth = 2.2;
-      [
-        [[-135, -75], [135, 75]],
-        [[-135, 75], [135, -75]]
-      ].forEach(([p1, p2]) => {
-        c.beginPath();
-        c.moveTo(p1[0], p1[1]);
-        c.lineTo(p2[0], p2[1]);
-        c.stroke();
-
-        for (let t = 0.12; t <= 0.88; t += 0.15) {
-          const lx = p1[0] + (p2[0] - p1[0]) * t;
-          const ly = p1[1] + (p2[1] - p1[1]) * t;
-          c.fillStyle = '#09070c';
-          c.strokeStyle = '#f43f5e';
-          c.lineWidth = 1.6;
-          c.beginPath();
-          c.arc(lx, ly, 4.5, 0, Math.PI * 2);
-          c.fill();
-          c.stroke();
+      // Heavy diagonal steel & crimson chains locking the vault
+      c.strokeStyle = 'rgba(244, 63, 94, 0.45)';
+      c.lineWidth = 2.0;
+      [-1, 1].forEach((dir) => {
+        for (let i = -4; i <= 4; i++) {
+          const lx = i * 24;
+          const ly = i * 14 * dir;
+          c.strokeRect(lx - 10, ly - 5, 20, 10);
         }
       });
 
-      // Heavy Shackle Arch
+      // Shackle arch
       c.strokeStyle = '#fbbf24';
-      c.lineWidth = 6;
+      c.lineWidth = 5.5;
       c.beginPath();
-      c.arc(0, -24, 34, Math.PI, 0, false);
-      c.lineTo(34, 4);
-      c.moveTo(-34, -24);
-      c.lineTo(-34, 4);
+      c.arc(0, -24, 30, Math.PI, 0, false);
+      c.lineTo(30, -2);
+      c.moveTo(-30, -24);
+      c.lineTo(-30, -2);
       c.stroke();
 
-      // Armored Octagonal Crypto-Vault Chassis
-      c.shadowColor = 'rgba(244, 63, 94, 0.7)';
-      c.shadowBlur = 20;
-      c.fillStyle = '#0d070c';
+      // Armored octagonal crypto-vault body
+      c.shadowColor = 'rgba(244, 63, 94, 0.65)';
+      c.shadowBlur = 16;
+      c.fillStyle = '#09070d';
       c.strokeStyle = '#f43f5e';
-      c.lineWidth = 2.8;
+      c.lineWidth = 2.4;
       c.beginPath();
-      c.moveTo(-36, -12);
-      c.lineTo(36, -12);
-      c.lineTo(54, 8);
-      c.lineTo(54, 48);
-      c.lineTo(34, 66);
-      c.lineTo(-34, 66);
-      c.lineTo(-54, 48);
-      c.lineTo(-54, 8);
+      c.moveTo(-40, -10);
+      c.lineTo(40, -10);
+      c.lineTo(52, 6);
+      c.lineTo(52, 54);
+      c.lineTo(36, 68);
+      c.lineTo(-36, 68);
+      c.lineTo(-52, 54);
+      c.lineTo(-52, 6);
       c.closePath();
       c.fill();
       c.stroke();
       c.shadowBlur = 0;
 
-      // Rotating Cipher Tumbler Ring
+      // Rotating cipher combination dial ring
       c.save();
-      c.translate(0, 27);
-      c.rotate(time * 0.0014);
+      c.translate(0, 29);
+      c.rotate(t * 0.0012);
       c.strokeStyle = '#fbbf24';
-      c.lineWidth = 1.8;
-      c.setLineDash([8, 5]);
+      c.lineWidth = 1.6;
+      c.setLineDash([5, 4]);
       c.beginPath();
       c.arc(0, 0, 26, 0, Math.PI * 2);
       c.stroke();
       c.setLineDash([]);
       c.restore();
 
-      // Blazing Crimson Keyhole Core
-      c.shadowColor = '#f43f5e';
-      c.shadowBlur = 16;
-      c.fillStyle = '#f43f5e';
+      // Glowing crimson keyhole core
+      const pulse = 0.7 + 0.3 * Math.sin(t * 0.005);
+      c.fillStyle = `rgba(244, 63, 94, ${pulse})`;
       c.beginPath();
-      c.arc(look.x * 0.6, 21 + look.y * 0.6, 8, 0, Math.PI * 2);
+      c.arc(0, 23, 8, 0, Math.PI * 2);
       c.fill();
       c.beginPath();
-      c.moveTo(-5 + look.x * 0.6, 25 + look.y * 0.6);
-      c.lineTo(5 + look.x * 0.6, 25 + look.y * 0.6);
-      c.lineTo(8 + look.x * 0.6, 44 + look.y * 0.6);
-      c.lineTo(-8 + look.x * 0.6, 44 + look.y * 0.6);
+      c.moveTo(-5, 27);
+      c.lineTo(5, 27);
+      c.lineTo(8, 46);
+      c.lineTo(-8, 46);
       c.closePath();
       c.fill();
-      c.shadowBlur = 0;
+
+      c.restore();
     }
 
-    // 03. TROJAN / RAT: Split-Armor Janus Chimera (Signed Host Exterior / Parasite Core)
-    function drawVirusSpecimenTrojan(c, time, look) {
-      drawSpecimenReticle(c, 92, 74, 'rgba(56, 189, 248, 0.48)', 'rgba(255, 42, 85, 0.48)', time);
-
-      // Left Half: Sleek Signed-Host Steel Armor Plate
-      c.fillStyle = '#07111d';
-      c.strokeStyle = '#38bdf8';
-      c.lineWidth = 2.6;
-      c.beginPath();
-      c.moveTo(-2, -68);
-      c.lineTo(-46, -54);
-      c.lineTo(-66, -12);
-      c.lineTo(-56, 42);
-      c.lineTo(-22, 68);
-      c.lineTo(-2, 68);
-      c.closePath();
-      c.fill();
-      c.stroke();
-
-      // Left "Trusted" Shield Circuit Lines
-      c.strokeStyle = 'rgba(56, 189, 248, 0.65)';
-      c.lineWidth = 1.4;
-      c.beginPath();
-      c.moveTo(-44, -36);
-      c.lineTo(-16, -24);
-      c.lineTo(-16, 48);
-      c.stroke();
-
-      // Calm Cyan Host Scanner Eye
-      c.shadowColor = '#38bdf8';
-      c.shadowBlur = 12;
-      c.fillStyle = '#38bdf8';
-      c.fillRect(-44 + look.x * 0.6, -4 + look.y * 0.6, 22, 6);
-      c.shadowBlur = 0;
-
-      // Right Half: Hinged-Open Armor Shell + Exposed Crimson RAT Parasite Core
-      const hingeAngle = 0.22 + Math.sin(time * 0.0025) * 0.06;
+    function drawSpecimenTrojan(c, w, h, t) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const sc = Math.min(w / 320, h / 185);
+      const flap = 0.5 + 0.5 * Math.sin(t * 0.0024);
       c.save();
-      c.translate(58, -42);
-      c.rotate(hingeAngle);
-      c.fillStyle = 'rgba(7, 17, 29, 0.85)';
-      c.strokeStyle = 'rgba(56, 189, 248, 0.7)';
-      c.lineWidth = 2.0;
+      c.translate(cx, cy);
+      c.scale(sc, sc);
+
+      // Outer cybernetic Trojan horse / Janus visor silhouette
+      c.fillStyle = '#070c14';
+      c.strokeStyle = '#38bdf8';
+      c.lineWidth = 2.1;
       c.beginPath();
-      c.moveTo(0, 0);
-      c.lineTo(26, 28);
-      c.lineTo(18, 86);
-      c.lineTo(-12, 104);
+      c.moveTo(-64, -56);
+      c.lineTo(48, -56);
+      c.lineTo(74, -18);
+      c.lineTo(58, 56);
+      c.lineTo(-58, 56);
+      c.lineTo(-74, -18);
       c.closePath();
       c.fill();
       c.stroke();
-      c.restore();
 
-      // Exposed Crimson Biomechanical RAT Skull Core on Right
-      c.shadowColor = 'rgba(255, 42, 85, 0.7)';
-      c.shadowBlur = 16;
-      c.fillStyle = '#12060b';
+      // Left half: Clean signed-executable armor plate
+      c.fillStyle = 'rgba(56, 189, 248, 0.14)';
+      c.fillRect(-56, -42, 52, 84);
+      c.strokeStyle = '#38bdf8';
+      c.lineWidth = 1.4;
+      c.strokeRect(-56, -42, 52, 84);
+      c.font = 'bold 8px "JetBrains Mono", monospace';
+      c.fillStyle = '#7dd3fc';
+      c.fillText('SIGNED', -48, -14);
+      c.fillText('CERT_OK', -48, 2);
+      c.fillText('0x5A4D', -48, 18);
+
+      // Right half: Hinged armor flap revealing crimson RAT parasite core
+      c.fillStyle = '#14070d';
       c.strokeStyle = '#ff2a55';
-      c.lineWidth = 2.4;
-      c.beginPath();
-      c.moveTo(4, -60);
-      c.lineTo(42, -44);
-      c.lineTo(54, -4);
-      c.lineTo(40, 38);
-      c.lineTo(18, 62);
-      c.lineTo(4, 62);
-      c.closePath();
-      c.fill();
-      c.stroke();
+      c.lineWidth = 1.8;
+      c.fillRect(2, -42, 54, 84);
+      c.strokeRect(2, -42, 54, 84);
 
-      // Blazing Crimson RAT Predator Optic & C2 Tendrils
+      // Crimson RAT core & C2 tendrils
+      c.shadowColor = '#ff2a55';
+      c.shadowBlur = 14;
       c.fillStyle = '#ff2a55';
       c.beginPath();
-      c.arc(26 + look.x, -2 + look.y, 5.5, 0, Math.PI * 2);
+      c.arc(29, 0, 12 + flap * 3, 0, Math.PI * 2);
       c.fill();
       c.shadowBlur = 0;
 
       c.strokeStyle = '#ff2a55';
-      c.lineWidth = 1.6;
-      c.beginPath();
-      c.moveTo(48, 12);
-      c.bezierCurveTo(86, 12, 92, -32, 128, -32);
-      c.moveTo(44, 28);
-      c.bezierCurveTo(84, 28, 96, 56, 132, 56);
-      c.stroke();
+      c.lineWidth = 1.5;
+      [[-24, -22], [22, -26], [-20, 26], [24, 24]].forEach(([dx, dy]) => {
+        c.beginPath();
+        c.moveTo(29, 0);
+        c.quadraticCurveTo(29 + dx * 0.4, dy * 1.2, 29 + dx, dy);
+        c.stroke();
+      });
+
+      // Hinged door swinging open
+      c.save();
+      c.translate(56, -42);
+      c.rotate(-0.22 - flap * 0.25);
+      c.fillStyle = 'rgba(2, 132, 199, 0.28)';
+      c.strokeStyle = '#38bdf8';
+      c.lineWidth = 1.5;
+      c.fillRect(-16, 0, 16, 84);
+      c.strokeRect(-16, 0, 16, 84);
+      c.restore();
+
+      c.restore();
     }
 
-    // 04. INFOSTEALER: Wiretap Siphon Arachnid & Credential Data Bus
-    function drawVirusSpecimenStealer(c, time, look) {
-      drawSpecimenReticle(c, 92, 74, 'rgba(20, 184, 166, 0.48)', 'rgba(255, 184, 0, 0.45)', time);
+    function drawSpecimenStealer(c, w, h, t) {
+      const cx = w * 0.5;
+      const cy = h * 0.48;
+      const sc = Math.min(w / 320, h / 185);
+      c.save();
+      c.translate(cx, cy);
+      c.scale(sc, sc);
 
-      // Glowing Horizontal Data Bus at Bottom (DPAPI / Browser Tokens)
-      const busY = 56;
-      c.strokeStyle = 'rgba(20, 184, 166, 0.75)';
-      c.lineWidth = 2.2;
+      // Bottom DPAPI / Credential data bus line
+      c.strokeStyle = 'rgba(20, 184, 166, 0.55)';
+      c.lineWidth = 2.0;
       c.beginPath();
-      c.moveTo(-136, busY);
-      c.lineTo(136, busY);
-      c.moveTo(-136, busY + 8);
-      c.lineTo(136, busY + 8);
+      c.moveTo(-125, 58);
+      c.lineTo(125, 58);
       c.stroke();
 
-      // 6 Articulated Hydraulic Syringe Legs Piercing the Data Bus
+      // 6 articulated hydraulic syringe legs siphoning data packets
       [-1, 1].forEach((dir) => {
         [
-          { bx: 18, by: -8, kx: 68, ky: -42, tx: 102, ty: busY },
-          { bx: 22, by: 4,  kx: 58, ky: -12, tx: 74,  ty: busY },
-          { bx: 16, by: 14, kx: 42, ky: 18,  tx: 46,  ty: busY }
+          { kx: 52, ky: -18, fx: 84, fy: 58 },
+          { kx: 68, ky: 6,   fx: 106, fy: 58 },
+          { kx: 42, ky: 22,  fx: 62, fy: 58 }
         ].forEach((leg, idx) => {
-          const flex = Math.sin(time * 0.004 + idx * 1.2) * 3;
-          c.strokeStyle = idx === 1 ? '#ffb800' : '#14b8a6';
-          c.lineWidth = 2.0;
+          const jitter = Math.sin(t * 0.005 + idx * 1.3) * 3;
+          c.strokeStyle = idx === 1 ? '#f59e0b' : '#14b8a6';
+          c.lineWidth = 1.8;
           c.beginPath();
-          c.moveTo(leg.bx * dir, leg.by);
-          c.lineTo((leg.kx + flex) * dir, leg.ky - flex);
-          c.lineTo(leg.tx * dir, leg.ty);
+          c.moveTo(18 * dir, -4);
+          c.lineTo((leg.kx + jitter) * dir, leg.ky);
+          c.lineTo(leg.fx * dir, leg.fy);
           c.stroke();
 
-          // Siphoned data packet traveling up the leg
-          const t = ((time * 0.0012) + idx * 0.33) % 1;
-          const px = (leg.tx + (leg.kx - leg.tx) * t) * dir;
-          const py = leg.ty + (leg.ky - leg.ty) * t;
+          // Siphoned amber credential packet climbing leg
+          const flow = ((t * 0.0011 + idx * 0.33) % 1);
+          const px = (leg.fx + (leg.kx - leg.fx) * flow) * dir;
+          const py = leg.fy + (leg.ky - leg.fy) * flow;
           c.fillStyle = '#ffb800';
           c.beginPath();
-          c.arc(px, py, 2.8, 0, Math.PI * 2);
+          c.arc(px, py, 2.6, 0, Math.PI * 2);
           c.fill();
         });
       });
 
-      // Armored Siphon Abdomen & Head Cephalothorax
-      c.shadowColor = 'rgba(20, 184, 166, 0.65)';
-      c.shadowBlur = 16;
-      c.fillStyle = '#051212';
+      // Armored arachnid siphon thorax & compound optics
+      c.shadowColor = 'rgba(20, 184, 166, 0.55)';
+      c.shadowBlur = 14;
+      c.fillStyle = '#061113';
       c.strokeStyle = '#14b8a6';
-      c.lineWidth = 2.6;
-      c.beginPath();
-      c.moveTo(0, -68);
-      c.lineTo(34, -42);
-      c.lineTo(26, -6);
-      c.lineTo(0, 6);
-      c.lineTo(-26, -6);
-      c.lineTo(-34, -42);
-      c.closePath();
-      c.fill();
-      c.stroke();
-
-      // Head Pod & 6 Compound Wiretap Optics
-      c.strokeStyle = '#ffb800';
       c.lineWidth = 2.2;
       c.beginPath();
-      c.moveTo(0, 2);
-      c.lineTo(24, 16);
-      c.lineTo(16, 36);
-      c.lineTo(-16, 36);
-      c.lineTo(-24, 16);
+      c.moveTo(0, -48);
+      c.lineTo(34, -22);
+      c.lineTo(26, 22);
+      c.lineTo(0, 34);
+      c.lineTo(-26, 22);
+      c.lineTo(-34, -22);
       c.closePath();
       c.fill();
       c.stroke();
       c.shadowBlur = 0;
 
-      [
-        [-8, 24, 4.0, '#ff2a55'],
-        [8, 24, 4.0, '#ff2a55'],
-        [-15, 17, 2.7, '#14b8a6'],
-        [15, 17, 2.7, '#14b8a6']
-      ].forEach(([ex, ey, r, col]) => {
-        c.fillStyle = col;
+      // Compound sensor eyes
+      [[-10, 4, 4.5], [10, 4, 4.5], [-18, -6, 2.8], [18, -6, 2.8]].forEach(([ex, ey, r]) => {
+        c.fillStyle = '#ffb800';
         c.beginPath();
-        c.arc(ex + look.x * 0.7, ey + look.y * 0.7, r, 0, Math.PI * 2);
-        c.fill();
-      });
-    }
-
-    // 05. ROOTKIT / BOOTKIT: Ring-0 Abyssal Hydra Coiling Through Privilege Rings
-    function drawVirusSpecimenRootkit(c, time, look) {
-      drawSpecimenReticle(c, 92, 74, 'rgba(16, 185, 129, 0.5)', 'rgba(0, 240, 255, 0.4)', time);
-
-      // Concentric Ring-3 / Ring-1 / Ring-0 Kernel Gates Breached
-      [64, 46].forEach((r, idx) => {
-        c.strokeStyle = idx === 1 ? 'rgba(16, 185, 129, 0.75)' : 'rgba(16, 185, 129, 0.35)';
-        c.lineWidth = idx === 1 ? 2.2 : 1.4;
-        c.beginPath();
-        c.arc(0, 0, r, 0.25 * Math.PI, 1.75 * Math.PI);
-        c.stroke();
-      });
-
-      // Coiling Biomechanical Serpent Body
-      const wave = Math.sin(time * 0.003) * 6;
-      c.strokeStyle = '#10b981';
-      c.lineWidth = 10;
-      c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(-110, 48);
-      c.bezierCurveTo(-72, -55 + wave, -24, 65 - wave, 8, 8);
-      c.stroke();
-
-      c.strokeStyle = '#041a13';
-      c.lineWidth = 5;
-      c.stroke();
-
-      // Armored Horned Hydra Dragon Skull at Center (Ring-0)
-      c.shadowColor = 'rgba(16, 185, 129, 0.75)';
-      c.shadowBlur = 18;
-      c.fillStyle = '#04140f';
-      c.strokeStyle = '#10b981';
-      c.lineWidth = 2.6;
-      c.beginPath();
-      c.moveTo(14, -46);
-      c.lineTo(54, -26);
-      c.lineTo(74, 4);
-      c.lineTo(44, 24);
-      c.lineTo(58, 44);
-      c.lineTo(14, 34);
-      c.lineTo(-4, 0);
-      c.closePath();
-      c.fill();
-      c.stroke();
-
-      // Swept Horn & Plasma Fangs
-      c.strokeStyle = '#00f0ff';
-      c.lineWidth = 2.0;
-      c.beginPath();
-      c.moveTo(18, -36);
-      c.quadraticCurveTo(-12, -68, -36, -64);
-      c.moveTo(56, 18);
-      c.lineTo(52, 34);
-      c.lineTo(44, 22);
-      c.stroke();
-
-      // Blazing Emerald-Crimson Kernel Optic
-      c.fillStyle = '#ff2a55';
-      c.beginPath();
-      c.arc(36 + look.x * 0.7, -6 + look.y * 0.7, 5, 0, Math.PI * 2);
-      c.fill();
-      c.shadowBlur = 0;
-    }
-
-    // 06. WORM: Self-Replicating Biomechanical Subnet Ravager
-    function drawVirusSpecimenWorm(c, time, look) {
-      drawSpecimenReticle(c, 92, 74, 'rgba(249, 115, 22, 0.5)', 'rgba(255, 184, 0, 0.45)', time);
-
-      // Subnet Target Nodes Being Infected
-      const targets = [
-        { x: 96, y: -38 },
-        { x: 108, y: 12 },
-        { x: 88, y: 48 }
-      ];
-      targets.forEach((t, idx) => {
-        const pulse = (Math.sin(time * 0.005 + idx) + 1) / 2;
-        c.strokeStyle = `rgba(249, 115, 22, ${0.4 + pulse * 0.5})`;
-        c.lineWidth = 1.5;
-        c.beginPath();
-        c.moveTo(36, 0);
-        c.lineTo(t.x, t.y);
-        c.stroke();
-
-        c.fillStyle = '#120a05';
-        c.strokeStyle = '#f97316';
-        c.beginPath();
-        c.arc(t.x, t.y, 7, 0, Math.PI * 2);
-        c.fill();
-        c.stroke();
-      });
-
-      // Articulated Heavy Armor Worm Segments
-      const segs = [
-        { x: -96, y: 34, r: 15 },
-        { x: -72, y: 16, r: 18 },
-        { x: -46, y: -4, r: 21 },
-        { x: -18, y: -12, r: 24 },
-        { x: 12,  y: -4, r: 26 }
-      ];
-
-      segs.forEach((s, idx) => {
-        const dy = Math.sin(time * 0.004 + idx * 0.9) * 3.5;
-        c.fillStyle = '#120904';
-        c.strokeStyle = idx % 2 === 0 ? '#f97316' : '#ffb800';
-        c.lineWidth = 2.4;
-        c.beginPath();
-        c.arc(s.x, s.y + dy, s.r, 0, Math.PI * 2);
-        c.fill();
-        c.stroke();
-
-        // Glowing plasma reactor vent inside each segment
-        c.fillStyle = 'rgba(249, 115, 22, 0.75)';
-        c.beginPath();
-        c.arc(s.x, s.y + dy, s.r * 0.36, 0, Math.PI * 2);
+        c.arc(ex, ey, r, 0, Math.PI * 2);
         c.fill();
       });
 
-      // Armored Drill Head & SMB Boring Mandibles
-      c.shadowColor = 'rgba(249, 115, 22, 0.75)';
-      c.shadowBlur = 16;
-      c.fillStyle = '#160a04';
-      c.strokeStyle = '#f97316';
-      c.lineWidth = 2.6;
-      c.beginPath();
-      c.moveTo(20, -30);
-      c.lineTo(54, -14);
-      c.lineTo(54, 18);
-      c.lineTo(20, 32);
-      c.closePath();
-      c.fill();
-      c.stroke();
-
-      // Pincer Mandibles
-      const snap = Math.sin(time * 0.006) * 4;
-      c.strokeStyle = '#ffb800';
-      c.lineWidth = 2.4;
-      c.beginPath();
-      c.moveTo(52, -12);
-      c.quadraticCurveTo(74, -22, 82, -6 + snap);
-      c.moveTo(52, 16);
-      c.quadraticCurveTo(74, 26, 82, 10 - snap);
-      c.stroke();
-
-      c.fillStyle = '#ff2a55';
-      c.beginPath();
-      c.arc(38 + look.x * 0.6, 2 + look.y * 0.6, 4.5, 0, Math.PI * 2);
-      c.fill();
-      c.shadowBlur = 0;
-    }
-
-    // 07. FILELESS / INJECTOR: Volatile Syscall Specter & Virtual Memory Pages
-    function drawVirusSpecimenFileless(c, time, look) {
-      drawSpecimenReticle(c, 92, 74, 'rgba(129, 140, 248, 0.5)', 'rgba(0, 240, 255, 0.45)', time);
-
-      // Floating Volatile RWX Memory Pages
-      [
-        { x: -96, y: -34, label: '0x7FFE' },
-        { x: 64,  y: -34, label: 'RWX_MEM' }
-      ].forEach((p) => {
-        c.fillStyle = 'rgba(15, 18, 42, 0.85)';
-        c.strokeStyle = 'rgba(129, 140, 248, 0.65)';
-        c.lineWidth = 1.5;
-        c.fillRect(p.x, p.y, 44, 56);
-        c.strokeRect(p.x, p.y, 44, 56);
-        c.font = 'bold 7.5px "JetBrains Mono", monospace';
-        c.fillStyle = '#00f0ff';
-        c.fillText(p.label, p.x + 5, p.y + 13);
-      });
-
-      // Jagged Direct-Syscall Lightning Arcs Bypassing User-Mode Hooks
-      c.strokeStyle = '#00f0ff';
-      c.lineWidth = 1.8;
-      c.beginPath();
-      c.moveTo(-52, -6);
-      c.lineTo(-34, -18);
-      c.lineTo(-28, 6);
-      c.lineTo(-14, -6);
-      c.moveTo(64, -6);
-      c.lineTo(46, -18);
-      c.lineTo(40, 6);
-      c.lineTo(26, -6);
-      c.stroke();
-
-      // Split-Phase Holographic Wireframe Phantom Skull
-      const hoverY = Math.sin(time * 0.003) * 4;
-      c.shadowColor = 'rgba(129, 140, 248, 0.75)';
-      c.shadowBlur = 18;
-      c.fillStyle = 'rgba(12, 14, 34, 0.92)';
-      c.strokeStyle = '#818cf8';
-      c.lineWidth = 2.5;
-      c.beginPath();
-      c.moveTo(0, -64 + hoverY);
-      c.bezierCurveTo(44, -64 + hoverY, 54, -22 + hoverY, 44, 14 + hoverY);
-      c.lineTo(26, 56 + hoverY);
-      c.lineTo(-26, 56 + hoverY);
-      c.lineTo(-44, 14 + hoverY);
-      c.bezierCurveTo(-54, -22 + hoverY, -44, -64 + hoverY, 0, -64 + hoverY);
-      c.closePath();
-      c.fill();
-      c.stroke();
-
-      // Inner Cyan Spectral Ribbing & Glowing Optics
-      c.strokeStyle = '#00f0ff';
-      c.lineWidth = 1.4;
-      c.beginPath();
-      c.moveTo(0, -64 + hoverY);
-      c.lineTo(0, 56 + hoverY);
-      c.moveTo(-34, -24 + hoverY);
-      c.lineTo(34, -24 + hoverY);
-      c.stroke();
-
-      c.fillStyle = '#00f0ff';
-      c.beginPath();
-      c.arc(-18 + look.x, -4 + hoverY + look.y, 4.8, 0, Math.PI * 2);
-      c.arc(18 + look.x, -4 + hoverY + look.y, 4.8, 0, Math.PI * 2);
-      c.fill();
-      c.shadowBlur = 0;
-    }
-
-    // 08. CRYPTOMINER / PUP: Stratum Hash Furnace & Taskmgr Evasion Shutter
-    function drawVirusSpecimenMiner(c, time, look) {
-      drawSpecimenReticle(c, 92, 74, 'rgba(217, 119, 6, 0.5)', 'rgba(255, 42, 85, 0.45)', time);
-
-      // 8 Radiating Copper-Amber Heatsink Fins
-      c.save();
-      c.rotate(time * 0.0009);
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 4;
-        c.save();
-        c.rotate(a);
-        c.fillStyle = '#171109';
-        c.strokeStyle = i % 2 === 0 ? '#f59e0b' : '#d97706';
-        c.lineWidth = 1.8;
-        c.fillRect(36, -8, 34, 16);
-        c.strokeRect(36, -8, 34, 16);
-        c.restore();
-      }
       c.restore();
+    }
 
-      // Heavy Octagonal Overvolted Hash Reactor Core
-      c.shadowColor = 'rgba(245, 158, 11, 0.7)';
-      c.shadowBlur = 18;
-      c.fillStyle = '#120d07';
-      c.strokeStyle = '#f59e0b';
-      c.lineWidth = 2.8;
-      c.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 4 + Math.PI / 8;
-        const x = Math.cos(a) * 44;
-        const y = Math.sin(a) * 44;
-        if (i === 0) c.moveTo(x, y);
-        else c.lineTo(x, y);
-      }
-      c.closePath();
-      c.fill();
-      c.stroke();
-      c.shadowBlur = 0;
+    function drawSpecimenRootkit(c, w, h, t) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const sc = Math.min(w / 320, h / 185);
+      c.save();
+      c.translate(cx, cy);
+      c.scale(sc, sc);
 
-      // Central Watchdog Optic (Throttles / Squints Periodically on Taskmgr Sweep)
-      const throttle = Math.max(0.25, (Math.sin(time * 0.0028) + 1) / 2);
-      c.fillStyle = '#ff2a55';
-      c.beginPath();
-      c.ellipse(look.x * 0.7, look.y * 0.7, 15, 15 * throttle, 0, 0, Math.PI * 2);
-      c.fill();
+      // Breached Ring-3 / Ring-1 / Ring-0 concentric kernel armor rings
+      [66, 48, 30].forEach((r, idx) => {
+        c.save();
+        c.rotate(t * 0.0009 * (idx % 2 === 0 ? 1 : -1));
+        c.strokeStyle = idx === 2 ? '#ff2a55' : 'rgba(16, 185, 129, 0.55)';
+        c.lineWidth = idx === 2 ? 2.2 : 1.5;
+        c.setLineDash([18, 8]);
+        c.beginPath();
+        c.arc(0, 0, r, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
+      });
 
-      c.strokeStyle = '#fbbf24';
-      c.lineWidth = 1.6;
-      c.beginPath();
-      c.arc(look.x * 0.7, look.y * 0.7, 21, 0, Math.PI * 2);
-      c.stroke();
-
-      // Live Stratum Hashrate Waveform Across Bottom
-      c.strokeStyle = '#f59e0b';
-      c.lineWidth = 1.6;
+      // Coiling biomechanical hydra serpent piercing Ring-0
+      c.strokeStyle = '#10b981';
+      c.lineWidth = 3.2;
       c.beginPath();
       for (let x = -115; x <= 115; x += 6) {
-        const y = 62 + Math.sin(x * 0.14 + time * 0.01) * 6;
+        const y = Math.sin(x * 0.045 + t * 0.004) * 24;
         if (x === -115) c.moveTo(x, y);
         else c.lineTo(x, y);
       }
       c.stroke();
+
+      // Armored hydra head & crimson plasma fangs at center
+      c.fillStyle = '#05140f';
+      c.strokeStyle = '#10b981';
+      c.lineWidth = 2.0;
+      c.beginPath();
+      c.moveTo(-22, -16);
+      c.lineTo(24, 0);
+      c.lineTo(-22, 16);
+      c.lineTo(-12, 0);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#ff2a55';
+      c.beginPath();
+      c.arc(4, -5, 2.8, 0, Math.PI * 2);
+      c.arc(4, 5, 2.8, 0, Math.PI * 2);
+      c.fill();
+
+      c.restore();
     }
 
-    const specimenEntries = [];
-    document.querySelectorAll('.virus-specimen-canvas').forEach((canvasEl) => {
-      const sCtx = canvasEl.getContext('2d');
-      const vType = canvasEl.getAttribute('data-virus-type') || 'wiper';
-      const bayEl = canvasEl.parentElement;
-      const entry = {
-        canvas: canvasEl,
-        ctx: sCtx,
-        type: vType,
-        w: 0,
-        h: 0,
-        visible: false,
-        lookX: 0,
-        lookY: 0,
-        targetLookX: 0,
-        targetLookY: 0
-      };
+    function drawSpecimenWorm(c, w, h, t) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const sc = Math.min(w / 320, h / 185);
+      c.save();
+      c.translate(cx, cy);
+      c.scale(sc, sc);
 
-      if (bayEl) {
-        bayEl.addEventListener('mousemove', (e) => {
-          const rect = bayEl.getBoundingClientRect();
-          const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) - 0.5;
-          const ny = ((e.clientY - rect.top) / Math.max(1, rect.height)) - 0.5;
-          entry.targetLookX = Math.max(-5, Math.min(5, nx * 10));
-          entry.targetLookY = Math.max(-4, Math.min(4, ny * 8));
-        }, { passive: true });
+      // Subnet host nodes being infected along lateral propagation path
+      const hosts = [-108, -36, 36, 108];
+      c.strokeStyle = 'rgba(249, 115, 22, 0.35)';
+      c.lineWidth = 1.4;
+      c.beginPath();
+      c.moveTo(-108, 44);
+      c.lineTo(108, 44);
+      c.stroke();
 
-        bayEl.addEventListener('mouseleave', () => {
-          entry.targetLookX = 0;
-          entry.targetLookY = 0;
-        });
-      }
-
-      specimenEntries.push(entry);
-    });
-
-    function resizeSpecimenCanvases() {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      specimenEntries.forEach((entry) => {
-        const parent = entry.canvas.parentElement;
-        if (!parent) return;
-        const rect = parent.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
-        entry.w = rect.width;
-        entry.h = rect.height;
-        entry.canvas.width = Math.floor(rect.width * dpr);
-        entry.canvas.height = Math.floor(rect.height * dpr);
-        entry.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      hosts.forEach((hx, idx) => {
+        const infected = ((t * 0.0012) % 4) >= idx;
+        c.fillStyle = infected ? 'rgba(249, 115, 22, 0.28)' : '#090b10';
+        c.strokeStyle = infected ? '#f97316' : '#475569';
+        c.lineWidth = 1.6;
+        c.fillRect(hx - 12, 32, 24, 24);
+        c.strokeRect(hx - 12, 32, 24, 24);
       });
-    }
 
-    function drawSingleSpecimen(entry, time) {
-      const { ctx: sCtx, w, h, type } = entry;
-      if (!sCtx || w <= 0 || h <= 0) return;
+      // Segmented biomechanical centipede chassis
+      const segCount = 9;
+      for (let i = segCount - 1; i >= 0; i--) {
+        const sx = -88 + i * 21;
+        const sy = -14 + Math.sin(t * 0.005 + i * 0.75) * 11;
+        const radius = i === 0 ? 15 : 11 - i * 0.4;
 
-      sCtx.clearRect(0, 0, w, h);
+        // Articulated legs
+        c.strokeStyle = '#fb923c';
+        c.lineWidth = 1.4;
+        const legSwing = Math.cos(t * 0.008 + i) * 4;
+        c.beginPath();
+        c.moveTo(sx, sy);
+        c.lineTo(sx - 6, sy - 18 + legSwing);
+        c.moveTo(sx, sy);
+        c.lineTo(sx - 6, sy + 18 - legSwing);
+        c.stroke();
 
-      if (!prefersReducedMotion) {
-        entry.lookX += (entry.targetLookX - entry.lookX) * 0.12;
-        entry.lookY += (entry.targetLookY - entry.lookY) * 0.12;
+        // Armored chitin ring
+        c.fillStyle = '#120b07';
+        c.strokeStyle = i === 0 ? '#ff2a55' : '#f97316';
+        c.lineWidth = 2.0;
+        c.beginPath();
+        c.arc(sx, sy, Math.max(6, radius), 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
       }
 
-      const scale = Math.min(w / 290, h / 176);
-      sCtx.save();
-      sCtx.translate(w * 0.5, h * 0.5);
-      sCtx.scale(scale, scale);
+      // Diamond-tooth SMB drill mandibles on head segment
+      const headY = -14 + Math.sin(t * 0.005) * 11;
+      c.strokeStyle = '#ffb800';
+      c.lineWidth = 2.0;
+      c.beginPath();
+      c.moveTo(-100, headY - 8);
+      c.lineTo(-122, headY - 2);
+      c.moveTo(-100, headY + 8);
+      c.lineTo(-122, headY + 2);
+      c.stroke();
 
-      const look = { x: entry.lookX, y: entry.lookY };
-      switch (type) {
+      c.restore();
+    }
+
+    function drawSpecimenFileless(c, w, h, t) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const sc = Math.min(w / 320, h / 185);
+      c.save();
+      c.translate(cx, cy);
+      c.scale(sc, sc);
+
+      // Left & right floating virtual memory pages (RWX)
+      [
+        { x: -102, label: '0x7FFE0000' },
+        { x: 102,  label: 'RWX_PAGE' }
+      ].forEach((page) => {
+        c.fillStyle = 'rgba(79, 70, 229, 0.14)';
+        c.strokeStyle = '#818cf8';
+        c.lineWidth = 1.6;
+        c.fillRect(page.x - 32, -48, 64, 96);
+        c.strokeRect(page.x - 32, -48, 64, 96);
+        c.font = 'bold 7.5px "JetBrains Mono", monospace';
+        c.fillStyle = '#a5b4fc';
+        c.fillText(page.label, page.x - 26, -34);
+        for (let ly = -18; ly <= 34; ly += 12) {
+          c.fillStyle = 'rgba(0, 240, 255, 0.35)';
+          c.fillRect(page.x - 24, ly, 44, 3);
+        }
+      });
+
+      // Direct syscall lightning arcs bridging memory pages
+      const arcFlicker = 0.55 + 0.45 * Math.sin(t * 0.009);
+      c.strokeStyle = `rgba(0, 240, 255, ${arcFlicker})`;
+      c.lineWidth = 1.8;
+      c.beginPath();
+      c.moveTo(-70, -10);
+      c.lineTo(-28, -22);
+      c.lineTo(0, 6);
+      c.lineTo(30, -16);
+      c.lineTo(70, -6);
+      c.stroke();
+
+      // Wireframe spectral phantom core suspended in RAM
+      const hoverY = Math.sin(t * 0.0035) * 5;
+      c.save();
+      c.translate(0, hoverY);
+      c.strokeStyle = '#818cf8';
+      c.lineWidth = 2.0;
+      c.beginPath();
+      c.moveTo(0, -48);
+      c.lineTo(32, -16);
+      c.lineTo(24, 38);
+      c.lineTo(0, 24);
+      c.lineTo(-24, 38);
+      c.lineTo(-32, -16);
+      c.closePath();
+      c.stroke();
+
+      c.fillStyle = '#00f0ff';
+      c.beginPath();
+      c.arc(-10, -8, 3.5, 0, Math.PI * 2);
+      c.arc(10, -8, 3.5, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+
+      c.restore();
+    }
+
+    function drawSpecimenMiner(c, w, h, t) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const sc = Math.min(w / 320, h / 185);
+      c.save();
+      c.translate(cx, cy);
+      c.scale(sc, sc);
+
+      // Rotating copper-amber heatsink turbine fins
+      c.save();
+      c.rotate(t * 0.0022);
+      const blades = 10;
+      for (let i = 0; i < blades; i++) {
+        const a = (i * Math.PI * 2) / blades;
+        c.strokeStyle = i % 2 === 0 ? '#f59e0b' : '#d97706';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.moveTo(Math.cos(a) * 24, Math.sin(a) * 24);
+        c.lineTo(Math.cos(a + 0.35) * 62, Math.sin(a + 0.35) * 62);
+        c.stroke();
+      }
+      c.restore();
+
+      // Heavy industrial reactor housing
+      c.fillStyle = '#0d0b09';
+      c.strokeStyle = '#f59e0b';
+      c.lineWidth = 2.3;
+      c.beginPath();
+      c.arc(0, 0, 32, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      // Crimson Taskmgr-evasion shutter core
+      const shutter = 0.65 + 0.35 * Math.sin(t * 0.004);
+      c.fillStyle = `rgba(255, 42, 85, ${shutter})`;
+      c.beginPath();
+      c.arc(0, 0, 12, 0, Math.PI * 2);
+      c.fill();
+
+      // Side Stratum hashrate waveform monitors
+      [-1, 1].forEach((dir) => {
+        c.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        for (let i = 0; i <= 6; i++) {
+          const wx = (74 + i * 8) * dir;
+          const wy = Math.sin(t * 0.008 + i * 1.4) * 18;
+          if (i === 0) c.moveTo(wx, wy);
+          else c.lineTo(wx, wy);
+        }
+        c.stroke();
+      });
+
+      c.restore();
+    }
+
+    const specimenInstances = [];
+
+    function drawSingleSpecimen(inst, time) {
+      if (!inst.ctx || !inst.w || !inst.h) return;
+      inst.ctx.clearRect(0, 0, inst.w, inst.h);
+      switch (inst.type) {
+        case 'wiper':
+          drawSpecimenWiper(inst.ctx, inst.w, inst.h, time, inst.mx, inst.my);
+          break;
         case 'ransomware':
-          drawVirusSpecimenRansomware(sCtx, time, look);
+          drawSpecimenRansomware(inst.ctx, inst.w, inst.h, time);
           break;
         case 'trojan':
-          drawVirusSpecimenTrojan(sCtx, time, look);
+          drawSpecimenTrojan(inst.ctx, inst.w, inst.h, time);
           break;
         case 'stealer':
-          drawVirusSpecimenStealer(sCtx, time, look);
+          drawSpecimenStealer(inst.ctx, inst.w, inst.h, time);
           break;
         case 'rootkit':
-          drawVirusSpecimenRootkit(sCtx, time, look);
+          drawSpecimenRootkit(inst.ctx, inst.w, inst.h, time);
           break;
         case 'worm':
-          drawVirusSpecimenWorm(sCtx, time, look);
+          drawSpecimenWorm(inst.ctx, inst.w, inst.h, time);
           break;
         case 'fileless':
-          drawVirusSpecimenFileless(sCtx, time, look);
+          drawSpecimenFileless(inst.ctx, inst.w, inst.h, time);
           break;
         case 'miner':
-          drawVirusSpecimenMiner(sCtx, time, look);
-          break;
-        case 'wiper':
         default:
-          drawVirusSpecimenWiper(sCtx, time, look);
+          drawSpecimenMiner(inst.ctx, inst.w, inst.h, time);
           break;
       }
-
-      sCtx.restore();
     }
 
-    function drawAllSpecimens(time) {
-      specimenEntries.forEach((entry) => {
-        if (entry.visible || prefersReducedMotion) {
-          drawSingleSpecimen(entry, time);
+    function resizeSpecimenInstance(inst) {
+      const rect = inst.canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return false;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      inst.w = Math.floor(rect.width);
+      inst.h = Math.floor(rect.height);
+      inst.canvas.width = inst.w * dpr;
+      inst.canvas.height = inst.h * dpr;
+      inst.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
+    }
+
+    function startSpecimenLoop(inst) {
+      if (!resizeSpecimenInstance(inst)) return;
+      if (prefersReducedMotion) {
+        drawSingleSpecimen(inst, performance.now());
+        return;
+      }
+      if (!document.hidden && inst.inView && inst.rafId === null) {
+        const step = (time) => {
+          if (document.hidden || !inst.inView || prefersReducedMotion) {
+            inst.rafId = null;
+            return;
+          }
+          drawSingleSpecimen(inst, time);
+          inst.rafId = requestAnimationFrame(step);
+        };
+        inst.rafId = requestAnimationFrame(step);
+      }
+    }
+
+    function stopSpecimenLoop(inst) {
+      if (inst.rafId !== null) {
+        cancelAnimationFrame(inst.rafId);
+        inst.rafId = null;
+      }
+    }
+
+    function pauseAllSpecimenLoops() {
+      specimenInstances.forEach(stopSpecimenLoop);
+    }
+
+    function resumeVisibleSpecimenLoops() {
+      specimenInstances.forEach((inst) => {
+        const card = inst.canvas.closest('[data-mw-type]');
+        if (card && !card.classList.contains('hidden')) {
+          inst.inView = true;
+          startSpecimenLoop(inst);
         }
       });
     }
 
-    let specimenRafId = null;
-    function specimenRenderLoop(time) {
-      specimenRafId = null;
-      const anyVisible = specimenEntries.some((e) => e.visible);
-      if (prefersReducedMotion || document.hidden || !anyVisible) return;
-      drawAllSpecimens(time);
-      specimenRafId = requestAnimationFrame(specimenRenderLoop);
-    }
-
-    function syncSpecimenAnimation() {
-      if (prefersReducedMotion) {
-        if (specimenRafId) {
-          cancelAnimationFrame(specimenRafId);
-          specimenRafId = null;
+    function drawAllStaticSpecimens() {
+      specimenInstances.forEach((inst) => {
+        if (resizeSpecimenInstance(inst)) {
+          drawSingleSpecimen(inst, performance.now());
         }
-        drawAllSpecimens(0);
-        return;
-      }
-
-      const anyVisible = specimenEntries.some((e) => e.visible);
-      if (!document.hidden && anyVisible) {
-        if (!specimenRafId) specimenRafId = requestAnimationFrame(specimenRenderLoop);
-      } else if (specimenRafId) {
-        cancelAnimationFrame(specimenRafId);
-        specimenRafId = null;
-      }
+      });
     }
 
-    if ('IntersectionObserver' in window) {
-      const specimenObserver = new IntersectionObserver((entries) => {
-        entries.forEach((obsEntry) => {
-          const target = specimenEntries.find((item) => item.canvas === obsEntry.target);
-          if (target) {
-            target.visible = obsEntry.isIntersecting;
-            if (target.visible) {
-              resizeSpecimenCanvases();
-              drawSingleSpecimen(target, performance.now());
+    function initVirusSpecimens() {
+      const canvases = document.querySelectorAll('.virus-specimen-canvas');
+      canvases.forEach((canvas) => {
+        const c = canvas.getContext('2d');
+        if (!c) return;
+        const inst = {
+          canvas,
+          ctx: c,
+          type: canvas.getAttribute('data-virus-type') || 'wiper',
+          w: 0,
+          h: 0,
+          mx: 0.5,
+          my: 0.5,
+          inView: true,
+          rafId: null
+        };
+        specimenInstances.push(inst);
+
+        const bay = canvas.parentElement;
+        if (bay) {
+          bay.addEventListener('mousemove', (e) => {
+            const r = bay.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) {
+              inst.mx = (e.clientX - r.left) / r.width;
+              inst.my = (e.clientY - r.top) / r.height;
+              if (prefersReducedMotion) drawSingleSpecimen(inst, performance.now());
             }
+          }, { passive: true });
+          bay.addEventListener('mouseleave', () => {
+            inst.mx = 0.5;
+            inst.my = 0.5;
+            if (prefersReducedMotion) drawSingleSpecimen(inst, performance.now());
+          });
+        }
+
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver(
+            (entries) => {
+              inst.inView = entries[0].isIntersecting;
+              if (inst.inView) startSpecimenLoop(inst);
+              else stopSpecimenLoop(inst);
+            },
+            { threshold: 0.05 }
+          );
+          obs.observe(canvas);
+        }
+
+        startSpecimenLoop(inst);
+      });
+
+      window.addEventListener('resize', () => {
+        specimenInstances.forEach((inst) => {
+          if (resizeSpecimenInstance(inst)) {
+            drawSingleSpecimen(inst, performance.now());
           }
         });
-        syncSpecimenAnimation();
-      }, { threshold: 0.05 });
-
-      specimenEntries.forEach((item) => specimenObserver.observe(item.canvas));
-    } else {
-      specimenEntries.forEach((item) => { item.visible = true; });
+      });
     }
 
-    document.addEventListener('visibilitychange', syncSpecimenAnimation);
-    window.addEventListener('resize', () => {
-      resizeSpecimenCanvases();
-      drawAllSpecimens(prefersReducedMotion ? 0 : performance.now());
-    });
-    reducedMotionQuery.addEventListener('change', syncSpecimenAnimation);
-
-    resizeSpecimenCanvases();
-    drawAllSpecimens(0);
-    syncSpecimenAnimation();
+    initVirusSpecimens();
 
     // =========================================================================
-    // 2. MALWARE FILTER, MITRE HEAT MAP, PHYSICAL STAMPS & SYSTORCH PREVIEWER
+    // 2. MALWARE FILTER, MITRE HEAT MAP, STAMP OBSERVER, YARA & SYSTORCH CHARTS
     // =========================================================================
     const FILE_LOOK_LABELS = {
-      all: 'SHOWING: ALL THREAT ARCHETYPES (8 DOSSIERS)',
-      published: 'SHOWING: PUBLISHED REPORTS (1 DOSSIER)',
-      pipeline: 'SHOWING: ACTIVE LAB QUEUE (7 DOSSIERS)',
+      all: 'FILE LOOK: ALL 8 PAYLOAD ARCHETYPES (ACTIVE)',
+      published: 'FILE LOOK: PUBLISHED REPORT (ERASER / WIPER)',
+      pipeline: 'FILE LOOK: ACTIVE LAB QUEUE (7 ARCHETYPES)',
       wiper: 'FILE LOOK: ERASER / WIPER (SCORCHED HAZARD MANILA)',
-      ransomware: 'FILE LOOK: RANSOMWARE (EXTORTION-CRIMSON VAULT)',
-      trojan: 'FILE LOOK: TROJAN / RAT (COVERT BLUEPRINT DOSSIER)',
-      stealer: 'FILE LOOK: INFOSTEALER (WIRETAP SIGNAL-TEAL DOSSIER)',
-      rootkit: 'FILE LOOK: ROOTKIT / BOOTKIT (RING-0 KERNEL-EMERALD)',
-      worm: 'FILE LOOK: WORM (QUARANTINE BIO-AMBER DOSSIER)',
-      fileless: 'FILE LOOK: FILELESS / INJECTOR (VOLATILE-INDIGO RAM)',
-      miner: 'FILE LOOK: CRYPTOMINER / PUP (COPPER-SLATE HIJACK)'
+      ransomware: 'FILE LOOK: RANSOMWARE (CRIMSON VAULT ROSE-IVORY)',
+      trojan: 'FILE LOOK: TROJAN / RAT (COVERT NAVY BLUEPRINT)',
+      stealer: 'FILE LOOK: INFOSTEALER (WIRETAP TEAL VELLUM)',
+      rootkit: 'FILE LOOK: ROOTKIT / BOOTKIT (RING-0 KERNEL SAGE)',
+      worm: 'FILE LOOK: WORM (QUARANTINE BIO-ORANGE PARCHMENT)',
+      fileless: 'FILE LOOK: FILELESS / INJECTOR (VOLATILE RAM VELLUM)',
+      miner: 'FILE LOOK: MINER / PUP (COPPER-SLATE RESOURCE HIJACK)'
     };
 
     function filterMalware(category) {
       const cards = document.querySelectorAll('[data-mw-category]');
       cards.forEach((card) => {
         const cat = card.getAttribute('data-mw-category');
-        const type = card.getAttribute('data-mw-type');
-        if (category === 'all' || cat === category || type === category) {
+        const mwType = card.getAttribute('data-mw-type');
+        const show = category === 'all' || cat === category || mwType === category;
+        if (show) {
           card.classList.remove('hidden');
         } else {
           card.classList.add('hidden');
         }
       });
 
+      // Immediately resize & render specimen canvases inside newly unhidden cards
       requestAnimationFrame(() => {
-        resizeSpecimenCanvases();
-        drawAllSpecimens(prefersReducedMotion ? 0 : performance.now());
-        syncSpecimenAnimation();
+        specimenInstances.forEach((inst) => {
+          const card = inst.canvas.closest('[data-mw-type]');
+          if (card && !card.classList.contains('hidden')) {
+            inst.inView = true;
+            startSpecimenLoop(inst);
+            drawSingleSpecimen(inst, performance.now());
+          } else {
+            stopSpecimenLoop(inst);
+          }
+        });
       });
 
-      const activeLabel = document.getElementById('file-look-active-label');
-      if (activeLabel) {
-        activeLabel.textContent = FILE_LOOK_LABELS[category] || FILE_LOOK_LABELS.all;
+      const lookLabel = document.getElementById('file-look-active-label');
+      if (lookLabel) {
+        lookLabel.textContent = FILE_LOOK_LABELS[category] || FILE_LOOK_LABELS.wiper;
       }
 
       ['all', 'published', 'pipeline'].forEach((key) => {
@@ -5187,25 +5076,66 @@
       });
     }
 
+    // Default to showing the Eraser / Wiper dossier first on initial load
+    filterMalware('wiper');
+
     const mitreReadout = document.getElementById('mitre-hover-readout');
     function previewMitreCell(summary) {
-      if (mitreReadout) mitreReadout.textContent = summary;
+      if (mitreReadout) {
+        mitreReadout.textContent = summary;
+        mitreReadout.className = 'font-mono text-[11px] text-amberx font-bold truncate';
+      }
     }
 
     function resetMitrePreview() {
-      if (mitreReadout) mitreReadout.textContent = 'Hover a technique cell to inspect telemetry & case link';
+      if (mitreReadout) {
+        mitreReadout.textContent = 'Hover a technique cell to inspect telemetry & case link';
+        mitreReadout.className = 'font-mono text-[11px] text-cyanx truncate';
+      }
     }
 
     function jumpToCaseCard(cardId) {
-      filterMalware('all');
-      const card = document.getElementById(cardId);
-      if (!card) return;
-      card.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-      card.classList.add('case-linked-flash');
+      const target = document.getElementById(cardId);
+      if (!target) return;
+      if (target.classList.contains('hidden')) {
+        const targetType = target.getAttribute('data-mw-type') || 'all';
+        filterMalware(targetType);
+      }
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.add('case-linked-flash');
       setTimeout(() => {
-        card.classList.remove('case-linked-flash');
-      }, 1700);
+        target.classList.remove('case-linked-flash');
+      }, 1500);
     }
+
+    // Physical Rubber Stamp-Down Animation via IntersectionObserver
+    (function initPhysicalStamps() {
+      const stamps = document.querySelectorAll('.intel-stamp');
+      if (!stamps.length) return;
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        stamps.forEach((s) => s.classList.add('stamp-inked'));
+        return;
+      }
+
+      stamps.forEach((s) => s.classList.add('stamp-pending'));
+
+      const stampObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              el.classList.remove('stamp-pending');
+              el.classList.add('stamp-inked');
+              obs.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      stamps.forEach((s) => stampObserver.observe(s));
+    })();
 
     function toggleYaraDrawer() {
       const drawer = document.getElementById('yara-drawer');
@@ -5214,81 +5144,45 @@
       btn.textContent = hidden ? 'VIEW YARA RULE' : 'HIDE YARA RULE';
     }
 
-    // Physical Rubber Stamp-Down Animation on Scroll via IntersectionObserver
-    (function setupPhysicalStampObserver() {
-      const stamps = document.querySelectorAll('.intel-stamp');
-      if (!stamps.length) return;
-
-      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        return;
-      }
-
-      stamps.forEach((stamp) => stamp.classList.add('stamp-pending'));
-
-      const stampObserver = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const stamp = entry.target.querySelector('.intel-stamp');
-          if (stamp && stamp.classList.contains('stamp-pending')) {
-            stamp.classList.remove('stamp-pending');
-            stamp.classList.add('stamp-inked');
-          }
-          obs.unobserve(entry.target);
-        });
-      }, { threshold: 0.25 });
-
-      document.querySelectorAll('.dossier-jacket').forEach((card) => {
-        stampObserver.observe(card);
-      });
-    })();
-
     // Animated SysTorch Entropy Bars
-    function animateEntropyBars(resetFirst = false) {
-      const bars = document.querySelectorAll('#systorch-entropy-chart .entropy-bar-fill');
-      if (!bars.length) return;
-
-      if (prefersReducedMotion) {
-        bars.forEach((bar) => {
-          bar.style.width = bar.dataset.targetWidth || '0%';
-        });
-        return;
-      }
-
-      if (resetFirst) {
-        bars.forEach((bar) => {
+    function animateSystorchEntropyBars(resetFirst = false) {
+      const fills = document.querySelectorAll('#systorch-entropy-chart .entropy-bar-fill');
+      fills.forEach((bar) => {
+        const targetWidth = bar.getAttribute('data-target-width') || '0%';
+        if (prefersReducedMotion) {
+          bar.style.width = targetWidth;
+          return;
+        }
+        if (resetFirst) {
           bar.style.width = '0%';
-        });
-      }
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          bars.forEach((bar, idx) => {
-            setTimeout(() => {
-              bar.style.width = bar.dataset.targetWidth || '0%';
-            }, idx * 90);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              bar.style.width = targetWidth;
+            });
           });
-        });
+        } else {
+          bar.style.width = targetWidth;
+        }
       });
     }
 
-    (function setupEntropyChartObserver() {
+    (function initEntropyObserver() {
       const chart = document.getElementById('systorch-entropy-chart');
       if (!chart) return;
-
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        animateEntropyBars(false);
+        animateSystorchEntropyBars(false);
         return;
       }
-
-      const chartObserver = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          animateEntropyBars(false);
-          obs.unobserve(entry.target);
-        });
-      }, { threshold: 0.3 });
-
-      chartObserver.observe(chart);
+      const chartObs = new IntersectionObserver(
+        (entries, obs) => {
+          if (entries[0].isIntersecting) {
+            animateSystorchEntropyBars(false);
+            obs.unobserve(chart);
+          }
+        },
+        { threshold: 0.2 }
+      );
+      chartObs.observe(chart);
     })();
 
     let currentSystorchSlide = 1;
@@ -5306,7 +5200,7 @@
         }
       }
       if (idx === 1) {
-        animateEntropyBars(true);
+        animateSystorchEntropyBars(true);
       }
     }
 
@@ -5466,11 +5360,11 @@ Calculating the final verification PIN required accounting for three low-level b
     let activeRawMarkdown = '';
     let codeBlockJumpIndex = 0;
 
-    function formatSyncTimestamp(headerValue) {
-      const parsed = headerValue ? new Date(headerValue) : new Date();
-      const dateObj = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
-      const iso = dateObj.toISOString();
-      return `${iso.slice(0, 10)} ${iso.slice(11, 19)} UTC`;
+    function formatSyncTimestamp(rawHeaderOrDate) {
+      const parsed = rawHeaderOrDate ? new Date(rawHeaderOrDate) : new Date();
+      const d = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+      const iso = d.toISOString().replace('T', ' ').slice(0, 19);
+      return `${iso} UTC`;
     }
 
     function openLightbox(src, alt) {
@@ -5777,8 +5671,8 @@ Calculating the final verification PIN required accounting for three low-level b
           const res = await fetch(rawUrl, { cache: 'no-store' });
           if (res.ok) {
             const text = await res.text();
-            const syncedAt = formatSyncTimestamp(res.headers.get('Last-Modified'));
-            return { text, rawBase, branch, syncedAt };
+            const lastModified = res.headers.get('Last-Modified');
+            return { text, rawBase, branch, syncedAt: formatSyncTimestamp(lastModified) };
           }
         } catch (_) {
           // Try next branch
@@ -5795,8 +5689,8 @@ Calculating the final verification PIN required accounting for three low-level b
         throw new Error(`GitHub returned HTTP ${apiRes.status}`);
       }
       const text = await apiRes.text();
-      const syncedAt = formatSyncTimestamp(apiRes.headers.get('Last-Modified'));
-      return { text, rawBase: buildRepoRawBase('main', folder), branch: 'main', syncedAt };
+      const apiLastModified = apiRes.headers.get('Last-Modified');
+      return { text, rawBase: buildRepoRawBase('main', folder), branch: 'main', syncedAt: formatSyncTimestamp(apiLastModified) };
     }
 
     function updateReaderHudState() {
@@ -5845,7 +5739,7 @@ Calculating the final verification PIN required accounting for three low-level b
       if (mdCache[folder]) {
         activeRawMarkdown = mdCache[folder].rawMd;
         readerStatus.textContent = 'SYNCED: GITHUB LIVE (CACHED)';
-        readerSyncedAt.textContent = `LAST SYNCED: ${mdCache[folder].syncedAt}`;
+        if (readerSyncedAt) readerSyncedAt.textContent = `LAST SYNCED: ${mdCache[folder].syncedAt}`;
         readerBody.innerHTML = mdCache[folder].html;
         enhanceRenderedContent(readerBody, mdCache[folder].rawBase);
         readerBody.scrollTop = 0;
@@ -5854,7 +5748,7 @@ Calculating the final verification PIN required accounting for three low-level b
       }
 
       readerStatus.textContent = 'FETCHING: GITHUB LIVE...';
-      readerSyncedAt.textContent = 'LAST SYNCED: FETCHING...';
+      if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: SYNCING...';
       readerBody.innerHTML = `
         <div class="py-16 text-center space-y-3 font-mono">
           <div class="inline-block w-6 h-6 border-2 border-cyanx border-t-transparent rounded-full animate-spin"></div>
@@ -5870,7 +5764,7 @@ Calculating the final verification PIN required accounting for three low-level b
         readerBody.innerHTML = html;
         enhanceRenderedContent(readerBody, rawBase);
         readerStatus.textContent = 'SYNCED: GITHUB LIVE';
-        readerSyncedAt.textContent = `LAST SYNCED: ${syncedAt}`;
+        if (readerSyncedAt) readerSyncedAt.textContent = `LAST SYNCED: ${syncedAt}`;
         readerBody.scrollTop = 0;
         updateReaderHudState();
       } catch (e) {
@@ -5880,13 +5774,13 @@ Calculating the final verification PIN required accounting for three low-level b
           const html = parseMarkdownWithBase(fallbackMd, rawBase);
           activeRawMarkdown = fallbackMd;
           readerStatus.textContent = 'OFFLINE SNAPSHOT';
-          readerSyncedAt.textContent = 'LAST SYNCED: LOCAL SNAPSHOT';
+          if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: SNAPSHOT (2026-12-15)';
           readerBody.innerHTML = html;
           enhanceRenderedContent(readerBody, rawBase);
         } else {
           activeRawMarkdown = '';
           readerStatus.textContent = 'OFFLINE // DIRECT LINK';
-          readerSyncedAt.textContent = 'LAST SYNCED: UNAVAILABLE';
+          if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: UNAVAILABLE';
           readerBody.innerHTML = `
             <div class="py-10 space-y-4 font-mono text-xs">
               <p class="text-amberx">Could not fetch live Markdown from GitHub right now (${escapeHtml(e.message)}).</p>
@@ -5904,7 +5798,7 @@ Calculating the final verification PIN required accounting for three low-level b
     readerBody.addEventListener('scroll', updateReaderHudState);
 
     function scrollReaderTop() {
-      readerBody.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      readerBody.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function jumpNextCodeBlock() {
@@ -5915,7 +5809,7 @@ Calculating the final verification PIN required accounting for three low-level b
       }
       const target = blocks[codeBlockJumpIndex % blocks.length];
       codeBlockJumpIndex += 1;
-      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       target.style.borderColor = '#00f0ff';
       setTimeout(() => { target.style.borderColor = ''; }, 1200);
     }
@@ -5949,7 +5843,7 @@ Calculating the final verification PIN required accounting for three low-level b
     });
 
     // =========================================================================
-    // 4. INTERACTIVE TERMINAL (PERSISTED STATE/HISTORY, TAB COMPLETE, FUZZY OPEN)
+    // 4. INTERACTIVE TERMINAL WITH SESSION PERSISTENCE, TAB COMPLETE & FUZZY OPEN
     // =========================================================================
     const termForm = document.getElementById('term-form');
     const termInput = document.getElementById('term-input');
@@ -5960,9 +5854,11 @@ Calculating the final verification PIN required accounting for three low-level b
     const termStateBadge = document.getElementById('term-state-badge');
     const termToggleTrigger = document.getElementById('term-toggle-trigger');
 
+    const TERM_OPEN_KEY = 'os_ring0_term_open';
+    const TERM_HIST_KEY = 'os_ring0_term_history';
     const TERMINAL_COMMANDS = [
       'help', 'whoami', 'ls', 'malware', 'systorch', 'crackmes',
-      'open', 'scan', 'yara', 'skills', 'certs', 'contact', 'clear', 'exit'
+      'open', 'scan', 'yara', 'skills', 'certs', 'contact', 'crt', 'clear', 'exit'
     ];
 
     let terminalOpen = false;
@@ -5971,14 +5867,14 @@ Calculating the final verification PIN required accounting for three low-level b
 
     function persistTerminalState() {
       try {
-        sessionStorage.setItem('os_ring0_term_open', terminalOpen ? '1' : '0');
-        sessionStorage.setItem('os_ring0_term_history', JSON.stringify(cmdHistory.slice(-50)));
+        sessionStorage.setItem(TERM_OPEN_KEY, terminalOpen ? '1' : '0');
+        sessionStorage.setItem(TERM_HIST_KEY, JSON.stringify(cmdHistory.slice(-40)));
       } catch (_) {
         // Ignore storage restrictions
       }
     }
 
-    function applyTerminalVisualState(open, shouldFocus = false) {
+    function setTerminalOpenState(open, shouldFocus = false) {
       terminalOpen = Boolean(open);
       if (terminalOpen) {
         termCollapsible.classList.remove('hidden');
@@ -5996,109 +5892,132 @@ Calculating the final verification PIN required accounting for three low-level b
         termStateBadge.className = 'text-amberx font-semibold truncate';
         termToggleTrigger.setAttribute('aria-expanded', 'false');
       }
-    }
-
-    function toggleTerminalCollapse() {
-      applyTerminalVisualState(!terminalOpen, !terminalOpen);
       persistTerminalState();
     }
 
-    // Hydrate terminal open state & history from sessionStorage
-    try {
-      const savedHistoryRaw = sessionStorage.getItem('os_ring0_term_history');
-      if (savedHistoryRaw) {
-        const parsed = JSON.parse(savedHistoryRaw);
-        if (Array.isArray(parsed)) {
-          parsed.forEach((item) => {
-            if (typeof item === 'string' && item.trim()) cmdHistory.push(item);
-          });
-        }
-      }
-      if (sessionStorage.getItem('os_ring0_term_open') === '1') {
-        applyTerminalVisualState(true, false);
-        if (cmdHistory.length > 0) {
-          const histNotice = document.createElement('div');
-          histNotice.className = 'text-slate-500';
-          histNotice.textContent = `[session] restored ${cmdHistory.length} command(s) in Up/Down history`;
-          termOutput.appendChild(histNotice);
-        }
-      }
-    } catch (_) {
-      // Ignore storage restrictions
+    function toggleTerminalCollapse() {
+      setTerminalOpenState(!terminalOpen, !terminalOpen);
     }
 
-    function getLongestCommonPrefix(items) {
-      if (!items.length) return '';
-      let prefix = items[0];
-      for (let i = 1; i < items.length; i++) {
-        while (!items[i].toLowerCase().startsWith(prefix.toLowerCase()) && prefix.length > 0) {
+    // Restore persisted history & open state from sessionStorage
+    (function restoreTerminalSession() {
+      try {
+        const savedHist = sessionStorage.getItem(TERM_HIST_KEY);
+        if (savedHist) {
+          const parsed = JSON.parse(savedHist);
+          if (Array.isArray(parsed)) {
+            parsed.forEach((entry) => {
+              if (typeof entry === 'string' && entry.trim()) cmdHistory.push(entry);
+            });
+          }
+        }
+        if (sessionStorage.getItem(TERM_OPEN_KEY) === '1') {
+          setTerminalOpenState(true, false);
+        }
+      } catch (_) {
+        // Ignore storage restrictions
+      }
+    })();
+
+    // Fuzzy matcher across all 16 ARCHIVE_FOLDERS
+    function resolveArchiveFolder(query) {
+      const q = String(query || '').trim().toLowerCase();
+      if (!q) return null;
+
+      // 1. Exact folder match
+      const exact = ARCHIVE_FOLDERS.find((f) => f.folder.toLowerCase() === q);
+      if (exact) return exact;
+
+      // 2. Prefix match on folder or title
+      const prefix = ARCHIVE_FOLDERS.find(
+        (f) => f.folder.toLowerCase().startsWith(q) || f.title.toLowerCase().startsWith(q)
+      );
+      if (prefix) return prefix;
+
+      // 3. Substring match on folder or title
+      const substr = ARCHIVE_FOLDERS.find(
+        (f) => f.folder.toLowerCase().includes(q) || f.title.toLowerCase().includes(q)
+      );
+      if (substr) return substr;
+
+      // 4. Token / subsequence fuzzy match
+      const tokens = q.split(/[\s\-_']+/).filter(Boolean);
+      if (tokens.length > 1) {
+        const multiToken = ARCHIVE_FOLDERS.find((f) => {
+          const hay = `${f.folder} ${f.title}`.toLowerCase();
+          return tokens.every((tok) => hay.includes(tok));
+        });
+        if (multiToken) return multiToken;
+      }
+
+      const normQ = q.replace(/[^a-z0-9]/g, '');
+      if (!normQ) return null;
+      let bestItem = null;
+      let bestScore = 0;
+      for (const item of ARCHIVE_FOLDERS) {
+        const hay = item.folder.toLowerCase().replace(/[^a-z0-9]/g, '');
+        let qi = 0;
+        for (let hi = 0; hi < hay.length && qi < normQ.length; hi++) {
+          if (hay[hi] === normQ[qi]) qi++;
+        }
+        if (qi === normQ.length) {
+          const score = normQ.length / hay.length;
+          if (score > bestScore) {
+            bestScore = score;
+            bestItem = item;
+          }
+        }
+      }
+      return bestScore >= 0.35 ? bestItem : null;
+    }
+
+    function commonPrefix(strings) {
+      if (!strings.length) return '';
+      let prefix = strings[0];
+      for (let i = 1; i < strings.length; i++) {
+        while (!strings[i].toLowerCase().startsWith(prefix.toLowerCase()) && prefix.length > 0) {
           prefix = prefix.slice(0, -1);
         }
       }
       return prefix;
     }
 
-    function handleTerminalAutocomplete() {
+    function handleTerminalTabComplete() {
       const val = termInput.value;
-      const hasLeadingSpace = /^\s/.test(val);
-      if (hasLeadingSpace) return;
+      const openMatch = val.match(/^(\s*open\s+)(.*)$/i);
 
-      const spaceIdx = val.indexOf(' ');
-      if (spaceIdx === -1) {
-        // Autocomplete command name
-        const prefix = val.trim().toLowerCase();
-        const matches = TERMINAL_COMMANDS.filter((c) => c.startsWith(prefix));
-        if (!matches.length) return;
+      if (openMatch) {
+        const lead = openMatch[1];
+        const partial = openMatch[2].trim().toLowerCase();
+        const matches = ARCHIVE_FOLDERS
+          .map((f) => f.folder)
+          .filter((name) => name.toLowerCase().startsWith(partial) || (partial && name.toLowerCase().includes(partial)));
+
         if (matches.length === 1) {
-          const needsArg = matches[0] === 'open' || matches[0] === 'scan';
-          termInput.value = matches[0] + (needsArg ? ' ' : '');
-        } else {
-          const common = getLongestCommonPrefix(matches);
-          if (common.length > prefix.length) {
-            termInput.value = common;
-          } else {
-            writeTerm(matches.join('   '), 'text-cyanx');
-            termOutput.scrollTop = termOutput.scrollHeight;
+          termInput.value = `${lead}${matches[0]}`;
+        } else if (matches.length > 1) {
+          const shared = commonPrefix(matches);
+          if (shared.length > partial.length) {
+            termInput.value = `${lead}${shared}`;
           }
+          writeTerm(`Matches (${matches.length}): ${matches.join('  ')}`, 'text-slate-400');
+          termOutput.scrollTop = termOutput.scrollHeight;
         }
         return;
       }
 
-      const cmd = val.slice(0, spaceIdx).toLowerCase();
-      const argPart = val.slice(spaceIdx + 1);
-      const argTrimmed = argPart.trimStart();
-
-      if (cmd === 'open') {
-        const queryLower = argTrimmed.toLowerCase();
-        const folderNames = ARCHIVE_FOLDERS.map((f) => f.folder);
-        const matches = folderNames.filter((name) => name.toLowerCase().startsWith(queryLower));
-        if (!matches.length) {
-          // Fallback to substring matches if no prefix match
-          const subMatches = folderNames.filter((name) => name.toLowerCase().includes(queryLower));
-          if (subMatches.length === 1) {
-            termInput.value = `open ${subMatches[0]}`;
-          } else if (subMatches.length > 1) {
-            writeTerm(subMatches.join('  '), 'text-amberx');
-            termOutput.scrollTop = termOutput.scrollHeight;
+      const trimmed = val.trim().toLowerCase();
+      if (!trimmed || !trimmed.includes(' ')) {
+        const cmdMatches = TERMINAL_COMMANDS.filter((c) => c.startsWith(trimmed));
+        if (cmdMatches.length === 1) {
+          termInput.value = cmdMatches[0] === 'open' ? 'open ' : cmdMatches[0];
+        } else if (cmdMatches.length > 1) {
+          const shared = commonPrefix(cmdMatches);
+          if (shared.length > trimmed.length) {
+            termInput.value = shared;
           }
-          return;
-        }
-        if (matches.length === 1) {
-          termInput.value = `open ${matches[0]}`;
-        } else {
-          const common = getLongestCommonPrefix(matches);
-          if (common.length > argTrimmed.length) {
-            termInput.value = `open ${common}`;
-          } else {
-            writeTerm(matches.join('  '), 'text-cyanx');
-            termOutput.scrollTop = termOutput.scrollHeight;
-          }
-        }
-      } else if (cmd === 'scan') {
-        const targets = ['random.exe', 'evasive_sample.exe'];
-        const matches = targets.filter((t) => t.startsWith(argTrimmed.toLowerCase()));
-        if (matches.length === 1) {
-          termInput.value = `scan ${matches[0]}`;
+          writeTerm(`Commands: ${cmdMatches.join('  ')}`, 'text-slate-400');
+          termOutput.scrollTop = termOutput.scrollHeight;
         }
       }
     }
@@ -6106,7 +6025,7 @@ Calculating the final verification PIN required accounting for three low-level b
     termInput.addEventListener('keydown', (e) => {
       if (e.key === 'Tab') {
         e.preventDefault();
-        handleTerminalAutocomplete();
+        handleTerminalTabComplete();
       } else if (e.key === 'ArrowUp') {
         if (!cmdHistory.length) return;
         e.preventDefault();
@@ -6125,95 +6044,6 @@ Calculating the final verification PIN required accounting for three low-level b
       }
     });
 
-    function normalizeForFuzzy(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/['’]/g, '')
-        .replace(/[^a-z0-9]+/g, ' ')
-        .trim();
-    }
-
-    function levenshteinDistance(a, b) {
-      const m = a.length;
-      const n = b.length;
-      if (!m) return n;
-      if (!n) return m;
-      const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
-      for (let j = 1; j <= n; j++) dp[0][j] = j;
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,
-            dp[i][j - 1] + 1,
-            dp[i - 1][j - 1] + cost
-          );
-        }
-      }
-      return dp[m][n];
-    }
-
-    function resolveArchiveFolder(rawQuery) {
-      const cleanRaw = String(rawQuery || '').trim().toLowerCase();
-      if (!cleanRaw) return null;
-
-      // 1. Exact folder match
-      const exact = ARCHIVE_FOLDERS.find((item) => item.folder.toLowerCase() === cleanRaw);
-      if (exact) return exact;
-
-      // 2. Direct substring match on folder or title
-      const normQuery = normalizeForFuzzy(cleanRaw);
-      if (!normQuery) return null;
-
-      const directSub = ARCHIVE_FOLDERS.find((item) => {
-        const fNorm = normalizeForFuzzy(item.folder);
-        const tNorm = normalizeForFuzzy(item.title);
-        return fNorm.includes(normQuery) || tNorm.includes(normQuery);
-      });
-      if (directSub) return directSub;
-
-      // 3. Fuzzy token + edit-distance scoring across all 16 folders
-      const queryTokens = normQuery.split(/\s+/).filter(Boolean);
-      let bestItem = null;
-      let bestScore = 0;
-
-      ARCHIVE_FOLDERS.forEach((item) => {
-        const hay = `${normalizeForFuzzy(item.folder)} ${normalizeForFuzzy(item.title)}`;
-        const hayTokens = hay.split(/\s+/).filter(Boolean);
-        let score = 0;
-
-        queryTokens.forEach((qt) => {
-          if (hay.includes(qt)) {
-            score += 3;
-            return;
-          }
-          // Subsequence check (e.g., "smkldr" -> "smokeloader")
-          let qi = 0;
-          for (let hi = 0; hi < hay.length && qi < qt.length; hi++) {
-            if (hay[hi] === qt[qi]) qi++;
-          }
-          if (qt.length >= 3 && qi === qt.length) {
-            score += 2;
-          }
-          // Close token edit-distance check (handles minor typos like "grany", "kowfson", "evasive")
-          hayTokens.forEach((ht) => {
-            if (Math.abs(ht.length - qt.length) <= 2 && qt.length >= 4) {
-              const dist = levenshteinDistance(qt, ht);
-              if (dist === 1) score += 2.2;
-              else if (dist === 2 && qt.length >= 6) score += 1.4;
-            }
-          });
-        });
-
-        if (score > bestScore) {
-          bestScore = score;
-          bestItem = item;
-        }
-      });
-
-      return bestScore >= 1.4 ? bestItem : null;
-    }
-
     function writeTerm(text, cls = 'text-slate-300') {
       const line = document.createElement('div');
       line.className = cls;
@@ -6225,9 +6055,7 @@ Calculating the final verification PIN required accounting for three low-level b
       const clean = raw.trim();
       if (!clean) return;
 
-      if (!terminalOpen) {
-        applyTerminalVisualState(true, false);
-      }
+      if (!terminalOpen) setTerminalOpenState(true, true);
 
       cmdHistory.push(clean);
       historyCursor = -1;
@@ -6252,6 +6080,7 @@ Calculating the final verification PIN required accounting for three low-level b
           writeTerm('  open <query>     - Fuzzy-open any of the 16 reports (e.g. open pitou)');
           writeTerm('  scan random.exe  - Run simulated SysTorch triage verdict');
           writeTerm('  yara             - Copy UACModuleSmokeLoader YARA rule');
+          writeTerm('  crt              - Toggle optional CRT scanline overlay');
           writeTerm('  skills           - Display reversing & malware analysis stack');
           writeTerm('  certs            - Display education & certifications');
           writeTerm('  contact          - Display GitHub & LinkedIn links');
@@ -6279,40 +6108,39 @@ Calculating the final verification PIN required accounting for three low-level b
           break;
 
         case 'malware':
-          document.getElementById('malware').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          document.getElementById('malware').scrollIntoView({ behavior: 'smooth' });
           writeTerm('[+] Jumped to 01 // MALWARE ANALYSIS', 'text-crimson');
           break;
 
         case 'systorch':
-          document.getElementById('systorch').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          document.getElementById('systorch').scrollIntoView({ behavior: 'smooth' });
           writeTerm('[+] Jumped to 02 // SECURITY TOOLING — SYSTORCH', 'text-cyanx');
           break;
 
         case 'crackmes':
-          document.getElementById('crackmes').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          document.getElementById('crackmes').scrollIntoView({ behavior: 'smooth' });
           writeTerm('[+] Jumped to 03 // REVERSE ENGINEERING & CRACKME ARCHIVE', 'text-amberx');
           break;
 
         case 'open': {
-          const matchedReport = resolveArchiveFolder(arg);
-          if (matchedReport) {
-            const accent = matchedReport.highlight === 'crimson'
-              ? 'text-crimson'
-              : matchedReport.highlight === 'amber'
-                ? 'text-amberx'
-                : 'text-cyanx';
-            writeTerm(`[+] Opening ${matchedReport.folder}...`, accent);
-            openReportModal(matchedReport.folder, matchedReport.title);
+          if (!arg) {
+            writeTerm('Usage: open <folder_or_keyword> (press Tab to autocomplete all 16 folders)', 'text-amberx');
+            break;
+          }
+          const matched = resolveArchiveFolder(arg);
+          if (matched) {
+            writeTerm(`[+] Opening ${matched.folder}...`, 'text-cyanx');
+            openReportModal(matched.folder, matched.title);
           } else {
-            writeTerm(
-              arg
-                ? `[!] No write-up matched "${arg}". Run 'ls' or press Tab after 'open ' to list all 16 reports.`
-                : 'Usage: open <folder_or_keyword> (supports all 16 write-ups + Tab autocomplete)',
-              'text-amberx'
-            );
+            writeTerm(`[!] No write-up matched "${arg}". Run 'ls' to list all 16 folders.`, 'text-crimson');
           }
           break;
         }
+
+        case 'crt':
+          toggleCrtOverlay();
+          writeTerm(`[+] CRT scanline overlay ${crtEnabled ? 'enabled' : 'disabled'}.`, 'text-amberx');
+          break;
 
         case 'yara':
           copyYaraRule();
@@ -6339,7 +6167,7 @@ Calculating the final verification PIN required accounting for three low-level b
           return;
 
         case 'exit':
-          if (terminalOpen) toggleTerminalCollapse();
+          if (terminalOpen) setTerminalOpenState(false, false);
           return;
 
         default:
