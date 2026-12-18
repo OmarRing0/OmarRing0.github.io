@@ -3,7 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OS // Omar Salah — Malware Analysis & Reverse Engineering</title>
+  <title>OmarRing0 // Omar Salah — Malware Analysis &amp; Reverse Engineering</title>
+  <meta
+    name="description"
+    content="Malware analysis, Windows PE unpacking (Themida, ElevenPack), YARA detection engineering, and SysTorch — portfolio and research by Omar Salah (OmarRing0), CS student at Cairo University."
+  />
+  <link rel="canonical" href="https://omarring0.github.io/" />
+
+  <!-- Open Graph (LinkedIn, Discord, WhatsApp, Slack, Telegram) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://omarring0.github.io/" />
+  <meta property="og:title" content="OmarRing0 // Omar Salah — Malware Analysis &amp; Reverse Engineering" />
+  <meta
+    property="og:description"
+    content="Windows PE malware teardowns (MedusaLocker, UACModuleSmokeLoader), custom packer write-ups, YARA rules, and SysTorch."
+  />
+
+  <!-- Structured Data (JSON-LD): Person Entity Loop -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Omar Salah",
+      "alternateName": ["OmarRing0"],
+      "jobTitle": "Malware Analyst & Reverse Engineer",
+      "url": "https://omarring0.github.io/",
+      "sameAs": [
+        "https://github.com/OmarRing0",
+        "https://www.linkedin.com/in/omarcy"
+      ],
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Cairo University"
+      },
+      "knowsAbout": [
+        "Malware Analysis",
+        "Reverse Engineering",
+        "Windows Internals",
+        "PE Unpacking",
+        "YARA",
+        "MITRE ATT&CK",
+        "Detection Engineering"
+      ]
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
@@ -454,15 +497,12 @@
       background: rgba(146, 64, 14, 0.08);
     }
 
-    /* ===================================================================== */
-    /* BEHAVIOR-DRIVEN FILE LOOK ARCHETYPES (CHANGES BY WHAT BINARY DOES)    */
-    /* ===================================================================== */
+    /* Behavior-Driven File Look Archetypes */
     .file-stripe {
       height: 8px;
       width: 100%;
     }
 
-    /* 01. ERASER / WIPER: Scorched Obsidian Jacket + Caution Hazard + Manila */
     .file-look-wiper {
       background: linear-gradient(180deg, #1b120e 0%, #0b0e14 100%);
       border-color: rgba(239, 68, 68, 0.55) !important;
@@ -479,7 +519,6 @@
       border-color: #cbbba0;
     }
 
-    /* 02. RANSOMWARE: Extortion-Crimson Vault Jacket + Cipher Lock Bar + Rose-Ivory */
     .file-look-ransomware {
       background: linear-gradient(180deg, #210d17 0%, #0c0a12 100%);
       border-color: rgba(244, 63, 94, 0.55) !important;
@@ -501,7 +540,6 @@
       border-color: #d8b8c2;
     }
 
-    /* 03. TROJAN: Covert Navy-Steel Jacket + Masquerade Pinstripe + Blueprint Sheet */
     .file-look-trojan {
       background: linear-gradient(180deg, #0d1826 0%, #090d14 100%);
       border-color: rgba(56, 189, 248, 0.5) !important;
@@ -522,7 +560,6 @@
       border-color: #b7cde0;
     }
 
-    /* 04. INFOSTEALER / SPYWARE: Wiretap Signal-Teal Jacket + Exfil Dashed Bar + Mint Vellum */
     .file-look-stealer {
       background: linear-gradient(180deg, #0b1b1d 0%, #090e12 100%);
       border-color: rgba(20, 184, 166, 0.5) !important;
@@ -543,7 +580,6 @@
       border-color: #b5d4ce;
     }
 
-    /* 05. ROOTKIT / BOOTKIT: Ring-0 Kernel-Emerald Jacket + PCB Trace Bar + Sage Sheet */
     .file-look-rootkit {
       background: linear-gradient(180deg, #091a14 0%, #080d0c 100%);
       border-color: rgba(16, 185, 129, 0.5) !important;
@@ -564,7 +600,6 @@
       border-color: #b3d3c5;
     }
 
-    /* 06. WORM: Bio-Orange Quarantine Jacket + Contagion Stripe + Sulfur Parchment */
     .file-look-worm {
       background: linear-gradient(180deg, #1f1308 0%, #0d0c0b 100%);
       border-color: rgba(249, 115, 22, 0.5) !important;
@@ -585,7 +620,6 @@
       border-color: #d9c2a6;
     }
 
-    /* 07. FILELESS / MEMORY INJECTOR: Volatile-Indigo Jacket + RAM Page Bar + Lavender Vellum */
     .file-look-fileless {
       background: linear-gradient(180deg, #111229 0%, #090a14 100%);
       border-color: rgba(129, 140, 248, 0.5) !important;
@@ -606,7 +640,6 @@
       border-color: #c2c5e3;
     }
 
-    /* 08. MINER / PUP: Industrial Copper-Slate Jacket + Resource Bar + Warm Buff Sheet */
     .file-look-miner {
       background: linear-gradient(180deg, #1b150e 0%, #0c0c0e 100%);
       border-color: rgba(217, 119, 6, 0.5) !important;
@@ -632,6 +665,7 @@
         inset 0 0 28px rgba(0, 0, 0, 0.92),
         0 4px 14px rgba(0, 0, 0, 0.35);
       overflow: hidden;
+      min-height: 8rem;
     }
 
     .specimen-bay::before {
@@ -654,6 +688,26 @@
       border-radius: 0.35rem;
       pointer-events: none;
       z-index: 3;
+    }
+
+    /* Fallback non-zero sizing so canvases never collapse before Tailwind loads */
+    #entity-canvas {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    #systorch-mascot-canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 16rem;
+    }
+
+    .virus-specimen-canvas,
+    #crackme-art-canvas,
+    #credentials-sigil-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -735,7 +789,7 @@
       <a href="#top" class="flex items-center gap-2.5 group shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-crimson shadow-[0_0_10px_#ff2a55]"></span>
         <span class="font-mono font-extrabold text-sm sm:text-base tracking-wider text-white group-hover:text-cyanx transition-colors">
-          OS <span class="text-cyanx">//</span> RING0
+          Omar<span class="text-cyanx">Ring0</span>
         </span>
       </a>
 
@@ -817,10 +871,10 @@
           <div class="space-y-2">
             <h1
               id="hero-title"
-              data-text="OS // OMAR SALAH"
-              class="glitch-hero font-mono text-3xl sm:text-5xl font-extrabold tracking-tight uppercase"
+              data-text="OmarRing0 // OMAR SALAH"
+              class="glitch-hero font-mono text-3xl sm:text-5xl font-extrabold tracking-tight"
             >
-              OS // OMAR SALAH
+              OmarRing0 // OMAR SALAH
             </h1>
             <div class="font-mono text-base sm:text-lg text-slate-300 font-semibold">
               Malware Analyst <span class="text-crimson mx-1">&amp;</span> Reverse Engineer
@@ -901,7 +955,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-crimson shrink-0"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amberx shrink-0"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-cyanx shrink-0"></span>
-                <span class="ml-1 text-cyanx font-bold shrink-0">os@ring0:~$</span>
+                <span class="ml-1 text-cyanx font-bold shrink-0">omar@ring0:~$</span>
                 <span id="term-state-badge" class="text-amberx font-semibold truncate">[CLOSED — CLICK TO EXPAND]</span>
               </button>
 
@@ -950,7 +1004,7 @@
 
               <!-- Interactive Input -->
               <form id="term-form" class="px-4 py-2.5 bg-obsidian/90 border-t border-white/10 flex items-center gap-2 font-mono text-xs">
-                <label for="term-input" class="text-cyanx font-bold shrink-0">os@ring0:~$</label>
+                <label for="term-input" class="text-cyanx font-bold shrink-0">omar@ring0:~$</label>
                 <input
                   id="term-input"
                   type="text"
@@ -1085,7 +1139,7 @@
           >
             <div class="flex items-center justify-between text-[10px] text-slate-400">
               <span>EXTORTION</span>
-              <span class="px-1.5 py-0.2 rounded bg-rose-500/25 text-rose-300 font-bold">HEAT 100%</span>
+              <span class="px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300 font-bold">HEAT 100%</span>
             </div>
             <div class="text-sm font-extrabold text-white group-hover:text-rose-300 mt-1 transition-colors">T1486</div>
             <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Data Encrypted Impact</div>
@@ -1108,7 +1162,7 @@
           >
             <div class="flex items-center justify-between text-[10px] text-slate-400">
               <span>IMPACT</span>
-              <span class="px-1.5 py-0.2 rounded bg-amberx/20 text-amberx font-bold">HEAT 96%</span>
+              <span class="px-1.5 py-0.5 rounded bg-amberx/20 text-amberx font-bold">HEAT 96%</span>
             </div>
             <div class="text-sm font-extrabold text-white group-hover:text-amberx mt-1 transition-colors">T1490</div>
             <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Inhibit System Recovery</div>
@@ -1131,7 +1185,7 @@
           >
             <div class="flex items-center justify-between text-[10px] text-slate-400">
               <span>PRIV ESC</span>
-              <span class="px-1.5 py-0.2 rounded bg-crimson/20 text-crimson font-bold">HEAT 98%</span>
+              <span class="px-1.5 py-0.5 rounded bg-crimson/20 text-crimson font-bold">HEAT 98%</span>
             </div>
             <div class="text-sm font-extrabold text-white group-hover:text-crimson mt-1 transition-colors">T1548.002</div>
             <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Bypass UAC Moniker</div>
@@ -1154,7 +1208,7 @@
           >
             <div class="flex items-center justify-between text-[10px] text-slate-400">
               <span>IMPACT</span>
-              <span class="px-1.5 py-0.2 rounded bg-crimson/25 text-crimson font-bold">HEAT 95%</span>
+              <span class="px-1.5 py-0.5 rounded bg-crimson/25 text-crimson font-bold">HEAT 95%</span>
             </div>
             <div class="text-sm font-extrabold text-white group-hover:text-crimson mt-1 transition-colors">T1561.002</div>
             <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Disk Structure Wipe</div>
@@ -1177,7 +1231,7 @@
           >
             <div class="flex items-center justify-between text-[10px] text-slate-400">
               <span>C2 CHANNEL</span>
-              <span class="px-1.5 py-0.2 rounded bg-teal-500/20 text-teal-300 font-bold">HEAT 78%</span>
+              <span class="px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 font-bold">HEAT 78%</span>
             </div>
             <div class="text-sm font-extrabold text-white group-hover:text-teal-300 mt-1 transition-colors">T1071</div>
             <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Application Layer C2</div>
@@ -1200,7 +1254,7 @@
           >
             <div class="flex items-center justify-between text-[10px] text-slate-400">
               <span>DEF EVASION</span>
-              <span class="px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-bold">HEAT 85%</span>
+              <span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold">HEAT 85%</span>
             </div>
             <div class="text-sm font-extrabold text-white group-hover:text-indigo-300 mt-1 transition-colors">T1055.012</div>
             <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Process Hollowing</div>
@@ -1693,7 +1747,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</pre>
                   </div>
                   <pre class="p-4 font-mono text-xs text-slate-200 overflow-x-auto leading-relaxed">rule UACModuleSmokeLoader_Themida_MBR_GPT_Wiper {
     meta:
-        author = "Omar Salah (Os)"
+        author = "Omar Salah (OmarRing0)"
         description = "Detects unpacked UACModuleSmokeLoader MBR/GPT wiper utilizing PEB spoofing and COM Elevation Moniker"
         sha256 = "0b69da8d6c9a856b5180da500f2f2aa96b167716950b587077d6d751f776566d"
         date = "2026-12-15"
@@ -2328,16 +2382,31 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</pre>
     <!-- 03 // REVERSE ENGINEERING & CRACKME ARCHIVE                           -->
     <!-- ===================================================================== -->
     <section id="crackmes" class="py-20 border-b border-white/10 space-y-10">
-      <div class="space-y-2">
-        <div class="font-mono text-xs font-bold tracking-widest uppercase text-amberx">
-          03 // REVERSE ENGINEERING &amp; CRACKME ARCHIVE
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-7 space-y-2">
+          <div class="font-mono text-xs font-bold tracking-widest uppercase text-amberx">
+            03 // REVERSE ENGINEERING &amp; CRACKME ARCHIVE
+          </div>
+          <h2 class="font-mono text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Binary Reversing &amp; Packer Unpacking Write-Ups
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-3xl">
+            Selected x86-64 reverse-engineering breakdowns covering custom packers, anti-debugging bypasses, and assembly-level keygen reconstruction—synced directly from <code class="font-mono text-xs text-cyanx">OmarRing0/WriteUps</code>.
+          </p>
         </div>
-        <h2 class="font-mono text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Binary Reversing &amp; Packer Unpacking Write-Ups
-        </h2>
-        <p class="text-slate-400 text-sm sm:text-base max-w-3xl">
-          Selected x86-64 reverse-engineering breakdowns covering custom packers, anti-debugging bypasses, and assembly-level keygen reconstruction—synced directly from <code class="font-mono text-xs text-cyanx">OmarRing0/WriteUps</code>.
-        </p>
+
+        <!-- Crackme Archive Animated Artwork Viewport -->
+        <div class="lg:col-span-5 specimen-bay rounded-xl h-36 sm:h-40 border-amberx/35">
+          <canvas id="crackme-art-canvas" class="relative z-[2] w-full h-full block"></canvas>
+          <div class="absolute top-2 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[9px] font-bold tracking-wider pointer-events-none">
+            <span class="px-1.5 py-0.5 rounded bg-black/75 border border-amberx/45 text-amberx">LAB // X86-64 DISASSEMBLY</span>
+            <span class="text-cyanx/90">0x401000</span>
+          </div>
+          <div class="absolute bottom-2 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[9px] text-slate-400 pointer-events-none">
+            <span>WriteFile BP :: Scylla IAT</span>
+            <span class="text-amberx/85">ROL8 / ROR8 SOLVER</span>
+          </div>
+        </div>
       </div>
 
       <!-- 3-Column Featured Solves (Exact Ratings: 4.5, 4.0, 3.5) -->
@@ -2574,19 +2643,33 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</pre>
     <!-- 04 // CREDENTIALS & RECRUITER CONTACT                                 -->
     <!-- ===================================================================== -->
     <section id="credentials" class="py-20 space-y-10">
-      <div class="space-y-2">
-        <div class="font-mono text-xs font-bold tracking-widest uppercase text-cyanx">
-          04 // CREDENTIALS &amp; CONTACT
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-8 space-y-2">
+          <div class="font-mono text-xs font-bold tracking-widest uppercase text-cyanx">
+            04 // CREDENTIALS &amp; CONTACT
+          </div>
+          <h2 class="font-mono text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Education, Certifications &amp; Technical Stack
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+            Academic background, formal cybersecurity training, and direct contact channels for <strong class="text-white">Omar Salah (OmarRing0)</strong>.
+          </p>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            <strong class="text-white">Currently open to:</strong> internships and roles in malware analysis, reverse engineering, and detection engineering, plus research collaboration. Reach me on <a href="https://www.linkedin.com/in/omarcy" target="_blank" rel="noopener noreferrer" class="text-cyanx underline">LinkedIn</a> or <a href="https://github.com/OmarRing0" target="_blank" rel="noopener noreferrer" class="text-cyanx underline">GitHub</a>.
+          </p>
         </div>
-        <h2 class="font-mono text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Education, Certifications &amp; Technical Stack
-        </h2>
-        <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
-          Academic background, formal cybersecurity training, and direct contact channels for <strong class="text-white">Omar Salah (Os)</strong>.
-        </p>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-          <strong class="text-white">Currently open to:</strong> internships and roles in malware analysis, reverse engineering, and detection engineering, plus research collaboration. Reach me on <a href="https://www.linkedin.com/in/omarcy" target="_blank" rel="noopener noreferrer" class="text-cyanx underline">LinkedIn</a> or <a href="https://github.com/OmarRing0" target="_blank" rel="noopener noreferrer" class="text-cyanx underline">GitHub</a>.
-        </p>
+
+        <!-- Ring-0 Operator Sigil Canvas -->
+        <div class="lg:col-span-4 specimen-bay rounded-xl h-32 sm:h-36 border-cyanx/35">
+          <canvas id="credentials-sigil-canvas" class="relative z-[2] w-full h-full block"></canvas>
+          <div class="absolute top-2 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[9px] font-bold tracking-wider pointer-events-none">
+            <span class="px-1.5 py-0.5 rounded bg-black/75 border border-cyanx/45 text-cyanx">SIGIL // OMARRING0</span>
+            <span class="text-crimson/90">RING_0</span>
+          </div>
+          <div class="absolute bottom-2 left-3 z-[4] font-mono text-[9px] text-slate-400 pointer-events-none">
+            VERIFIED :: CAIRO_UNIV // NTI
+          </div>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -2739,7 +2822,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</pre>
   <footer class="relative z-10 border-t border-white/10 bg-obsidian/90 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-400">
       <div>
-        <span class="text-white font-bold">OS // OMAR SALAH</span> · Malware Analysis &amp; Reverse Engineering
+        <span class="text-white font-bold">OmarRing0 // OMAR SALAH</span> · Malware Analysis &amp; Reverse Engineering
       </div>
       <div class="flex items-center gap-6">
         <a href="https://github.com/OmarRing0" target="_blank" rel="noopener noreferrer" class="hover:text-cyanx transition-colors">GitHub</a>
@@ -2934,10 +3017,10 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</pre>
     [ COPIED ]
   </div>
 
-  <!-- Hidden YARA Source -->
+  <!-- Hidden YARA & Ransom Note Sources -->
   <textarea id="yara-rule-raw" class="hidden" aria-hidden="true">rule UACModuleSmokeLoader_Themida_MBR_GPT_Wiper {
     meta:
-        author = "Omar Salah (Os)"
+        author = "Omar Salah (OmarRing0)"
         description = "Detects unpacked UACModuleSmokeLoader MBR/GPT wiper utilizing PEB spoofing and COM Elevation Moniker"
         sha256 = "0b69da8d6c9a856b5180da500f2f2aa96b167716950b587077d6d751f776566d"
         date = "2026-12-15"
@@ -3032,6 +3115,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
 
     function applyCrtState(enabled) {
       crtEnabled = Boolean(enabled);
+      if (!crtOverlay || !crtToggleBtn || !crtDot) return;
       if (crtEnabled) {
         crtOverlay.classList.remove('hidden');
         crtToggleBtn.setAttribute('aria-pressed', 'true');
@@ -3074,20 +3158,30 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     // 1. BATTERY & MOTION-AWARE RANDOM CYBERNETIC ENTITY CANVAS (+ SYSTORCH ALT)
     // =========================================================================
     const bgCanvas = document.getElementById('entity-canvas');
-    const ctx = bgCanvas.getContext('2d');
+    const ctx = bgCanvas ? bgCanvas.getContext('2d') : null;
     const mascotCanvas = document.getElementById('systorch-mascot-canvas');
     const mascotCtx = mascotCanvas ? mascotCanvas.getContext('2d') : null;
 
-    let cw = (bgCanvas.width = window.innerWidth);
-    let ch = (bgCanvas.height = window.innerHeight);
+    let cw = bgCanvas ? (bgCanvas.width = Math.max(1, window.innerWidth)) : 1;
+    let ch = bgCanvas ? (bgCanvas.height = Math.max(1, window.innerHeight)) : 1;
     let mw = 0;
     let mh = 0;
 
-    const ENTITY_KEYS = ['SKULL', 'REAPER', 'DAEMON', 'PHANTOM', 'OVERRIDER', 'WIDOW', 'SILICON', 'CFG_NODE', 'RING_0', 'CIPHER', 'PE_STRUCT'];
+    let isHeroInView = true;
+    let isMascotInView = true;
+    let bgRafId = null;
+    let mascotRafId = null;
+
+    const ENTITY_KEYS = [
+      'SKULL', 'REAPER', 'DAEMON', 'PHANTOM', 'OVERRIDER',
+      'MEDUSA', 'SENTINEL', 'WIDOW', 'SILICON', 'CFG_NODE',
+      'RING_0', 'CIPHER', 'PE_STRUCT'
+    ];
     const ENTITY_ALPHA = 0.82;
     let currentEntity = 'SKULL';
     let systorchEntity = 'REAPER';
 
+    /** Selects non-repeating background entity and a strictly distinct SysTorch mascot. */
     function selectRandomEntity() {
       let prevEntity = null;
       let prevMascot = null;
@@ -3105,7 +3199,6 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       const selectedBg = bgPool[Math.floor(Math.random() * bgPool.length)];
       currentEntity = selectedBg;
 
-      // Always pick SysTorch art from the other entities so it differs from the running background
       let mascotPool = ENTITY_KEYS.filter((k) => k !== selectedBg);
       if (prevMascot && mascotPool.includes(prevMascot) && mascotPool.length > 1) {
         mascotPool = mascotPool.filter((k) => k !== prevMascot);
@@ -3131,30 +3224,10 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
 
     const mouse = { x: cw * 0.52, y: ch * 0.34, tx: cw * 0.52, ty: ch * 0.34 };
 
-    function resizeMascotCanvas() {
-      if (!mascotCanvas) return;
-      const rect = mascotCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      mw = Math.max(1, Math.floor(rect.width));
-      mh = Math.max(1, Math.floor(rect.height));
-      mascotCanvas.width = mw * dpr;
-      mascotCanvas.height = mh * dpr;
-      if (mascotCtx) mascotCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    window.addEventListener('resize', () => {
-      cw = bgCanvas.width = window.innerWidth;
-      ch = bgCanvas.height = window.innerHeight;
-      resizeMascotCanvas();
-      initScene();
-      if (prefersReducedMotion || !isHeroInView) drawBackgroundFrame(performance.now());
-      drawMascotFrame(performance.now());
-    });
-
     window.addEventListener('mousemove', (e) => {
       mouse.tx = e.clientX;
       mouse.ty = e.clientY;
-    }, { passive: true });
+    });
 
     window.addEventListener('touchmove', (e) => {
       if (e.touches && e.touches.length > 0) {
@@ -3180,7 +3253,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     let codeFloaters = [];
 
     function initScene() {
-      const nodeCount = Math.min(44, Math.floor((cw * ch) / 28000));
+      const nodeCount = Math.min(44, Math.max(12, Math.floor((cw * ch) / 28000)));
       nodes = [];
       for (let i = 0; i < nodeCount; i++) {
         nodes.push({
@@ -3194,7 +3267,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       }
 
       codeFloaters = [];
-      const fCount = Math.min(9, Math.floor(cw / 160));
+      const fCount = Math.min(9, Math.max(4, Math.floor(cw / 160)));
       for (let i = 0; i < fCount; i++) {
         codeFloaters.push({
           text: opcodes[i % opcodes.length],
@@ -3209,21 +3282,68 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     initScene();
 
     function getEntityAnchor() {
-      const paraX = prefersReducedMotion ? 0 : Math.max(-14, Math.min(14, ((mouse.x / Math.max(1, cw)) - 0.5) * 26));
-      const paraY = prefersReducedMotion ? 0 : Math.max(-14, Math.min(14, ((mouse.y / Math.max(1, ch)) - 0.5) * 26));
+      const paraX = Math.max(-14, Math.min(14, ((mouse.x / Math.max(1, cw)) - 0.5) * 26));
+      const paraY = Math.max(-14, Math.min(14, ((mouse.y / Math.max(1, ch)) - 0.5) * 26));
       const cx = (cw >= 1024 ? cw * 0.52 : cw * 0.50) + paraX;
       const cy = (cw >= 1024 ? Math.min(ch * 0.35, 300) : Math.min(ch * 0.32, 260)) + paraY;
       const scale = Math.min(cw, ch) * (cw >= 1024 ? 0.0024 : 0.0021);
       return { cx, cy, scale, lookTargetX: mouse.x, lookTargetY: mouse.y };
     }
 
-    function getMascotAnchor() {
+    function getMascotAnchor(time = performance.now()) {
       const cx = mw * 0.5;
-      const cy = mh * 0.48;
-      const scale = Math.min(mw, mh) * 0.00255;
-      return { cx, cy, scale, lookTargetX: cx + Math.sin(performance.now() * 0.0012) * 35, lookTargetY: cy - 8 };
+      const cy = mh * 0.49;
+      const scale = Math.min(mw, mh) * 0.0022;
+      return {
+        cx,
+        cy,
+        scale,
+        lookTargetX: cx + Math.sin(time * 0.0012) * 35,
+        lookTargetY: cy - 8
+      };
     }
 
+    function resizeBgCanvas() {
+      if (!bgCanvas || !ctx) return;
+      const nextW = Math.max(1, window.innerWidth);
+      const nextH = Math.max(1, window.innerHeight);
+      if (nextW === cw && nextH === ch && bgCanvas.width === nextW && bgCanvas.height === nextH) return;
+      cw = bgCanvas.width = nextW;
+      ch = bgCanvas.height = nextH;
+      initScene();
+    }
+
+    function resizeMascotCanvas() {
+      if (!mascotCanvas || !mascotCtx) return false;
+      const rect = mascotCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return false;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextW = Math.floor(rect.width);
+      const nextH = Math.floor(rect.height);
+      if (
+        nextW === mw &&
+        nextH === mh &&
+        mascotCanvas.width === nextW * dpr &&
+        mascotCanvas.height === nextH * dpr
+      ) {
+        return true;
+      }
+      mw = nextW;
+      mh = nextH;
+      mascotCanvas.width = mw * dpr;
+      mascotCanvas.height = mh * dpr;
+      mascotCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
+    }
+
+    window.addEventListener('resize', () => {
+      resizeBgCanvas();
+      resizeMascotCanvas();
+      if (prefersReducedMotion || !isHeroInView) drawBackgroundFrame(performance.now());
+      drawMascotFrame(performance.now());
+    });
+
+    // Shared Cyber-Anatomical PCB Traces & Dual Targeting Reticles
     function drawCyberHudFrame(c, time, baseAlpha) {
       const traces = [
         [[-108, -70], [-165, -70], [-195, -100], [-255, -100]],
@@ -3277,6 +3397,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.setLineDash([]);
     }
 
+    // Shared Cursor-Tracking Crimson Cyber-Optic with Cyan Reticle Ring
     function drawCyberOptic(c, x, y, radius, lookX, lookY, baseAlpha, ringScale = 1) {
       c.save();
       c.shadowColor = '#ff2a55';
@@ -3295,6 +3416,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 0: SKULL
     function drawEntitySkull(c, anchor, time, baseAlpha) {
       const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0022) * 0.022;
@@ -3416,6 +3538,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 1: WIDOW (Cybernetic Arachnid / Widow)
     function drawEntityWidow(c, anchor, time, baseAlpha) {
       const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const breath = Math.sin(time * 0.003) * 4;
@@ -3550,6 +3673,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 2: SILICON (CPU Die / Silicon Wafer)
     function drawEntitySilicon(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3632,6 +3756,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 3: CFG_NODE (Control Flow Graph / Disassembly Tree)
     function drawEntityCfgNode(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3721,6 +3846,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 4: RING_0 (Concentric Protection Rings)
     function drawEntityRing0(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3779,6 +3905,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 5: CIPHER (Hexagonal Keyhole / Cryptographic Core)
     function drawEntityCipher(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3834,6 +3961,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 6: PE_STRUCT (Binary / PE Header Anatomy Monolith)
     function drawEntityPeStruct(c, anchor, time, baseAlpha) {
       const { cx, cy, scale } = anchor;
       c.save();
@@ -3895,6 +4023,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 7: REAPER (Cyber-Wraith Skull & Crossed Execution Blades)
     function drawEntityReaper(c, anchor, time, baseAlpha) {
       const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0022) * 0.022;
@@ -4028,6 +4157,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 8: DAEMON (Horned Kernel Oni-Skull)
     function drawEntityDaemon(c, anchor, time, baseAlpha) {
       const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0024) * 0.02;
@@ -4169,6 +4299,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 9: PHANTOM (Split-Face Biomechanical Skull / Exposed Neural Core)
     function drawEntityPhantom(c, anchor, time, baseAlpha) {
       const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0023) * 0.02;
@@ -4180,7 +4311,6 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
 
       drawCyberHudFrame(c, time, baseAlpha);
 
-      // Left Half: Solid Armored Cyber-Skull Plate
       c.shadowColor = 'rgba(255, 42, 85, 0.55)';
       c.shadowBlur = 16;
       c.fillStyle = `rgba(5, 6, 8, ${Math.min(0.95, baseAlpha * 3.4)})`;
@@ -4199,7 +4329,6 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.stroke();
       c.shadowBlur = 0;
 
-      // Right Half: Skeletal Wireframe Cage + Exposed Neural Lattice
       c.strokeStyle = `rgba(0, 240, 255, ${baseAlpha * 1.45})`;
       c.lineWidth = 2.0;
       c.beginPath();
@@ -4213,7 +4342,6 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.closePath();
       c.stroke();
 
-      // Exposed Cranial Neural Lattice on Right Hemisphere
       c.strokeStyle = `rgba(255, 42, 85, ${baseAlpha * 1.3})`;
       c.lineWidth = 1.3;
       c.beginPath();
@@ -4230,7 +4358,6 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.lineTo(64, 96);
       c.stroke();
 
-      // Glowing Exposed Neural Reactor Nodes on Right Hemisphere
       [
         [58, -112], [34, -74], [78, -64], [68, -34], [52, 42]
       ].forEach(([nx, ny], idx) => {
@@ -4242,7 +4369,6 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         c.fill();
       });
 
-      // Left Armored Eye Socket + Both Cursor-Tracking Crimson Optics
       c.fillStyle = 'rgba(5, 6, 8, 0.96)';
       c.strokeStyle = `rgba(255, 42, 85, ${baseAlpha * 1.7})`;
       c.lineWidth = 2.0;
@@ -4260,7 +4386,6 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       drawCyberOptic(c, -50, 5, 5.8, lookX, lookY, baseAlpha, 1.1);
       drawCyberOptic(c, 50, 5, 5.8, lookX, lookY, baseAlpha, 1.1);
 
-      // Left Teeth Grille
       c.strokeStyle = `rgba(0, 240, 255, ${baseAlpha * 1.4})`;
       c.lineWidth = 1.5;
       c.beginPath();
@@ -4275,6 +4400,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
+    // ENTITY 10: OVERRIDER (Sector-0 Wiper Warhead Skull)
     function drawEntityOverrider(c, anchor, time, baseAlpha) {
       const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
       const pulse = 1 + Math.sin(time * 0.0022) * 0.02;
@@ -4387,46 +4513,297 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
     }
 
-    function renderEntityToTarget(targetCtx, anchor, time, alpha, entityKey = currentEntity) {
+    // ENTITY 11: MEDUSA (Biomechanical Gorgon-Skull with Serpentine Cables)
+    function drawEntityMedusa(c, anchor, time, baseAlpha) {
+      const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
+      const pulse = 1 + Math.sin(time * 0.002) * 0.022;
+
+      c.save();
+      c.translate(cx, cy);
+      c.scale(scale * pulse, scale * pulse);
+
+      drawCyberHudFrame(c, time, baseAlpha);
+
+      // Vault Halo Behind Gorgon Crown
+      c.save();
+      c.rotate(time * 0.0005);
+      c.strokeStyle = `rgba(255, 184, 0, ${baseAlpha * 0.55})`;
+      c.lineWidth = 1.6;
+      c.setLineDash([12, 8]);
+      c.beginPath();
+      c.arc(0, -10, 152, 0, Math.PI * 2);
+      c.stroke();
+      c.setLineDash([]);
+      c.restore();
+
+      // 8 Writhing Serpentine Cable Tendrils with Mechanical Viper Heads
+      const snakes = [
+        { a: -2.65, len: 165, amp: 20, phase: 0.2, rose: true },
+        { a: -2.28, len: 178, amp: 22, phase: 1.4, rose: false },
+        { a: -1.92, len: 158, amp: 16, phase: 2.3, rose: true },
+        { a: -1.22, len: 158, amp: 16, phase: 3.1, rose: true },
+        { a: -0.86, len: 178, amp: 22, phase: 4.0, rose: false },
+        { a: -0.49, len: 165, amp: 20, phase: 5.1, rose: true },
+        { a: -2.98, len: 145, amp: 18, phase: 0.9, rose: false },
+        { a: -0.16, len: 145, amp: 18, phase: 2.7, rose: false }
+      ];
+
+      snakes.forEach((s) => {
+        const bx = Math.cos(s.a) * 64;
+        const by = -44 + Math.sin(s.a) * 68;
+        const sway = Math.sin(time * 0.0028 + s.phase) * s.amp;
+        const sway2 = Math.cos(time * 0.0022 + s.phase) * (s.amp * 0.85);
+        const mx1 = Math.cos(s.a) * (s.len * 0.62) + sway * 0.7;
+        const my1 = -44 + Math.sin(s.a) * (s.len * 0.62) + sway2 * 0.5;
+        const tx = Math.cos(s.a) * s.len + sway;
+        const ty = -44 + Math.sin(s.a) * s.len + sway2;
+
+        c.strokeStyle = s.rose
+          ? `rgba(244, 63, 94, ${baseAlpha * 1.45})`
+          : `rgba(0, 240, 255, ${baseAlpha * 1.25})`;
+        c.lineWidth = 4.2;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(bx, by);
+        c.quadraticCurveTo(mx1, my1, tx, ty);
+        c.stroke();
+
+        // Cable inner core line
+        c.strokeStyle = `rgba(255, 184, 0, ${baseAlpha * 0.85})`;
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(bx, by);
+        c.quadraticCurveTo(mx1, my1, tx, ty);
+        c.stroke();
+
+        // Viper head triangle
+        const ang = Math.atan2(ty - my1, tx - mx1);
+        c.save();
+        c.translate(tx, ty);
+        c.rotate(ang);
+        c.fillStyle = '#07090e';
+        c.strokeStyle = s.rose ? `rgba(255, 42, 85, ${baseAlpha * 1.8})` : `rgba(0, 240, 255, ${baseAlpha * 1.7})`;
+        c.lineWidth = 1.7;
+        c.beginPath();
+        c.moveTo(14, 0);
+        c.lineTo(-6, -8);
+        c.lineTo(-3, 0);
+        c.lineTo(-6, 8);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        // Glowing fang eye
+        c.fillStyle = `rgba(255, 184, 0, ${Math.min(1, baseAlpha * 2.5)})`;
+        c.beginPath();
+        c.arc(2, 0, 2.2, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      });
+
+      // Armored Gorgon Skull Faceplate
+      c.shadowColor = 'rgba(244, 63, 94, 0.65)';
+      c.shadowBlur = 20;
+      c.fillStyle = `rgba(8, 6, 12, ${Math.min(0.96, baseAlpha * 3.5)})`;
+      c.strokeStyle = `rgba(244, 63, 94, ${baseAlpha * 1.75})`;
+      c.lineWidth = 2.6;
+      c.beginPath();
+      c.moveTo(0, -118);
+      c.lineTo(74, -84);
+      c.lineTo(86, -12);
+      c.lineTo(66, 56);
+      c.lineTo(36, 128);
+      c.lineTo(0, 148);
+      c.lineTo(-36, 128);
+      c.lineTo(-66, 56);
+      c.lineTo(-86, -12);
+      c.lineTo(-74, -84);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.shadowBlur = 0;
+
+      // Forehead Lock Emblem
+      c.strokeStyle = `rgba(255, 184, 0, ${baseAlpha * 1.5})`;
+      c.lineWidth = 1.9;
+      c.strokeRect(-14, -76, 28, 22);
+      c.beginPath();
+      c.arc(0, -76, 9, Math.PI, 0);
+      c.stroke();
+
+      // Eye Sockets & Tracking Optics
+      const lookX = Math.max(-4, Math.min(4, (lookTargetX - cx) * 0.012));
+      const lookY = Math.max(-3, Math.min(3, (lookTargetY - cy) * 0.012));
+      [-1, 1].forEach((dir) => {
+        c.fillStyle = 'rgba(5, 6, 8, 0.96)';
+        c.strokeStyle = `rgba(255, 42, 85, ${baseAlpha * 1.8})`;
+        c.lineWidth = 2.0;
+        c.beginPath();
+        c.moveTo(dir * 16, -24);
+        c.lineTo(dir * 62, -34);
+        c.lineTo(dir * 58, 2);
+        c.lineTo(dir * 20, -2);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        drawCyberOptic(c, dir * 39, -15, 5.2, lookX, lookY, baseAlpha, 1.08);
+      });
+
+      // Nasal Cavity & Vault-Locked Jaw Fangs
+      c.strokeStyle = `rgba(0, 240, 255, ${baseAlpha * 1.5})`;
+      c.lineWidth = 1.7;
+      c.beginPath();
+      c.moveTo(0, 8);
+      c.lineTo(-12, 42);
+      c.lineTo(0, 35);
+      c.lineTo(12, 42);
+      c.closePath();
+      c.stroke();
+
+      c.strokeStyle = `rgba(244, 63, 94, ${baseAlpha * 1.65})`;
+      c.lineWidth = 2.1;
+      c.beginPath();
+      c.moveTo(-42, 82);
+      c.lineTo(42, 82);
+      c.moveTo(-30, 82);
+      c.lineTo(-22, 114);
+      c.lineTo(-14, 82);
+      c.moveTo(30, 82);
+      c.lineTo(22, 114);
+      c.lineTo(14, 82);
+      c.stroke();
+
+      c.restore();
+    }
+
+    // ENTITY 12: SENTINEL (Counter-Rotating Orbital Defense Core & Radar Cone)
+    function drawEntitySentinel(c, anchor, time, baseAlpha) {
+      const { cx, cy, scale, lookTargetX, lookTargetY } = anchor;
+      c.save();
+      c.translate(cx, cy);
+      c.scale(scale, scale);
+
+      drawCyberHudFrame(c, time, baseAlpha);
+
+      // Sweeping Radar Cone
+      const sweep = time * 0.0014;
+      c.save();
+      c.rotate(sweep);
+      const coneGrad = c.createRadialGradient(0, 0, 18, 0, 0, 178);
+      coneGrad.addColorStop(0, `rgba(0, 240, 255, ${baseAlpha * 0.45})`);
+      coneGrad.addColorStop(1, 'rgba(0, 240, 255, 0)');
+      c.fillStyle = coneGrad;
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.arc(0, 0, 178, -0.45, 0.45);
+      c.closePath();
+      c.fill();
+      c.restore();
+
+      // Armored Octagonal Outer Shroud
+      c.save();
+      c.rotate(-time * 0.00035);
+      c.strokeStyle = `rgba(0, 240, 255, ${baseAlpha * 1.45})`;
+      c.lineWidth = 2.6;
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4;
+        const r = i % 2 === 0 ? 156 : 138;
+        if (i === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      c.closePath();
+      c.stroke();
+      c.restore();
+
+      // Counter-Rotating Crimson Iris Blades
+      c.save();
+      c.rotate(time * 0.0008);
+      for (let i = 0; i < 6; i++) {
+        c.save();
+        c.rotate((i * Math.PI) / 3);
+        c.fillStyle = `rgba(5, 6, 8, ${Math.min(0.94, baseAlpha * 3.2)})`;
+        c.strokeStyle = `rgba(255, 42, 85, ${baseAlpha * 1.55})`;
+        c.lineWidth = 2.0;
+        c.beginPath();
+        c.moveTo(46, -16);
+        c.lineTo(116, -26);
+        c.lineTo(96, 18);
+        c.lineTo(44, 14);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.restore();
+      }
+      c.restore();
+
+      // Central Gimbaled Tracking Eye
+      const lookX = Math.max(-7, Math.min(7, (lookTargetX - cx) * 0.018));
+      const lookY = Math.max(-7, Math.min(7, (lookTargetY - cy) * 0.018));
+      c.fillStyle = '#050608';
+      c.strokeStyle = `rgba(0, 240, 255, ${baseAlpha * 1.7})`;
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.arc(0, 0, 44, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      drawCyberOptic(c, 0, 0, 12, lookX, lookY, baseAlpha, 1.3);
+
+      c.font = 'bold 9.5px "JetBrains Mono", monospace';
+      c.fillStyle = `rgba(255, 184, 0, ${Math.min(0.95, baseAlpha * 2.2)})`;
+      c.textAlign = 'center';
+      c.fillText('SENTINEL // ACTIVE_WATCH', 0, 186);
+
+      c.restore();
+    }
+
+    function renderEntityToTarget(c, anchor, time, baseAlpha, entityKey) {
       switch (entityKey) {
         case 'WIDOW':
-          drawEntityWidow(targetCtx, anchor, time, alpha);
+          drawEntityWidow(c, anchor, time, baseAlpha);
           break;
         case 'SILICON':
-          drawEntitySilicon(targetCtx, anchor, time, alpha);
+          drawEntitySilicon(c, anchor, time, baseAlpha);
           break;
         case 'CFG_NODE':
-          drawEntityCfgNode(targetCtx, anchor, time, alpha);
+          drawEntityCfgNode(c, anchor, time, baseAlpha);
           break;
         case 'RING_0':
-          drawEntityRing0(targetCtx, anchor, time, alpha);
+          drawEntityRing0(c, anchor, time, baseAlpha);
           break;
         case 'CIPHER':
-          drawEntityCipher(targetCtx, anchor, time, alpha);
+          drawEntityCipher(c, anchor, time, baseAlpha);
           break;
         case 'PE_STRUCT':
-          drawEntityPeStruct(targetCtx, anchor, time, alpha);
+          drawEntityPeStruct(c, anchor, time, baseAlpha);
           break;
         case 'REAPER':
-          drawEntityReaper(targetCtx, anchor, time, alpha);
+          drawEntityReaper(c, anchor, time, baseAlpha);
           break;
         case 'DAEMON':
-          drawEntityDaemon(targetCtx, anchor, time, alpha);
+          drawEntityDaemon(c, anchor, time, baseAlpha);
           break;
         case 'PHANTOM':
-          drawEntityPhantom(targetCtx, anchor, time, alpha);
+          drawEntityPhantom(c, anchor, time, baseAlpha);
           break;
         case 'OVERRIDER':
-          drawEntityOverrider(targetCtx, anchor, time, alpha);
+          drawEntityOverrider(c, anchor, time, baseAlpha);
+          break;
+        case 'MEDUSA':
+          drawEntityMedusa(c, anchor, time, baseAlpha);
+          break;
+        case 'SENTINEL':
+          drawEntitySentinel(c, anchor, time, baseAlpha);
           break;
         case 'SKULL':
         default:
-          drawEntitySkull(targetCtx, anchor, time, alpha);
+          drawEntitySkull(c, anchor, time, baseAlpha);
           break;
       }
     }
 
     function drawBackgroundFrame(time) {
+      if (!ctx || !cw || !ch) return;
       ctx.clearRect(0, 0, cw, ch);
 
       mouse.x += (mouse.tx - mouse.x) * 0.06;
@@ -4440,7 +4817,11 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, cw, ch);
 
-      renderEntityToTarget(ctx, getEntityAnchor(), time, ENTITY_ALPHA, currentEntity);
+      try {
+        renderEntityToTarget(ctx, getEntityAnchor(), time, ENTITY_ALPHA, currentEntity);
+      } catch (err) {
+        console.warn('Background entity render error:', currentEntity, err);
+      }
 
       // Drifting Opcodes
       ctx.font = '11px "JetBrains Mono", monospace';
@@ -4486,6 +4867,29 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       }
     }
 
+    function backgroundAnimationStep(time) {
+      if (document.hidden || !isHeroInView || prefersReducedMotion) {
+        bgRafId = null;
+        return;
+      }
+      drawBackgroundFrame(time);
+      bgRafId = requestAnimationFrame(backgroundAnimationStep);
+    }
+
+    function startBackgroundLoop() {
+      if (!ctx) return;
+      drawBackgroundFrame(performance.now());
+      if (prefersReducedMotion || document.hidden || !isHeroInView || bgRafId !== null) return;
+      bgRafId = requestAnimationFrame(backgroundAnimationStep);
+    }
+
+    function stopBackgroundLoop() {
+      if (bgRafId !== null) {
+        cancelAnimationFrame(bgRafId);
+        bgRafId = null;
+      }
+    }
+
     function drawMascotFrame(time) {
       if (!mascotCtx || !mw || !mh) return;
       mascotCtx.clearRect(0, 0, mw, mh);
@@ -4497,38 +4901,10 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       mascotCtx.fillStyle = mGrad;
       mascotCtx.fillRect(0, 0, mw, mh);
 
-      renderEntityToTarget(mascotCtx, getMascotAnchor(), time, 0.9, systorchEntity);
-    }
-
-    // Battery & Visibility Lifecycle: Pause RAF when tab hidden, hero/mascot off-screen, or reduced-motion active
-    let isHeroInView = true;
-    let isMascotInView = false;
-    let bgRafId = null;
-    let mascotRafId = null;
-
-    function bgAnimationStep(time) {
-      if (document.hidden || !isHeroInView || prefersReducedMotion) {
-        bgRafId = null;
-        return;
-      }
-      drawBackgroundFrame(time);
-      bgRafId = requestAnimationFrame(bgAnimationStep);
-    }
-
-    function startBackgroundLoop() {
-      if (prefersReducedMotion) {
-        drawBackgroundFrame(performance.now());
-        return;
-      }
-      if (!document.hidden && isHeroInView && bgRafId === null) {
-        bgRafId = requestAnimationFrame(bgAnimationStep);
-      }
-    }
-
-    function stopBackgroundLoop() {
-      if (bgRafId !== null) {
-        cancelAnimationFrame(bgRafId);
-        bgRafId = null;
+      try {
+        renderEntityToTarget(mascotCtx, getMascotAnchor(time), time, 0.9, systorchEntity);
+      } catch (err) {
+        console.warn('SysTorch mascot render error:', systorchEntity, err);
       }
     }
 
@@ -4543,11 +4919,9 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
 
     function startMascotLoop() {
       if (!mascotCanvas) return;
-      resizeMascotCanvas();
-      if (prefersReducedMotion) {
-        drawMascotFrame(performance.now());
-        return;
-      }
+      if (!resizeMascotCanvas()) return;
+      drawMascotFrame(performance.now());
+      if (prefersReducedMotion) return;
       if (!document.hidden && isMascotInView && mascotRafId === null) {
         mascotRafId = requestAnimationFrame(mascotAnimationStep);
       }
@@ -4560,18 +4934,18 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       }
     }
 
-    const heroEl = document.getElementById('hero-section');
     if ('IntersectionObserver' in window) {
-      if (heroEl) {
+      const heroSection = document.getElementById('hero-section');
+      if (heroSection) {
         const heroObserver = new IntersectionObserver(
           (entries) => {
             isHeroInView = entries[0].isIntersecting;
             if (isHeroInView) startBackgroundLoop();
             else stopBackgroundLoop();
           },
-          { threshold: 0.02 }
+          { threshold: 0 }
         );
-        heroObserver.observe(heroEl);
+        heroObserver.observe(heroSection);
       }
 
       if (mascotCanvas) {
@@ -4581,21 +4955,28 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
             if (isMascotInView) startMascotLoop();
             else stopMascotLoop();
           },
-          { threshold: 0.05 }
+          { threshold: 0 }
         );
         mascotObserver.observe(mascotCanvas);
       }
+    }
+
+    if ('ResizeObserver' in window && mascotCanvas) {
+      const mascotRo = new ResizeObserver(() => {
+        if (resizeMascotCanvas()) drawMascotFrame(performance.now());
+      });
+      mascotRo.observe(mascotCanvas);
     }
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         stopBackgroundLoop();
         stopMascotLoop();
-        if (typeof pauseAllSpecimenLoops === 'function') pauseAllSpecimenLoops();
+        specimenInstances.forEach(stopSpecimenLoop);
       } else {
-        startBackgroundLoop();
-        startMascotLoop();
-        if (typeof resumeVisibleSpecimenLoops === 'function') resumeVisibleSpecimenLoops();
+        if (isHeroInView) startBackgroundLoop();
+        if (isMascotInView) startMascotLoop();
+        resumeVisibleSpecimenLoops();
       }
     });
 
@@ -4605,622 +4986,659 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         if (prefersReducedMotion) {
           stopBackgroundLoop();
           stopMascotLoop();
+          specimenInstances.forEach((inst) => {
+            stopSpecimenLoop(inst);
+            if (resizeSpecimenInstance(inst)) {
+              try { drawSingleSpecimen(inst, performance.now()); } catch (_) {}
+            }
+          });
           drawBackgroundFrame(performance.now());
           drawMascotFrame(performance.now());
-          if (typeof drawAllStaticSpecimens === 'function') drawAllStaticSpecimens();
         } else {
           startBackgroundLoop();
           startMascotLoop();
-          if (typeof resumeVisibleSpecimenLoops === 'function') resumeVisibleSpecimenLoops();
+          resumeVisibleSpecimenLoops();
         }
       });
     }
 
-    resizeMascotCanvas();
-    drawMascotFrame(performance.now());
-    startBackgroundLoop();
+    // =========================================================================
+    // 1B. HEAVY CYBER-THREAT SPECIMEN VIEWPORTS (ALL 8 ARCHETYPES)
+    // =========================================================================
+    const SPECIMEN_ACCENTS = {
+      wiper: '255, 42, 85',
+      ransomware: '244, 63, 94',
+      trojan: '56, 189, 248',
+      stealer: '20, 184, 166',
+      rootkit: '16, 185, 129',
+      worm: '249, 115, 22',
+      fileless: '129, 140, 248',
+      miner: '245, 158, 11'
+    };
 
-    // =========================================================================
-    // 1B. HEAVY BIOMECHANICAL CYBER-THREAT SPECIMEN ARTWORKS (ALL 8 ARCHETYPES)
-    // =========================================================================
-    function drawSpecimenWiper(c, w, h, t, mx, my) {
+    const specimenInstances = [];
+
+    /** Draws forensic corner reticle brackets and horizontal laser scanline sweep. */
+    function drawSpecimenHud(c, w, h, time, accentRgb) {
+      c.save();
+      const pad = 6;
+      const arm = Math.min(14, w * 0.08, h * 0.14);
+      c.strokeStyle = `rgba(${accentRgb}, 0.55)`;
+      c.lineWidth = 1.5;
+
+      // Four corner brackets
+      c.beginPath();
+      c.moveTo(pad, pad + arm); c.lineTo(pad, pad); c.lineTo(pad + arm, pad);
+      c.moveTo(w - pad - arm, pad); c.lineTo(w - pad, pad); c.lineTo(w - pad, pad + arm);
+      c.moveTo(pad, h - pad - arm); c.lineTo(pad, h - pad); c.lineTo(pad + arm, h - pad);
+      c.moveTo(w - pad - arm, h - pad); c.lineTo(w - pad, h - pad); c.lineTo(w - pad, h - pad - arm);
+      c.stroke();
+
+      // Horizontal laser scanline sweep
+      const scanY = (time * 0.045) % (h + 24) - 12;
+      const grad = c.createLinearGradient(0, scanY - 10, 0, scanY + 2);
+      grad.addColorStop(0, `rgba(${accentRgb}, 0)`);
+      grad.addColorStop(1, `rgba(${accentRgb}, 0.18)`);
+      c.fillStyle = grad;
+      c.fillRect(0, scanY - 10, w, 12);
+
+      c.strokeStyle = `rgba(${accentRgb}, 0.35)`;
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(0, scanY);
+      c.lineTo(w, scanY);
+      c.stroke();
+      c.restore();
+    }
+
+    // 1. ERASER / WIPER: Sector-0 Annihilator Skull + Counter-Rotating Platter Saws
+    function drawSpecimenWiper(c, w, h, time, mx, my) {
       const cx = w * 0.5;
-      const cy = h * 0.5;
-      const sc = Math.min(w / 320, h / 185);
+      const cy = h * 0.48;
+      const s = Math.min(w, h) / 170;
+      const lookX = (mx - 0.5) * 6;
+      const lookY = (my - 0.5) * 4;
+
       c.save();
       c.translate(cx, cy);
-      c.scale(sc, sc);
+      c.scale(s, s);
 
-      // Counter-rotating tungsten drive-platter saw blades
-      [-1, 1].forEach((dir) => {
-        c.save();
-        c.rotate(t * 0.0016 * dir);
-        c.strokeStyle = dir < 0 ? 'rgba(255, 184, 0, 0.34)' : 'rgba(255, 42, 85, 0.34)';
-        c.lineWidth = 1.4;
-        const teeth = 12;
+      // Counter-rotating tungsten platter saw behind skull
+      c.save();
+      c.rotate(time * 0.0014);
+      c.strokeStyle = 'rgba(255, 184, 0, 0.55)';
+      c.lineWidth = 2;
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6;
         c.beginPath();
-        for (let i = 0; i < teeth; i++) {
-          const a1 = (i * Math.PI * 2) / teeth;
-          const a2 = a1 + Math.PI / teeth;
-          const r1 = dir < 0 ? 64 : 74;
-          const r2 = dir < 0 ? 73 : 84;
-          if (i === 0) c.moveTo(Math.cos(a1) * r1, Math.sin(a1) * r1);
-          else c.lineTo(Math.cos(a1) * r1, Math.sin(a1) * r1);
-          c.lineTo(Math.cos(a2) * r2, Math.sin(a2) * r2);
-        }
-        c.closePath();
+        c.moveTo(Math.cos(a) * 46, Math.sin(a) * 46);
+        c.lineTo(Math.cos(a + 0.14) * 72, Math.sin(a + 0.14) * 72);
         c.stroke();
-        c.restore();
-      });
+      }
+      c.restore();
 
-      // Heavy armored warhead skull chassis
-      c.shadowColor = 'rgba(255, 42, 85, 0.65)';
-      c.shadowBlur = 14;
-      c.fillStyle = '#07090e';
-      c.strokeStyle = '#ff2a55';
-      c.lineWidth = 2.2;
+      // Physical drive platter cylinder base
+      c.strokeStyle = 'rgba(0, 240, 255, 0.45)';
+      c.lineWidth = 1.6;
       c.beginPath();
-      c.moveTo(-36, -62);
-      c.lineTo(36, -62);
-      c.lineTo(54, -34);
-      c.lineTo(58, 12);
-      c.lineTo(40, 36);
-      c.lineTo(30, 66);
-      c.lineTo(-30, 66);
-      c.lineTo(-40, 36);
-      c.lineTo(-58, 12);
-      c.lineTo(-54, -34);
-      c.closePath();
-      c.fill();
+      c.ellipse(0, 56, 62, 11, 0, 0, Math.PI * 2);
       c.stroke();
-      c.shadowBlur = 0;
 
-      // Vertical plasma sector-0 laser beam slicing across forehead
-      const laserPulse = 0.65 + 0.35 * Math.sin(t * 0.006);
-      c.strokeStyle = `rgba(255, 184, 0, ${laserPulse})`;
+      // Vertical plasma cutting laser
+      c.shadowColor = '#ff2a55';
+      c.shadowBlur = 14;
+      c.strokeStyle = 'rgba(255, 42, 85, 0.85)';
       c.lineWidth = 2.2;
       c.beginPath();
       c.moveTo(0, -76);
-      c.lineTo(0, -14);
+      c.lineTo(0, 58);
       c.stroke();
+      c.shadowBlur = 0;
 
-      // Visor eye sockets + cursor-reactive crimson optics
-      c.fillStyle = '#040507';
-      c.strokeStyle = '#ffb800';
-      c.lineWidth = 1.6;
-      c.beginPath();
-      c.moveTo(-42, -12);
-      c.lineTo(-10, -4);
-      c.lineTo(-13, 14);
-      c.lineTo(-40, 10);
-      c.closePath();
-      c.fill();
-      c.stroke();
-
-      c.beginPath();
-      c.moveTo(42, -12);
-      c.lineTo(10, -4);
-      c.lineTo(13, 14);
-      c.lineTo(40, 10);
-      c.closePath();
-      c.fill();
-      c.stroke();
-
-      const lx = (mx - 0.5) * 6;
-      const ly = (my - 0.5) * 4;
-      [-26, 26].forEach((ex) => {
-        c.fillStyle = '#ff2a55';
-        c.beginPath();
-        c.arc(ex + lx, 3 + ly, 4.2, 0, Math.PI * 2);
-        c.fill();
-        c.strokeStyle = '#00f0ff';
-        c.lineWidth = 1.1;
-        c.beginPath();
-        c.arc(ex + lx, 3 + ly, 8.2, 0, Math.PI * 2);
-        c.stroke();
-      });
-
-      // Heavy respirator mandible & teeth grille
-      c.strokeStyle = '#00f0ff';
-      c.lineWidth = 1.4;
-      c.strokeRect(-26, 34, 52, 22);
-      c.beginPath();
-      c.moveTo(-26, 45);
-      c.lineTo(26, 45);
-      for (let tx = -18; tx <= 18; tx += 9) {
-        c.moveTo(tx, 34);
-        c.lineTo(tx, 56);
-      }
-      c.stroke();
-      c.restore();
-    }
-
-    function drawSpecimenRansomware(c, w, h, t) {
-      const cx = w * 0.5;
-      const cy = h * 0.53;
-      const sc = Math.min(w / 320, h / 185);
-      c.save();
-      c.translate(cx, cy);
-      c.scale(sc, sc);
-
-      // Heavy diagonal steel & crimson chains locking the vault
-      c.strokeStyle = 'rgba(244, 63, 94, 0.45)';
-      c.lineWidth = 2.0;
-      [-1, 1].forEach((dir) => {
-        for (let i = -4; i <= 4; i++) {
-          const lx = i * 24;
-          const ly = i * 14 * dir;
-          c.strokeRect(lx - 10, ly - 5, 20, 10);
-        }
-      });
-
-      // Shackle arch
-      c.strokeStyle = '#fbbf24';
-      c.lineWidth = 5.5;
-      c.beginPath();
-      c.arc(0, -24, 30, Math.PI, 0, false);
-      c.lineTo(30, -2);
-      c.moveTo(-30, -24);
-      c.lineTo(-30, -2);
-      c.stroke();
-
-      // Armored octagonal crypto-vault body
-      c.shadowColor = 'rgba(244, 63, 94, 0.65)';
-      c.shadowBlur = 16;
-      c.fillStyle = '#09070d';
-      c.strokeStyle = '#f43f5e';
+      // Armored Warhead Skull Chassis
+      c.fillStyle = '#09070a';
+      c.strokeStyle = '#ff2a55';
       c.lineWidth = 2.4;
       c.beginPath();
-      c.moveTo(-40, -10);
-      c.lineTo(40, -10);
-      c.lineTo(52, 6);
-      c.lineTo(52, 54);
-      c.lineTo(36, 68);
-      c.lineTo(-36, 68);
-      c.lineTo(-52, 54);
-      c.lineTo(-52, 6);
-      c.closePath();
-      c.fill();
-      c.stroke();
-      c.shadowBlur = 0;
-
-      // Rotating cipher combination dial ring
-      c.save();
-      c.translate(0, 29);
-      c.rotate(t * 0.0012);
-      c.strokeStyle = '#fbbf24';
-      c.lineWidth = 1.6;
-      c.setLineDash([5, 4]);
-      c.beginPath();
-      c.arc(0, 0, 26, 0, Math.PI * 2);
-      c.stroke();
-      c.setLineDash([]);
-      c.restore();
-
-      // Glowing crimson keyhole core
-      const pulse = 0.7 + 0.3 * Math.sin(t * 0.005);
-      c.fillStyle = `rgba(244, 63, 94, ${pulse})`;
-      c.beginPath();
-      c.arc(0, 23, 8, 0, Math.PI * 2);
-      c.fill();
-      c.beginPath();
-      c.moveTo(-5, 27);
-      c.lineTo(5, 27);
-      c.lineTo(8, 46);
-      c.lineTo(-8, 46);
-      c.closePath();
-      c.fill();
-
-      c.restore();
-    }
-
-    function drawSpecimenTrojan(c, w, h, t) {
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const sc = Math.min(w / 320, h / 185);
-      const flap = 0.5 + 0.5 * Math.sin(t * 0.0024);
-      c.save();
-      c.translate(cx, cy);
-      c.scale(sc, sc);
-
-      // Outer cybernetic Trojan horse / Janus visor silhouette
-      c.fillStyle = '#070c14';
-      c.strokeStyle = '#38bdf8';
-      c.lineWidth = 2.1;
-      c.beginPath();
-      c.moveTo(-64, -56);
-      c.lineTo(48, -56);
-      c.lineTo(74, -18);
-      c.lineTo(58, 56);
-      c.lineTo(-58, 56);
-      c.lineTo(-74, -18);
+      c.moveTo(-30, -48);
+      c.lineTo(30, -48);
+      c.lineTo(44, -24);
+      c.lineTo(46, 12);
+      c.lineTo(28, 30);
+      c.lineTo(20, 48);
+      c.lineTo(-20, 48);
+      c.lineTo(-28, 30);
+      c.lineTo(-46, 12);
+      c.lineTo(-44, -24);
       c.closePath();
       c.fill();
       c.stroke();
 
-      // Left half: Clean signed-executable armor plate
-      c.fillStyle = 'rgba(56, 189, 248, 0.14)';
-      c.fillRect(-56, -42, 52, 84);
-      c.strokeStyle = '#38bdf8';
-      c.lineWidth = 1.4;
-      c.strokeRect(-56, -42, 52, 84);
-      c.font = 'bold 8px "JetBrains Mono", monospace';
-      c.fillStyle = '#7dd3fc';
-      c.fillText('SIGNED', -48, -14);
-      c.fillText('CERT_OK', -48, 2);
-      c.fillText('0x5A4D', -48, 18);
-
-      // Right half: Hinged armor flap revealing crimson RAT parasite core
-      c.fillStyle = '#14070d';
-      c.strokeStyle = '#ff2a55';
-      c.lineWidth = 1.8;
-      c.fillRect(2, -42, 54, 84);
-      c.strokeRect(2, -42, 54, 84);
-
-      // Crimson RAT core & C2 tendrils
-      c.shadowColor = '#ff2a55';
-      c.shadowBlur = 14;
-      c.fillStyle = '#ff2a55';
-      c.beginPath();
-      c.arc(29, 0, 12 + flap * 3, 0, Math.PI * 2);
-      c.fill();
-      c.shadowBlur = 0;
-
-      c.strokeStyle = '#ff2a55';
-      c.lineWidth = 1.5;
-      [[-24, -22], [22, -26], [-20, 26], [24, 24]].forEach(([dx, dy]) => {
+      // Visor Eye Sockets + Tracking Crimson Optics
+      [-1, 1].forEach((dir) => {
+        c.fillStyle = '#050608';
+        c.strokeStyle = '#ffb800';
+        c.lineWidth = 1.6;
         c.beginPath();
-        c.moveTo(29, 0);
-        c.quadraticCurveTo(29 + dx * 0.4, dy * 1.2, 29 + dx, dy);
+        c.moveTo(dir * 8, -10);
+        c.lineTo(dir * 34, -18);
+        c.lineTo(dir * 32, 4);
+        c.lineTo(dir * 10, 6);
+        c.closePath();
+        c.fill();
         c.stroke();
+
+        c.fillStyle = '#ff2a55';
+        c.beginPath();
+        c.arc(dir * 21 + lookX * 0.5, -5 + lookY * 0.5, 4, 0, Math.PI * 2);
+        c.fill();
       });
 
-      // Hinged door swinging open
-      c.save();
-      c.translate(56, -42);
-      c.rotate(-0.22 - flap * 0.25);
-      c.fillStyle = 'rgba(2, 132, 199, 0.28)';
-      c.strokeStyle = '#38bdf8';
+      // Mandible grille
+      c.strokeStyle = '#00f0ff';
       c.lineWidth = 1.5;
-      c.fillRect(-16, 0, 16, 84);
-      c.strokeRect(-16, 0, 16, 84);
+      c.strokeRect(-16, 26, 32, 16);
+      for (let tx = -8; tx <= 8; tx += 8) {
+        c.beginPath();
+        c.moveTo(tx, 26);
+        c.lineTo(tx, 42);
+        c.stroke();
+      }
+      c.restore();
+    }
+
+    // 2. RANSOMWARE: Crypto-Vault Leviathan (Steel Chains + Rotating Tumbler Lock)
+    function drawSpecimenRansomware(c, w, h, time, mx, my) {
+      const cx = w * 0.5;
+      const cy = h * 0.52;
+      const s = Math.min(w, h) / 170;
+      const glow = 0.6 + Math.sin(time * 0.004) * 0.3;
+
+      c.save();
+      c.translate(cx, cy);
+      c.scale(s, s);
+
+      // Heavy diagonal locking chains
+      c.strokeStyle = 'rgba(244, 63, 94, 0.55)';
+      c.lineWidth = 3.5;
+      c.setLineDash([12, 5]);
+      c.beginPath();
+      c.moveTo(-125, -72); c.lineTo(125, 72);
+      c.moveTo(125, -72); c.lineTo(-125, 72);
+      c.stroke();
+      c.setLineDash([]);
+
+      // Heavy Armored U-Shackle
+      c.strokeStyle = '#cbd5e1';
+      c.lineWidth = 10;
+      c.beginPath();
+      c.arc(0, -24, 28, Math.PI, 0);
+      c.lineTo(28, -2);
+      c.moveTo(-28, -24);
+      c.lineTo(-28, -2);
+      c.stroke();
+      c.strokeStyle = '#f43f5e';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(0, -24, 28, Math.PI, 0);
+      c.stroke();
+
+      // Vault Lock Body
+      c.fillStyle = '#12080f';
+      c.strokeStyle = '#f43f5e';
+      c.lineWidth = 2.6;
+      c.beginPath();
+      c.roundRect(-48, -6, 96, 72, 10);
+      c.fill();
+      c.stroke();
+
+      // Rotating RSA-2048 Tumbler Dial
+      c.save();
+      c.translate(0, 30);
+      c.rotate(time * 0.001 + (mx - 0.5) * 1.1);
+      c.strokeStyle = 'rgba(255, 184, 0, 0.8)';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(0, 0, 24, 0, Math.PI * 2);
+      c.stroke();
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4;
+        c.beginPath();
+        c.moveTo(Math.cos(a) * 19, Math.sin(a) * 19);
+        c.lineTo(Math.cos(a) * 26, Math.sin(a) * 26);
+        c.stroke();
+      }
+      c.restore();
+
+      // Glowing Crimson Keyhole Core
+      c.shadowColor = '#f43f5e';
+      c.shadowBlur = 18 * glow;
+      c.fillStyle = '#ff2a55';
+      c.beginPath();
+      c.arc(0, 25, 7, 0, Math.PI * 2);
+      c.fill();
+      c.beginPath();
+      c.moveTo(-4, 28);
+      c.lineTo(4, 28);
+      c.lineTo(7, 46);
+      c.lineTo(-7, 46);
+      c.closePath();
+      c.fill();
+      c.shadowBlur = 0;
+
+      // Corner Rivets
+      [[-39, 3], [39, 3], [-39, 57], [39, 57]].forEach(([rx, ry]) => {
+        c.fillStyle = '#fbbf24';
+        c.beginPath();
+        c.arc(rx, ry, 2.5, 0, Math.PI * 2);
+        c.fill();
+      });
+      c.restore();
+    }
+
+    // 3. TROJAN / RAT: Janus Chimera (Hinged Signed Mask Revealing RAT Parasite)
+    function drawSpecimenTrojan(c, w, h, time, mx, my) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const s = Math.min(w, h) / 165;
+      const hinge = 0.2 + Math.sin(time * 0.0022) * 0.12 + (mx - 0.5) * 0.15;
+
+      c.save();
+      c.translate(cx, cy);
+      c.scale(s, s);
+
+      // Right C2 Tentacles
+      for (let i = -2; i <= 2; i++) {
+        const wave = Math.sin(time * 0.004 + i) * 8;
+        c.strokeStyle = i % 2 === 0 ? 'rgba(255, 42, 85, 0.7)' : 'rgba(56, 189, 248, 0.6)';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(12, i * 12);
+        c.bezierCurveTo(46, i * 18 + wave, 74, i * 10 - wave, 98, i * 20);
+        c.stroke();
+      }
+
+      // Exposed Crimson RAT Core
+      c.fillStyle = '#120810';
+      c.strokeStyle = '#ff2a55';
+      c.lineWidth = 2.2;
+      c.beginPath();
+      c.moveTo(-4, -52);
+      c.lineTo(42, -32);
+      c.lineTo(48, 12);
+      c.lineTo(28, 48);
+      c.lineTo(-4, 54);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      c.shadowColor = '#ff2a55';
+      c.shadowBlur = 16;
+      c.fillStyle = '#ff2a55';
+      c.beginPath();
+      c.arc(20 + (mx - 0.5) * 5, -2 + (my - 0.5) * 4, 8, 0, Math.PI * 2);
+      c.fill();
+      c.shadowBlur = 0;
+
+      // Hinged Clean Signed-Host Plate Swinging Left
+      c.save();
+      c.rotate(-hinge);
+      c.fillStyle = '#0c1824';
+      c.strokeStyle = '#38bdf8';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.moveTo(-4, -56);
+      c.lineTo(-46, -34);
+      c.lineTo(-52, 16);
+      c.lineTo(-30, 52);
+      c.lineTo(-4, 58);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // Checkmark shield glyph on clean side
+      c.strokeStyle = '#38bdf8';
+      c.lineWidth = 2.5;
+      c.beginPath();
+      c.moveTo(-36, -2);
+      c.lineTo(-24, 10);
+      c.lineTo(-10, -14);
+      c.stroke();
       c.restore();
 
       c.restore();
     }
 
-    function drawSpecimenStealer(c, w, h, t) {
+    // 4. INFOSTEALER: Wiretap Siphon Arachnid Extracting DPAPI Packets
+    function drawSpecimenStealer(c, w, h, time, mx, my) {
       const cx = w * 0.5;
-      const cy = h * 0.48;
-      const sc = Math.min(w / 320, h / 185);
+      const cy = h * 0.44;
+      const s = Math.min(w, h) / 165;
+
       c.save();
       c.translate(cx, cy);
-      c.scale(sc, sc);
+      c.scale(s, s);
 
-      // Bottom DPAPI / Credential data bus line
+      // Horizontal DPAPI Data Bus
       c.strokeStyle = 'rgba(20, 184, 166, 0.55)';
-      c.lineWidth = 2.0;
+      c.lineWidth = 3;
       c.beginPath();
-      c.moveTo(-125, 58);
-      c.lineTo(125, 58);
+      c.moveTo(-110, 50);
+      c.lineTo(110, 50);
       c.stroke();
 
-      // 6 articulated hydraulic syringe legs siphoning data packets
+      // 6 Articulated Hydraulic Syringe Legs Piercing Data Bus
       [-1, 1].forEach((dir) => {
-        [
-          { kx: 52, ky: -18, fx: 84, fy: 58 },
-          { kx: 68, ky: 6,   fx: 106, fy: 58 },
-          { kx: 42, ky: 22,  fx: 62, fy: 58 }
-        ].forEach((leg, idx) => {
-          const jitter = Math.sin(t * 0.005 + idx * 1.3) * 3;
-          c.strokeStyle = idx === 1 ? '#f59e0b' : '#14b8a6';
-          c.lineWidth = 1.8;
+        [18, 42, 68].forEach((spread, idx) => {
+          const flex = Math.sin(time * 0.004 + idx + dir) * 4;
+          c.strokeStyle = idx === 1 ? '#fbbf24' : '#14b8a6';
+          c.lineWidth = 2;
           c.beginPath();
-          c.moveTo(18 * dir, -4);
-          c.lineTo((leg.kx + jitter) * dir, leg.ky);
-          c.lineTo(leg.fx * dir, leg.fy);
+          c.moveTo(dir * 12, 4);
+          c.lineTo(dir * (spread + 10), -12 + flex);
+          c.lineTo(dir * spread, 50);
           c.stroke();
 
-          // Siphoned amber credential packet climbing leg
-          const flow = ((t * 0.0011 + idx * 0.33) % 1);
-          const px = (leg.fx + (leg.kx - leg.fx) * flow) * dir;
-          const py = leg.fy + (leg.ky - leg.fy) * flow;
-          c.fillStyle = '#ffb800';
+          // Rising stolen data packet dot
+          const t = (time * 0.001 + idx * 0.33) % 1;
+          const px = dir * (spread * (1 - t) + 12 * t);
+          const py = 50 * (1 - t) + 4 * t;
+          c.fillStyle = idx % 2 === 0 ? '#00f0ff' : '#ffb800';
           c.beginPath();
-          c.arc(px, py, 2.6, 0, Math.PI * 2);
+          c.arc(px, py, 2.8, 0, Math.PI * 2);
           c.fill();
         });
       });
 
-      // Armored arachnid siphon thorax & compound optics
-      c.shadowColor = 'rgba(20, 184, 166, 0.55)';
-      c.shadowBlur = 14;
-      c.fillStyle = '#061113';
+      // Compound Optic Pod
+      c.fillStyle = '#071414';
       c.strokeStyle = '#14b8a6';
-      c.lineWidth = 2.2;
+      c.lineWidth = 2.4;
       c.beginPath();
-      c.moveTo(0, -48);
-      c.lineTo(34, -22);
-      c.lineTo(26, 22);
-      c.lineTo(0, 34);
-      c.lineTo(-26, 22);
-      c.lineTo(-34, -22);
-      c.closePath();
+      c.ellipse(0, -4, 30, 22, 0, 0, Math.PI * 2);
       c.fill();
       c.stroke();
-      c.shadowBlur = 0;
 
-      // Compound sensor eyes
-      [[-10, 4, 4.5], [10, 4, 4.5], [-18, -6, 2.8], [18, -6, 2.8]].forEach(([ex, ey, r]) => {
-        c.fillStyle = '#ffb800';
+      // Tracking Multi-Optics
+      const ox = (mx - 0.5) * 5;
+      const oy = (my - 0.5) * 3;
+      [[-11, -4, 5, '#ff2a55'], [11, -4, 5, '#ff2a55'], [0, 5, 3.8, '#00f0ff']].forEach(([x, y, r, col]) => {
+        c.fillStyle = col;
         c.beginPath();
-        c.arc(ex, ey, r, 0, Math.PI * 2);
+        c.arc(x + ox, y + oy, r, 0, Math.PI * 2);
         c.fill();
       });
 
       c.restore();
     }
 
-    function drawSpecimenRootkit(c, w, h, t) {
+    // 5. ROOTKIT / BOOTKIT: Ring-0 Abyssal Hydra Coiling Through CPL_0
+    function drawSpecimenRootkit(c, w, h, time) {
       const cx = w * 0.5;
       const cy = h * 0.5;
-      const sc = Math.min(w / 320, h / 185);
+      const s = Math.min(w, h) / 165;
+
       c.save();
       c.translate(cx, cy);
-      c.scale(sc, sc);
+      c.scale(s, s);
 
-      // Breached Ring-3 / Ring-1 / Ring-0 concentric kernel armor rings
-      [66, 48, 30].forEach((r, idx) => {
+      // Breached Concentric Kernel Rings
+      [58, 42, 26].forEach((r, idx) => {
         c.save();
-        c.rotate(t * 0.0009 * (idx % 2 === 0 ? 1 : -1));
-        c.strokeStyle = idx === 2 ? '#ff2a55' : 'rgba(16, 185, 129, 0.55)';
-        c.lineWidth = idx === 2 ? 2.2 : 1.5;
-        c.setLineDash([18, 8]);
+        c.rotate(time * (idx % 2 === 0 ? 0.0008 : -0.0011));
+        c.strokeStyle = idx === 2 ? '#ff2a55' : 'rgba(16, 185, 129, 0.72)';
+        c.lineWidth = idx === 0 ? 2.4 : 2;
         c.beginPath();
-        c.arc(0, 0, r, 0, Math.PI * 2);
+        c.arc(0, 0, r, 0.35, Math.PI * 1.65);
         c.stroke();
         c.restore();
       });
 
-      // Coiling biomechanical hydra serpent piercing Ring-0
+      // Serpentine Mechanical Hydra Coiling Through Ring
+      const wave = Math.sin(time * 0.0035) * 10;
       c.strokeStyle = '#10b981';
-      c.lineWidth = 3.2;
+      c.lineWidth = 6;
+      c.lineCap = 'round';
       c.beginPath();
-      for (let x = -115; x <= 115; x += 6) {
-        const y = Math.sin(x * 0.045 + t * 0.004) * 24;
-        if (x === -115) c.moveTo(x, y);
-        else c.lineTo(x, y);
-      }
+      c.moveTo(-78, 36);
+      c.bezierCurveTo(-40, -48 + wave, 18, 48 - wave, 42, -16);
       c.stroke();
 
-      // Armored hydra head & crimson plasma fangs at center
-      c.fillStyle = '#05140f';
-      c.strokeStyle = '#10b981';
-      c.lineWidth = 2.0;
+      c.strokeStyle = '#ff2a55';
+      c.lineWidth = 2;
       c.beginPath();
-      c.moveTo(-22, -16);
-      c.lineTo(24, 0);
-      c.lineTo(-22, 16);
-      c.lineTo(-12, 0);
+      c.moveTo(-78, 36);
+      c.bezierCurveTo(-40, -48 + wave, 18, 48 - wave, 42, -16);
+      c.stroke();
+
+      // Hydra Fang Head
+      c.fillStyle = '#051510';
+      c.strokeStyle = '#10b981';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(64, -22);
+      c.lineTo(36, -32);
+      c.lineTo(38, -2);
       c.closePath();
       c.fill();
       c.stroke();
 
+      // Glowing Optic
       c.fillStyle = '#ff2a55';
       c.beginPath();
-      c.arc(4, -5, 2.8, 0, Math.PI * 2);
-      c.arc(4, 5, 2.8, 0, Math.PI * 2);
+      c.arc(46, -18, 3, 0, Math.PI * 2);
       c.fill();
 
+      // Unlinked EPROCESS dashed box
+      c.setLineDash([4, 3]);
+      c.strokeStyle = 'rgba(0, 240, 255, 0.6)';
+      c.lineWidth = 1.4;
+      c.strokeRect(-72, -52, 42, 16);
+      c.setLineDash([]);
       c.restore();
     }
 
-    function drawSpecimenWorm(c, w, h, t) {
+    // 6. WORM: Subnet Ravager Segmented Centipede + Infected Nodes
+    function drawSpecimenWorm(c, w, h, time) {
       const cx = w * 0.5;
       const cy = h * 0.5;
-      const sc = Math.min(w / 320, h / 185);
+      const s = Math.min(w, h) / 165;
+
       c.save();
       c.translate(cx, cy);
-      c.scale(sc, sc);
+      c.scale(s, s);
 
-      // Subnet host nodes being infected along lateral propagation path
-      const hosts = [-108, -36, 36, 108];
-      c.strokeStyle = 'rgba(249, 115, 22, 0.35)';
-      c.lineWidth = 1.4;
-      c.beginPath();
-      c.moveTo(-108, 44);
-      c.lineTo(108, 44);
-      c.stroke();
-
-      hosts.forEach((hx, idx) => {
-        const infected = ((t * 0.0012) % 4) >= idx;
-        c.fillStyle = infected ? 'rgba(249, 115, 22, 0.28)' : '#090b10';
-        c.strokeStyle = infected ? '#f97316' : '#475569';
-        c.lineWidth = 1.6;
-        c.fillRect(hx - 12, 32, 24, 24);
-        c.strokeRect(hx - 12, 32, 24, 24);
+      // Subnet Target Nodes
+      const targets = [[-82, -32], [-64, 38], [84, -36], [76, 36]];
+      targets.forEach(([tx, ty], i) => {
+        const pulse = Math.sin(time * 0.005 + i) * 1.5;
+        c.strokeStyle = 'rgba(249, 115, 22, 0.4)';
+        c.setLineDash([3, 4]);
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(tx, ty);
+        c.stroke();
+        c.setLineDash([]);
+        c.fillStyle = i % 2 === 0 ? '#f97316' : '#fbbf24';
+        c.beginPath();
+        c.arc(tx, ty, 5 + pulse, 0, Math.PI * 2);
+        c.fill();
       });
 
-      // Segmented biomechanical centipede chassis
-      const segCount = 9;
-      for (let i = segCount - 1; i >= 0; i--) {
-        const sx = -88 + i * 21;
-        const sy = -14 + Math.sin(t * 0.005 + i * 0.75) * 11;
-        const radius = i === 0 ? 15 : 11 - i * 0.4;
+      // Segmented Bio-Mechanical Body
+      for (let i = 7; i >= 0; i--) {
+        const x = -54 + i * 15;
+        const y = Math.sin(time * 0.005 - i * 0.65) * 16;
+        const r = 8 + (i === 7 ? 5 : (i % 2 === 0 ? 2 : 0));
 
-        // Articulated legs
-        c.strokeStyle = '#fb923c';
-        c.lineWidth = 1.4;
-        const legSwing = Math.cos(t * 0.008 + i) * 4;
+        c.fillStyle = i === 7 ? '#241005' : '#160b05';
+        c.strokeStyle = i === 7 ? '#ff2a55' : '#f97316';
+        c.lineWidth = 2;
         c.beginPath();
-        c.moveTo(sx, sy);
-        c.lineTo(sx - 6, sy - 18 + legSwing);
-        c.moveTo(sx, sy);
-        c.lineTo(sx - 6, sy + 18 - legSwing);
-        c.stroke();
-
-        // Armored chitin ring
-        c.fillStyle = '#120b07';
-        c.strokeStyle = i === 0 ? '#ff2a55' : '#f97316';
-        c.lineWidth = 2.0;
-        c.beginPath();
-        c.arc(sx, sy, Math.max(6, radius), 0, Math.PI * 2);
+        c.arc(x, y, r, 0, Math.PI * 2);
         c.fill();
         c.stroke();
-      }
 
-      // Diamond-tooth SMB drill mandibles on head segment
-      const headY = -14 + Math.sin(t * 0.005) * 11;
-      c.strokeStyle = '#ffb800';
-      c.lineWidth = 2.0;
-      c.beginPath();
-      c.moveTo(-100, headY - 8);
-      c.lineTo(-122, headY - 2);
-      c.moveTo(-100, headY + 8);
-      c.lineTo(-122, headY + 2);
-      c.stroke();
+        // Lateral spike legs
+        if (i < 7) {
+          c.strokeStyle = 'rgba(255, 184, 0, 0.65)';
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(x, y - r); c.lineTo(x - 4, y - r - 8);
+          c.moveTo(x, y + r); c.lineTo(x - 4, y + r + 8);
+          c.stroke();
+        } else {
+          // SMB Drill Mandibles
+          c.strokeStyle = '#fbbf24';
+          c.lineWidth = 2.2;
+          c.beginPath();
+          c.moveTo(x + 9, y - 6); c.lineTo(x + 24, y - 2);
+          c.moveTo(x + 9, y + 6); c.lineTo(x + 24, y + 2);
+          c.stroke();
+        }
+      }
 
       c.restore();
     }
 
-    function drawSpecimenFileless(c, w, h, t) {
+    // 7. FILELESS / INJECTOR: Syscall Specter Between Floating RWX Pages
+    function drawSpecimenFileless(c, w, h, time) {
       const cx = w * 0.5;
       const cy = h * 0.5;
-      const sc = Math.min(w / 320, h / 185);
+      const s = Math.min(w, h) / 165;
+      const drift = Math.sin(time * 0.003) * 5;
+
       c.save();
       c.translate(cx, cy);
-      c.scale(sc, sc);
+      c.scale(s, s);
 
-      // Left & right floating virtual memory pages (RWX)
-      [
-        { x: -102, label: '0x7FFE0000' },
-        { x: 102,  label: 'RWX_PAGE' }
-      ].forEach((page) => {
-        c.fillStyle = 'rgba(79, 70, 229, 0.14)';
-        c.strokeStyle = '#818cf8';
-        c.lineWidth = 1.6;
-        c.fillRect(page.x - 32, -48, 64, 96);
-        c.strokeRect(page.x - 32, -48, 64, 96);
-        c.font = 'bold 7.5px "JetBrains Mono", monospace';
-        c.fillStyle = '#a5b4fc';
-        c.fillText(page.label, page.x - 26, -34);
-        for (let ly = -18; ly <= 34; ly += 12) {
-          c.fillStyle = 'rgba(0, 240, 255, 0.35)';
-          c.fillRect(page.x - 24, ly, 44, 3);
+      // Left & Right Floating RWX Virtual Memory Pages
+      [[-58, -42, '#4f46e5'], [16, -34, '#00f0ff']].forEach(([px, py, col], idx) => {
+        const yOff = idx === 0 ? drift : -drift;
+        c.fillStyle = 'rgba(12, 14, 34, 0.72)';
+        c.strokeStyle = col;
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.rect(px, py + yOff, 42, 74);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = col;
+        for (let line = 0; line < 5; line++) {
+          c.fillRect(px + 6, py + yOff + 10 + line * 12, 18 + (line % 3) * 6, 3);
         }
       });
 
-      // Direct syscall lightning arcs bridging memory pages
-      const arcFlicker = 0.55 + 0.45 * Math.sin(t * 0.009);
-      c.strokeStyle = `rgba(0, 240, 255, ${arcFlicker})`;
+      // Jagged Direct Syscall 0x0F05 Lightning Arc
+      c.strokeStyle = '#00f0ff';
+      c.shadowColor = '#00f0ff';
+      c.shadowBlur = 12;
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(-16, 0 + drift);
+      c.lineTo(-4, -14 + Math.sin(time * 0.01) * 6);
+      c.lineTo(6, 10 - Math.cos(time * 0.01) * 6);
+      c.lineTo(16, -2 - drift);
+      c.stroke();
+      c.shadowBlur = 0;
+
+      // Wireframe Specter Core
+      c.strokeStyle = 'rgba(129, 140, 248, 0.9)';
       c.lineWidth = 1.8;
       c.beginPath();
-      c.moveTo(-70, -10);
-      c.lineTo(-28, -22);
-      c.lineTo(0, 6);
-      c.lineTo(30, -16);
-      c.lineTo(70, -6);
-      c.stroke();
-
-      // Wireframe spectral phantom core suspended in RAM
-      const hoverY = Math.sin(t * 0.0035) * 5;
-      c.save();
-      c.translate(0, hoverY);
-      c.strokeStyle = '#818cf8';
-      c.lineWidth = 2.0;
-      c.beginPath();
-      c.moveTo(0, -48);
-      c.lineTo(32, -16);
-      c.lineTo(24, 38);
-      c.lineTo(0, 24);
-      c.lineTo(-24, 38);
-      c.lineTo(-32, -16);
+      c.moveTo(0, -44 - drift * 0.5);
+      c.lineTo(20, -14 - drift * 0.5);
+      c.lineTo(14, 24 - drift * 0.5);
+      c.lineTo(0, 38 - drift * 0.5);
+      c.lineTo(-14, 24 - drift * 0.5);
+      c.lineTo(-20, -14 - drift * 0.5);
       c.closePath();
       c.stroke();
 
       c.fillStyle = '#00f0ff';
       c.beginPath();
-      c.arc(-10, -8, 3.5, 0, Math.PI * 2);
-      c.arc(10, -8, 3.5, 0, Math.PI * 2);
+      c.arc(-7, -8 - drift * 0.5, 3, 0, Math.PI * 2);
+      c.arc(7, -8 - drift * 0.5, 3, 0, Math.PI * 2);
       c.fill();
-      c.restore();
-
       c.restore();
     }
 
-    function drawSpecimenMiner(c, w, h, t) {
+    // 8. MINER / PUP: Stratum Hash Reactor Turbine & Waveform
+    function drawSpecimenMiner(c, w, h, time) {
       const cx = w * 0.5;
-      const cy = h * 0.5;
-      const sc = Math.min(w / 320, h / 185);
+      const cy = h * 0.46;
+      const s = Math.min(w, h) / 165;
+
       c.save();
       c.translate(cx, cy);
-      c.scale(sc, sc);
+      c.scale(s, s);
 
-      // Rotating copper-amber heatsink turbine fins
+      // Rotating Copper-Amber Heatsink Turbine Fins
       c.save();
-      c.rotate(t * 0.0022);
-      const blades = 10;
-      for (let i = 0; i < blades; i++) {
-        const a = (i * Math.PI * 2) / blades;
-        c.strokeStyle = i % 2 === 0 ? '#f59e0b' : '#d97706';
-        c.lineWidth = 2.2;
+      c.rotate(time * 0.0032);
+      for (let i = 0; i < 8; i++) {
+        c.save();
+        c.rotate((i * Math.PI) / 4);
+        c.fillStyle = i % 2 === 0 ? 'rgba(217, 119, 6, 0.32)' : 'rgba(245, 158, 11, 0.18)';
+        c.strokeStyle = '#f59e0b';
+        c.lineWidth = 1.6;
         c.beginPath();
-        c.moveTo(Math.cos(a) * 24, Math.sin(a) * 24);
-        c.lineTo(Math.cos(a + 0.35) * 62, Math.sin(a + 0.35) * 62);
+        c.moveTo(14, -6);
+        c.lineTo(52, -16);
+        c.lineTo(56, 8);
+        c.lineTo(14, 6);
+        c.closePath();
+        c.fill();
         c.stroke();
+        c.restore();
       }
       c.restore();
 
-      // Heavy industrial reactor housing
-      c.fillStyle = '#0d0b09';
-      c.strokeStyle = '#f59e0b';
-      c.lineWidth = 2.3;
+      // Core Reactor Hub
+      c.fillStyle = '#170f05';
+      c.strokeStyle = '#ffb800';
+      c.lineWidth = 2.4;
       c.beginPath();
-      c.arc(0, 0, 32, 0, Math.PI * 2);
+      c.arc(0, 0, 20, 0, Math.PI * 2);
       c.fill();
       c.stroke();
 
-      // Crimson Taskmgr-evasion shutter core
-      const shutter = 0.65 + 0.35 * Math.sin(t * 0.004);
-      c.fillStyle = `rgba(255, 42, 85, ${shutter})`;
+      c.shadowColor = '#ffb800';
+      c.shadowBlur = 14;
+      c.fillStyle = '#ff2a55';
       c.beginPath();
-      c.arc(0, 0, 12, 0, Math.PI * 2);
+      c.arc(0, 0, 7, 0, Math.PI * 2);
       c.fill();
+      c.shadowBlur = 0;
 
-      // Side Stratum hashrate waveform monitors
-      [-1, 1].forEach((dir) => {
-        c.strokeStyle = 'rgba(245, 158, 11, 0.7)';
-        c.lineWidth = 1.5;
-        c.beginPath();
-        for (let i = 0; i <= 6; i++) {
-          const wx = (74 + i * 8) * dir;
-          const wy = Math.sin(t * 0.008 + i * 1.4) * 18;
-          if (i === 0) c.moveTo(wx, wy);
-          else c.lineTo(wx, wy);
-        }
-        c.stroke();
-      });
-
+      // Live Stratum Hashrate Waveform Bar Below
+      c.strokeStyle = '#f59e0b';
+      c.lineWidth = 1.8;
+      c.beginPath();
+      for (let x = -96; x <= 96; x += 6) {
+        const y = 58 + Math.sin(x * 0.14 + time * 0.01) * 6 + Math.cos(x * 0.28 - time * 0.007) * 3;
+        if (x === -96) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.stroke();
       c.restore();
     }
 
-    const specimenInstances = [];
-
     function drawSingleSpecimen(inst, time) {
-      if (!inst.ctx || !inst.w || !inst.h) return;
+      if (!inst || !inst.ctx || !inst.w || !inst.h) return;
       inst.ctx.clearRect(0, 0, inst.w, inst.h);
       switch (inst.type) {
         case 'wiper':
           drawSpecimenWiper(inst.ctx, inst.w, inst.h, time, inst.mx, inst.my);
           break;
         case 'ransomware':
-          drawSpecimenRansomware(inst.ctx, inst.w, inst.h, time);
+          drawSpecimenRansomware(inst.ctx, inst.w, inst.h, time, inst.mx, inst.my);
           break;
         case 'trojan':
-          drawSpecimenTrojan(inst.ctx, inst.w, inst.h, time);
+          drawSpecimenTrojan(inst.ctx, inst.w, inst.h, time, inst.mx, inst.my);
           break;
         case 'stealer':
-          drawSpecimenStealer(inst.ctx, inst.w, inst.h, time);
+          drawSpecimenStealer(inst.ctx, inst.w, inst.h, time, inst.mx, inst.my);
           break;
         case 'rootkit':
           drawSpecimenRootkit(inst.ctx, inst.w, inst.h, time);
@@ -5236,71 +5654,81 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
           drawSpecimenMiner(inst.ctx, inst.w, inst.h, time);
           break;
       }
+      drawSpecimenHud(inst.ctx, inst.w, inst.h, time, SPECIMEN_ACCENTS[inst.type] || '0, 240, 255');
     }
 
     function resizeSpecimenInstance(inst) {
+      if (!inst || !inst.canvas || !inst.ctx) return false;
       const rect = inst.canvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return false;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      inst.w = Math.floor(rect.width);
-      inst.h = Math.floor(rect.height);
+      const nextW = Math.floor(rect.width);
+      const nextH = Math.floor(rect.height);
+      if (
+        nextW === inst.w &&
+        nextH === inst.h &&
+        inst.canvas.width === nextW * dpr &&
+        inst.canvas.height === nextH * dpr
+      ) {
+        return true;
+      }
+      inst.w = nextW;
+      inst.h = nextH;
       inst.canvas.width = inst.w * dpr;
       inst.canvas.height = inst.h * dpr;
       inst.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       return true;
     }
 
+    function stopSpecimenLoop(inst) {
+      if (inst && inst.rafId !== null) {
+        cancelAnimationFrame(inst.rafId);
+        inst.rafId = null;
+      }
+    }
+
     function startSpecimenLoop(inst) {
       if (!resizeSpecimenInstance(inst)) return;
-      if (prefersReducedMotion) {
+      try {
         drawSingleSpecimen(inst, performance.now());
-        return;
+      } catch (err) {
+        console.warn('Specimen render error:', inst.type, err);
       }
+      if (prefersReducedMotion) return;
       if (!document.hidden && inst.inView && inst.rafId === null) {
         const step = (time) => {
           if (document.hidden || !inst.inView || prefersReducedMotion) {
             inst.rafId = null;
             return;
           }
-          drawSingleSpecimen(inst, time);
+          try {
+            drawSingleSpecimen(inst, time);
+          } catch (err) {
+            console.warn('Specimen animation error:', inst.type, err);
+            inst.rafId = null;
+            return;
+          }
           inst.rafId = requestAnimationFrame(step);
         };
         inst.rafId = requestAnimationFrame(step);
       }
     }
 
-    function stopSpecimenLoop(inst) {
-      if (inst.rafId !== null) {
-        cancelAnimationFrame(inst.rafId);
-        inst.rafId = null;
-      }
-    }
-
-    function pauseAllSpecimenLoops() {
-      specimenInstances.forEach(stopSpecimenLoop);
-    }
-
     function resumeVisibleSpecimenLoops() {
       specimenInstances.forEach((inst) => {
-        const card = inst.canvas.closest('[data-mw-type]');
-        if (card && !card.classList.contains('hidden')) {
+        const rect = inst.canvas.getBoundingClientRect();
+        const visible = rect.width > 0 && rect.height > 0 && rect.bottom >= 0 && rect.top <= window.innerHeight;
+        if (visible) {
           inst.inView = true;
           startSpecimenLoop(inst);
+        } else {
+          stopSpecimenLoop(inst);
         }
       });
     }
 
-    function drawAllStaticSpecimens() {
-      specimenInstances.forEach((inst) => {
-        if (resizeSpecimenInstance(inst)) {
-          drawSingleSpecimen(inst, performance.now());
-        }
-      });
-    }
-
-    function initVirusSpecimens() {
-      const canvases = document.querySelectorAll('.virus-specimen-canvas');
-      canvases.forEach((canvas) => {
+    function initSpecimenCanvases() {
+      document.querySelectorAll('.virus-specimen-canvas').forEach((canvas) => {
         const c = canvas.getContext('2d');
         if (!c) return;
         const inst = {
@@ -5316,16 +5744,16 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         };
         specimenInstances.push(inst);
 
-        const bay = canvas.parentElement;
+        const bay = canvas.closest('.specimen-bay');
         if (bay) {
           bay.addEventListener('mousemove', (e) => {
-            const r = bay.getBoundingClientRect();
-            if (r.width > 0 && r.height > 0) {
-              inst.mx = (e.clientX - r.left) / r.width;
-              inst.my = (e.clientY - r.top) / r.height;
+            const rect = bay.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+              inst.mx = (e.clientX - rect.left) / rect.width;
+              inst.my = (e.clientY - rect.top) / rect.height;
               if (prefersReducedMotion) drawSingleSpecimen(inst, performance.now());
             }
-          }, { passive: true });
+          });
           bay.addEventListener('mouseleave', () => {
             inst.mx = 0.5;
             inst.my = 0.5;
@@ -5340,108 +5768,333 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
               if (inst.inView) startSpecimenLoop(inst);
               else stopSpecimenLoop(inst);
             },
-            { threshold: 0.05 }
+            { threshold: 0 }
           );
           obs.observe(canvas);
+        }
+
+        if ('ResizeObserver' in window && bay) {
+          const ro = new ResizeObserver(() => {
+            if (resizeSpecimenInstance(inst)) {
+              try {
+                drawSingleSpecimen(inst, performance.now());
+              } catch (err) {
+                console.warn('Specimen resize render error:', inst.type, err);
+              }
+            }
+          });
+          ro.observe(bay);
         }
 
         startSpecimenLoop(inst);
       });
 
       window.addEventListener('resize', () => {
-        specimenInstances.forEach((inst) => {
-          if (resizeSpecimenInstance(inst)) {
-            drawSingleSpecimen(inst, performance.now());
-          }
-        });
+        resumeVisibleSpecimenLoops();
       });
     }
 
-    initVirusSpecimens();
+    initSpecimenCanvases();
+
+    // =========================================================================
+    // 1C. CRACKME DISASSEMBLY LAB & CREDENTIALS RING-0 SIGIL ART
+    // =========================================================================
+    function drawCrackmeArt(c, w, h, time) {
+      const asmLines = [
+        '0x401184: push rbp',
+        '0x401185: mov rcx, rax',
+        '0x401188: movzx edx, byte [rsi]',
+        '0x40118B: rol dl, 0x03',
+        '0x40118E: xor dl, [rdi+rcx]',
+        '0x401191: cmp dl, 0x71 ; qj0oM',
+        '0x401194: jz  valid_key',
+        '0x401196: call Scylla_IAT_Fix'
+      ];
+
+      c.font = 'bold 9.5px "JetBrains Mono", monospace';
+      const scroll = (time * 0.018) % 18;
+      asmLines.forEach((line, idx) => {
+        const y = 30 + idx * 18 - scroll;
+        if (y < 14 || y > h - 10) return;
+        const active = idx === Math.floor((time * 0.002) % asmLines.length);
+        c.fillStyle = active ? 'rgba(255, 184, 0, 0.92)' : 'rgba(148, 163, 184, 0.42)';
+        c.fillText(line, 14, y);
+      });
+
+      // Right-hand rotating ROL8 / ROR8 keygen cipher dial
+      const dx = w - Math.min(68, w * 0.22);
+      const dy = h * 0.5;
+      const r = Math.min(36, h * 0.28);
+
+      c.save();
+      c.translate(dx, dy);
+
+      c.save();
+      c.rotate(time * 0.0011);
+      c.strokeStyle = 'rgba(255, 184, 0, 0.7)';
+      c.lineWidth = 1.8;
+      c.setLineDash([7, 5]);
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.stroke();
+      c.setLineDash([]);
+      c.restore();
+
+      c.save();
+      c.rotate(-time * 0.0016);
+      c.strokeStyle = 'rgba(0, 240, 255, 0.8)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.arc(0, 0, r * 0.68, 0, Math.PI * 2);
+      c.stroke();
+      for (let i = 0; i < 5; i++) {
+        const a = (i * Math.PI * 2) / 5;
+        c.fillStyle = i === 0 ? '#ff2a55' : '#00f0ff';
+        c.beginPath();
+        c.arc(Math.cos(a) * r * 0.68, Math.sin(a) * r * 0.68, 2.8, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+
+      c.fillStyle = '#ffb800';
+      c.font = 'bold 8.5px "JetBrains Mono", monospace';
+      c.textAlign = 'center';
+      c.fillText('i%5', 0, 3);
+      c.restore();
+    }
+
+    function drawCredentialsSigil(c, w, h, time) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const r = Math.min(w, h) * 0.36;
+
+      c.save();
+      c.translate(cx, cy);
+
+      c.save();
+      c.rotate(time * 0.0007);
+      c.strokeStyle = 'rgba(0, 240, 255, 0.65)';
+      c.lineWidth = 1.8;
+      c.setLineDash([10, 6]);
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.stroke();
+      c.setLineDash([]);
+      c.restore();
+
+      c.save();
+      c.rotate(-time * 0.0012);
+      c.strokeStyle = 'rgba(255, 42, 85, 0.78)';
+      c.lineWidth = 1.8;
+      c.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const px = Math.cos(a) * r * 0.74;
+        const py = Math.sin(a) * r * 0.74;
+        if (i === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.closePath();
+      c.stroke();
+      c.restore();
+
+      c.fillStyle = '#050608';
+      c.strokeStyle = '#00f0ff';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.arc(0, 0, r * 0.42, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#ffffff';
+      c.font = 'bold 11px "JetBrains Mono", monospace';
+      c.textAlign = 'center';
+      c.fillText('0x0', 0, 4);
+      c.restore();
+    }
+
+    function initSectionArtCanvases() {
+      const setupCanvas = (id, drawFn, accentRgb) => {
+        const canvas = document.getElementById(id);
+        if (!canvas) return;
+        const c = canvas.getContext('2d');
+        if (!c) return;
+        let w = 0;
+        let h = 0;
+        let inView = true;
+        let rafId = null;
+
+        const resize = () => {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return false;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const nextW = Math.floor(rect.width);
+          const nextH = Math.floor(rect.height);
+          if (
+            nextW === w &&
+            nextH === h &&
+            canvas.width === nextW * dpr &&
+            canvas.height === nextH * dpr
+          ) {
+            return true;
+          }
+          w = nextW;
+          h = nextH;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          c.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return true;
+        };
+
+        const render = (time) => {
+          if (!w || !h) return;
+          c.clearRect(0, 0, w, h);
+          try {
+            drawFn(c, w, h, time);
+            drawSpecimenHud(c, w, h, time, accentRgb);
+          } catch (err) {
+            console.warn('Section art render error:', id, err);
+          }
+        };
+
+        const start = () => {
+          if (!resize()) return;
+          render(performance.now());
+          if (prefersReducedMotion || document.hidden || !inView || rafId !== null) return;
+          const loop = (t) => {
+            if (document.hidden || !inView || prefersReducedMotion) {
+              rafId = null;
+              return;
+            }
+            render(t);
+            rafId = requestAnimationFrame(loop);
+          };
+          rafId = requestAnimationFrame(loop);
+        };
+
+        const stop = () => {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        };
+
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver(
+            (entries) => {
+              inView = entries[0].isIntersecting;
+              if (inView) start();
+              else stop();
+            },
+            { threshold: 0 }
+          );
+          obs.observe(canvas);
+        }
+
+        if ('ResizeObserver' in window && canvas.parentElement) {
+          const ro = new ResizeObserver(() => {
+            if (resize()) render(performance.now());
+          });
+          ro.observe(canvas.parentElement);
+        }
+
+        window.addEventListener('resize', () => {
+          if (resize()) render(performance.now());
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stop();
+          else if (inView) start();
+        });
+
+        if (reducedMotionQuery.addEventListener) {
+          reducedMotionQuery.addEventListener('change', () => {
+            if (prefersReducedMotion) {
+              stop();
+              render(performance.now());
+            } else if (inView) {
+              start();
+            }
+          });
+        }
+
+        start();
+      };
+
+      setupCanvas('crackme-art-canvas', drawCrackmeArt, '255, 184, 0');
+      setupCanvas('credentials-sigil-canvas', drawCredentialsSigil, '0, 240, 255');
+    }
+
+    initSectionArtCanvases();
+
+    // Final kickstart after DOM & Tailwind CDN finish sizing all containers
+    function bootAllArtCanvases() {
+      resizeBgCanvas();
+      drawBackgroundFrame(performance.now());
+      startBackgroundLoop();
+      if (resizeMascotCanvas()) {
+        drawMascotFrame(performance.now());
+        startMascotLoop();
+      }
+      resumeVisibleSpecimenLoops();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootAllArtCanvases);
+    } else {
+      bootAllArtCanvases();
+    }
+    window.addEventListener('load', bootAllArtCanvases);
 
     // =========================================================================
     // 2. MALWARE FILTER, MITRE HEAT MAP, STAMP OBSERVER, YARA & SYSTORCH CHARTS
     // =========================================================================
     const FILE_LOOK_LABELS = {
-      latest: 'MOST RECENT',
-      all: 'FILE LOOK: ALL 8 PAYLOAD ARCHETYPES (ACTIVE)',
-      published: 'FILE LOOK: PUBLISHED REPORTS (NEWEST FIRST — 2)',
-      pipeline: 'FILE LOOK: ACTIVE LAB QUEUE (6 ARCHETYPES)',
-      wiper: 'FILE LOOK: ERASER / WIPER (SCORCHED HAZARD MANILA)',
-      ransomware: 'FILE LOOK: RANSOMWARE (CRIMSON VAULT ROSE-IVORY)',
-      trojan: 'FILE LOOK: TROJAN / RAT (COVERT NAVY BLUEPRINT)',
-      stealer: 'FILE LOOK: INFOSTEALER (WIRETAP TEAL VELLUM)',
-      rootkit: 'FILE LOOK: ROOTKIT / BOOTKIT (RING-0 KERNEL SAGE)',
-      worm: 'FILE LOOK: WORM (QUARANTINE BIO-ORANGE PARCHMENT)',
-      fileless: 'FILE LOOK: FILELESS / INJECTOR (VOLATILE RAM VELLUM)',
-      miner: 'FILE LOOK: MINER / PUP (COPPER-SLATE RESOURCE HIJACK)'
+      ransomware: 'ACTIVE LOOK // RANSOMWARE — EXTORTION VAULT JACKET',
+      wiper: 'ACTIVE LOOK // ERASER · WIPER — SCORCHED HAZARD DOSSIER',
+      trojan: 'ACTIVE LOOK // TROJAN · RAT — COVERT BLUEPRINT JACKET',
+      stealer: 'ACTIVE LOOK // INFOSTEALER — WIRETAP EXFIL VELLUM',
+      rootkit: 'ACTIVE LOOK // ROOTKIT · BOOTKIT — KERNEL RING-0 DOSSIER',
+      worm: 'ACTIVE LOOK // WORM — BIO-ORANGE QUARANTINE JACKET',
+      fileless: 'ACTIVE LOOK // FILELESS · INJECTOR — VOLATILE RAM VELLUM',
+      miner: 'ACTIVE LOOK // CRYPTOMINER · PUP — INDUSTRIAL COPPER JACKET'
     };
 
-    // Keep featured published dossiers sorted strictly newest-first by data-date
-    function sortFeaturedByMostRecent() {
+    const MW_TYPES = Object.keys(FILE_LOOK_LABELS);
+    let latestArticle = null;
+    let latestMwType = 'ransomware';
+
+    // Sort featured published write-ups newest-first automatically via data-date
+    (function sortFeaturedByRecent() {
       const stack = document.getElementById('featured-malware-stack');
       if (!stack) return;
-      const items = Array.from(stack.querySelectorAll('article[data-date]'));
-      items.sort((a, b) => (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || ''));
-      items.forEach((el) => stack.appendChild(el));
-    }
-
-    function getMostRecentCard() {
-      const cards = Array.from(document.querySelectorAll('[data-mw-category]'));
-      return cards.reduce((newest, card) => {
-        const curDate = card.getAttribute('data-date') || '';
-        const bestDate = newest ? (newest.getAttribute('data-date') || '') : '';
-        return curDate > bestDate ? card : newest;
-      }, null);
-    }
+      const articles = Array.from(stack.querySelectorAll('article[data-date]'));
+      articles.sort((a, b) => (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || ''));
+      articles.forEach((art) => stack.appendChild(art));
+      if (articles.length > 0) {
+        latestArticle = articles[0];
+        latestMwType = latestArticle.getAttribute('data-mw-type') || 'ransomware';
+      }
+    })();
 
     function filterMalware(category) {
-      sortFeaturedByMostRecent();
       const cards = document.querySelectorAll('[data-mw-category]');
-      let activeTypeForChip = category;
-      let dynamicLatestLabel = '';
-
-      if (category === 'latest') {
-        const newestCard = getMostRecentCard();
-        const newestDate = newestCard ? (newestCard.getAttribute('data-date') || '') : '';
-        const newestType = newestCard ? (newestCard.getAttribute('data-mw-type') || 'ransomware') : 'ransomware';
-        activeTypeForChip = newestType;
-        dynamicLatestLabel = `MOST RECENT (${newestDate}) // ${newestType.toUpperCase()} — ${newestCard && newestCard.id === 'case-02-rsm' ? 'MEDUSALOCKER' : 'REPORT'}`;
-        cards.forEach((card) => {
-          if (card === newestCard) card.classList.remove('hidden');
-          else card.classList.add('hidden');
-        });
-      } else {
-        cards.forEach((card) => {
-          const cat = card.getAttribute('data-mw-category');
-          const mwType = card.getAttribute('data-mw-type');
-          const show = category === 'all' || cat === category || mwType === category;
-          if (show) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      }
-
-      // Immediately resize & render specimen canvases inside newly unhidden cards
-      requestAnimationFrame(() => {
-        specimenInstances.forEach((inst) => {
-          const card = inst.canvas.closest('[data-mw-type]');
-          if (card && !card.classList.contains('hidden')) {
-            inst.inView = true;
-            startSpecimenLoop(inst);
-            drawSingleSpecimen(inst, performance.now());
-          } else {
-            stopSpecimenLoop(inst);
-          }
-        });
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-mw-category');
+        const type = card.getAttribute('data-mw-type');
+        let show = false;
+        if (category === 'latest') {
+          show = latestArticle ? card === latestArticle : type === latestMwType;
+        } else if (category === 'all') {
+          show = true;
+        } else if (category === 'published' || category === 'pipeline') {
+          show = cat === category;
+        } else {
+          show = type === category;
+        }
+        if (show) card.classList.remove('hidden');
+        else card.classList.add('hidden');
       });
-
-      const lookLabel = document.getElementById('file-look-active-label');
-      if (lookLabel) {
-        lookLabel.textContent = dynamicLatestLabel || FILE_LOOK_LABELS[category] || FILE_LOOK_LABELS.all;
-      }
 
       ['latest', 'all', 'published', 'pipeline'].forEach((key) => {
         const btn = document.getElementById(`mw-filter-${key}`);
@@ -5453,83 +6106,117 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         }
       });
 
-      ['wiper', 'ransomware', 'trojan', 'stealer', 'rootkit', 'worm', 'fileless', 'miner'].forEach((typeKey) => {
-        const btn = document.getElementById(`mw-filter-${typeKey}`);
+      MW_TYPES.forEach((t) => {
+        const btn = document.getElementById(`mw-filter-${t}`);
         if (!btn) return;
-        if (typeKey === activeTypeForChip) {
+        const isSelected = category === t || (category === 'latest' && t === latestMwType);
+        if (isSelected) {
           btn.classList.add('ring-2', 'ring-white/80', 'scale-[1.02]');
         } else {
           btn.classList.remove('ring-2', 'ring-white/80', 'scale-[1.02]');
         }
       });
+
+      const activeLabel = document.getElementById('file-look-active-label');
+      if (activeLabel) {
+        if (category === 'latest' && latestArticle) {
+          const dt = latestArticle.getAttribute('data-date') || '';
+          const h3 = latestArticle.querySelector('h3');
+          const shortTitle = h3 ? h3.textContent.split('—')[0].trim().toUpperCase() : latestMwType.toUpperCase();
+          activeLabel.textContent = `MOST RECENT (${dt}) // ${latestMwType.toUpperCase()} — ${shortTitle}`;
+        } else if (FILE_LOOK_LABELS[category]) {
+          activeLabel.textContent = FILE_LOOK_LABELS[category];
+        } else if (category === 'published') {
+          activeLabel.textContent = 'SHOWING PUBLISHED REPORTS (2) — NEWEST FIRST';
+        } else if (category === 'pipeline') {
+          activeLabel.textContent = 'SHOWING ACTIVE LAB QUEUE (6 ARCHETYPES)';
+        } else {
+          activeLabel.textContent = 'SHOWING ALL 8 BEHAVIOR-ADAPTIVE DOSSIER ARCHETYPES';
+        }
+      }
+
+      requestAnimationFrame(() => {
+        resumeVisibleSpecimenLoops();
+        inkVisibleStamps();
+      });
     }
 
-    // Default to the most recent write-up (MedusaLocker Ransomware, 2026-12-17)
-    filterMalware('latest');
-
-    const mitreReadout = document.getElementById('mitre-hover-readout');
-    function previewMitreCell(summary) {
-      if (mitreReadout) {
-        mitreReadout.textContent = summary;
-        mitreReadout.className = 'font-mono text-[11px] text-amberx font-bold truncate';
-      }
+    // Interactive MITRE ATT&CK Heat Map Helpers
+    const DEFAULT_MITRE_MSG = 'Hover a technique cell to inspect telemetry & case link';
+    function previewMitreCell(msg) {
+      const readout = document.getElementById('mitre-hover-readout');
+      if (readout) readout.textContent = msg;
     }
 
     function resetMitrePreview() {
-      if (mitreReadout) {
-        mitreReadout.textContent = 'Hover a technique cell to inspect telemetry & case link';
-        mitreReadout.className = 'font-mono text-[11px] text-cyanx truncate';
-      }
+      const readout = document.getElementById('mitre-hover-readout');
+      if (readout) readout.textContent = DEFAULT_MITRE_MSG;
     }
 
-    function jumpToCaseCard(cardId, filterOverride) {
-      const target = document.getElementById(cardId);
-      if (!target) return;
-      if (filterOverride) {
-        filterMalware(filterOverride);
-      } else if (target.classList.contains('hidden')) {
-        const targetType = target.getAttribute('data-mw-type') || 'all';
-        filterMalware(targetType);
+    function jumpToCaseCard(cardId, fallbackFilter) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      if (card.classList.contains('hidden')) {
+        const typeFilter = fallbackFilter || card.getAttribute('data-mw-type') || 'all';
+        filterMalware(typeFilter);
       }
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      target.classList.add('case-linked-flash');
-      setTimeout(() => {
-        target.classList.remove('case-linked-flash');
-      }, 1500);
+      requestAnimationFrame(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('case-linked-flash');
+        void card.offsetWidth;
+        card.classList.add('case-linked-flash');
+        const stamp = card.querySelector('.intel-stamp');
+        if (stamp && stamp.classList.contains('stamp-pending')) {
+          stamp.classList.remove('stamp-pending');
+          stamp.classList.add('stamp-inked');
+        }
+        setTimeout(() => card.classList.remove('case-linked-flash'), 1800);
+      });
     }
 
-    // Physical Rubber Stamp-Down Animation via IntersectionObserver
-    (function initPhysicalStamps() {
+    // Physical Rubber Stamp-Down Animation Observer
+    let stampObserver = null;
+    function inkVisibleStamps() {
+      if (prefersReducedMotion) return;
+      document.querySelectorAll('.intel-stamp.stamp-pending').forEach((stamp) => {
+        const rect = stamp.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0 && rect.bottom >= 0 && rect.top <= window.innerHeight) {
+          stamp.classList.remove('stamp-pending');
+          stamp.classList.add('stamp-inked');
+        }
+      });
+    }
+
+    (function initStampObserver() {
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
       const stamps = document.querySelectorAll('.intel-stamp');
-      if (!stamps.length) return;
-
-      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        stamps.forEach((s) => s.classList.add('stamp-inked'));
-        return;
-      }
-
-      stamps.forEach((s) => s.classList.add('stamp-pending'));
-
-      const stampObserver = new IntersectionObserver(
-        (entries, obs) => {
+      stampObserver = new IntersectionObserver(
+        (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               const el = entry.target;
               el.classList.remove('stamp-pending');
               el.classList.add('stamp-inked');
-              obs.unobserve(el);
+              stampObserver.unobserve(el);
             }
           });
         },
-        { threshold: 0.25 }
+        { threshold: 0.1 }
       );
-
-      stamps.forEach((s) => stampObserver.observe(s));
+      stamps.forEach((st) => {
+        st.classList.add('stamp-pending');
+        stampObserver.observe(st);
+      });
     })();
 
+    // Default to showing the newest write-up first on load
+    filterMalware('latest');
+
+    // Inline YARA & Ransom Note Drawers
     function toggleYaraDrawer() {
       const drawer = document.getElementById('yara-drawer');
       const btn = document.getElementById('toggle-yara-btn');
+      if (!drawer || !btn) return;
       const hidden = drawer.classList.toggle('hidden');
       btn.textContent = hidden ? 'VIEW YARA RULE' : 'HIDE YARA RULE';
     }
@@ -5537,6 +6224,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     function toggleMedusaYaraDrawer() {
       const drawer = document.getElementById('yara-drawer-medusa');
       const btn = document.getElementById('toggle-yara-medusa-btn');
+      if (!drawer || !btn) return;
       const hidden = drawer.classList.toggle('hidden');
       btn.textContent = hidden ? 'VIEW YARA RULE' : 'HIDE YARA RULE';
     }
@@ -5544,29 +6232,37 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     function toggleRansomNoteDrawer() {
       const drawer = document.getElementById('ransom-note-drawer');
       const btn = document.getElementById('toggle-ransom-note-btn');
+      if (!drawer || !btn) return;
       const hidden = drawer.classList.toggle('hidden');
       btn.textContent = hidden ? 'VIEW RANSOM NOTE' : 'HIDE RANSOM NOTE';
     }
 
-    // Animated SysTorch Entropy Bars
-    function animateSystorchEntropyBars(resetFirst = false) {
-      const fills = document.querySelectorAll('#systorch-entropy-chart .entropy-bar-fill');
-      fills.forEach((bar) => {
-        const targetWidth = bar.getAttribute('data-target-width') || '0%';
-        if (prefersReducedMotion) {
-          bar.style.width = targetWidth;
-          return;
-        }
-        if (resetFirst) {
+    // SysTorch 3-Slide Previewer + Animated Entropy Bars
+    let currentSystorchSlide = 1;
+    let entropyAnimated = false;
+
+    function animateEntropyBars(resetFirst = false) {
+      const bars = document.querySelectorAll('#systorch-entropy-chart .entropy-bar-fill');
+      if (!bars.length) return;
+      if (prefersReducedMotion) {
+        bars.forEach((bar) => {
+          bar.style.width = bar.getAttribute('data-target-width') || '0%';
+        });
+        entropyAnimated = true;
+        return;
+      }
+      if (resetFirst) {
+        bars.forEach((bar) => {
           bar.style.width = '0%';
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              bar.style.width = targetWidth;
-            });
+        });
+      }
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          bars.forEach((bar) => {
+            bar.style.width = bar.getAttribute('data-target-width') || '0%';
           });
-        } else {
-          bar.style.width = targetWidth;
-        }
+          entropyAnimated = true;
+        });
       });
     }
 
@@ -5574,27 +6270,26 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       const chart = document.getElementById('systorch-entropy-chart');
       if (!chart) return;
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        animateSystorchEntropyBars(false);
+        animateEntropyBars(false);
         return;
       }
-      const chartObs = new IntersectionObserver(
-        (entries, obs) => {
-          if (entries[0].isIntersecting) {
-            animateSystorchEntropyBars(false);
-            obs.unobserve(chart);
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting && !entropyAnimated) {
+            animateEntropyBars(false);
           }
         },
-        { threshold: 0.2 }
+        { threshold: 0.15 }
       );
-      chartObs.observe(chart);
+      obs.observe(chart);
     })();
 
-    let currentSystorchSlide = 1;
     function showSystorchSlide(idx) {
       currentSystorchSlide = idx;
       for (let i = 1; i <= 3; i++) {
         const panel = document.getElementById(`st-panel-${i}`);
         const btn = document.getElementById(`st-btn-${i}`);
+        if (!panel || !btn) continue;
         if (i === idx) {
           panel.classList.remove('hidden');
           btn.className = 'px-2.5 py-1 rounded bg-cyanx text-obsidian transition-colors';
@@ -5604,7 +6299,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         }
       }
       if (idx === 1) {
-        animateSystorchEntropyBars(true);
+        animateEntropyBars(true);
       }
     }
 
@@ -5616,7 +6311,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     }
 
     // =========================================================================
-    // 3. RESILIENT MULTI-MIRROR GITHUB MARKDOWN + IMAGE RENDERER & LIGHTBOX
+    // 3. HARDENED GITHUB MARKDOWN + IMAGE RENDERER, TIMEOUTS & LIGHTBOX
     // =========================================================================
     const ARCHIVE_FOLDERS = [
       { folder: 'Medusa-Ransomware-Analysis', title: 'MedusaLocker Ransomware — Static Analysis & IOCs', highlight: 'crimson' },
@@ -5641,24 +6336,32 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     const OFFLINE_FALLBACK_MD = {
       'Medusa-Ransomware-Analysis': `# MedusaLocker ransomware analysis
 
-> **SUMMARY:** Unpacked PE analyzed statically in Ghidra. Checks mutex \`{8761ABBD-7F85-42EE-B272-A76179687C63}\`, elevates via \`Elevation:Administrator!new:\`, disables UAC (\`EnableLUA = 0\`), marks \`HKCU\\SOFTWARE\\MDSLK\`, terminates 22+ services & 28 processes, deletes backups, and encrypts local drives + network shares with RSA+AES.
+Static reverse-engineering breakdown of an unpacked **MedusaLocker** sample in Ghidra: mutex protection, COM Elevation Moniker UAC bypass, \`EnableLUA = 0\` tampering, service/process kill lists, recovery deletion, local & network share RSA+AES encryption, IOCs, ransom note, and YARA rule.
 
-## Indicators of Compromise
+## 1. Execution Guard, UAC Bypass & Marker Key
+- **Single-Instance Mutex:** Checks GUID \`{8761ABBD-7F85-42EE-B272-A76179687C63}\` (matches Cisco Talos MedusaLocker reporting).
+- **Elevation:** Reads token elevation, then invokes \`CoGetObject("Elevation:Administrator!new:...")\`.
+- **Disable UAC Prompt:** Modifies \`EnableLUA = 0\` and \`ConsentPromptBehaviorAdmin\` (takes full effect after reboot).
+- **Marker Key:** Writes \`HKCU\\SOFTWARE\\MDSLK\` (value \`Self\`) and labels \`[LOCKER] Priv: ADMIN\` / \`USER\`.
 
-| Indicator | Type | Notes |
-| :--- | :--- | :--- |
-| \`http://gvlay6u4g53rxdi5.onion/\` | Onion site | String at \`0x00496e20\` |
-| \`unlockmeplease@protonmail.com\` | Email | Contact address from ransom note |
-| \`unlockmeplease@airmail.cc\` | Email | Contact address from ransom note |
-| \`{8761ABBD-7F85-42EE-B272-A76179687C63}\` | Mutex GUID | Single-instance check |
-| \`HKCU\\SOFTWARE\\MDSLK\` (\`Self\`) | Registry | Marker key |
-| \`HKLM\\SOFTWARE\\Microsoft\\Windows\\Curre…\` | Registry | \`EnableLUA\`, \`ConsentPromptBehaviorAdmin\` |
+## 2. Services Stopped & Processes Terminated
+Stops 22+ Windows services (SQL Server, SAP/Sybase SQL Anywhere, Symantec/Norton, Qihoo 360, Intuit QuickBooks, VMware, Tomcat) and executes \`TerminateAllprocess\` via Toolhelp snapshot across 28 executables to free open file handles (\`.mdf\`, \`.qbw\`, \`.vmdk\`).
 
-## Recovery-Killing Commands
+## 3. Recovery Wipe & Encryption Scope
 - \`vssadmin.exe /Delete Shadows /All\`
 - \`bcdedit.exe /set {default} recov…\` / \`boots…\`
 - \`wbadmin DELETE SYSTEMSTATEBACKUP\` (two variants)
-- \`wmic.exe SHADOWCOPY /nointeractive\`
+- \`wmic.exe SHADOWCOPY /nointeractive\` + \`EmptyRecycleBin\`
+- Toggles \`EnableLinkedConnections\`, enumerates drives via \`FindFirstVolumeW\`, and traverses shares via \`ScanSubnetAndEnumShare\` into \`EncryptFiles\`.
+
+## Indicators of Compromise
+| Indicator | Type | Notes |
+| :--- | :--- | :--- |
+| \`http://gvlay6u4g53rxdi5.onion/\` | Onion site | Offset \`0x00496e20\` |
+| \`unlockmeplease@protonmail.com\` | Email | Ransom note contact |
+| \`unlockmeplease@airmail.cc\` | Email | Ransom note contact |
+| \`{8761ABBD-7F85-42EE-B272-A76179687C63}\` | Mutex GUID | Single-instance guard |
+| \`HKCU\\SOFTWARE\\MDSLK\` (\`Self\`) | Registry | Marker key |
 
 \`\`\`yara
 rule MedusaLocker_Ransomware_Static {
@@ -5715,7 +6418,7 @@ Inside \`MBRWiper()\`, the binary checks \`is_process_wow64()\` and skips Window
 \`\`\`yara
 rule UACModuleSmokeLoader_Themida_MBR_GPT_Wiper {
     meta:
-        author = "Omar Salah (Os)"
+        author = "Omar Salah (OmarRing0)"
         sha256 = "0b69da8d6c9a856b5180da500f2f2aa96b167716950b587077d6d751f776566d"
     strings:
         $drive = "\\\\\\\\.\\\\PHYSICALDRIVE0" ascii wide
@@ -5810,18 +6513,11 @@ Calculating the final verification PIN required accounting for three low-level b
     const lightboxCaption = document.getElementById('lightbox-caption');
 
     let activeRawMarkdown = '';
-    let codeBlockJumpIndex = 0;
-    let activeModalReqId = 0;
     let activeFetchController = null;
-
-    function formatSyncTimestamp(rawHeaderOrDate) {
-      const parsed = rawHeaderOrDate ? new Date(rawHeaderOrDate) : new Date();
-      const d = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
-      const iso = d.toISOString().replace('T', ' ').slice(0, 19);
-      return `${iso} UTC`;
-    }
+    let codeBlockJumpIndex = 0;
 
     function openLightbox(src, alt) {
+      if (!imageLightbox || !lightboxImg || !lightboxCaption) return;
       lightboxImg.src = src;
       lightboxImg.alt = alt || 'Screenshot';
       lightboxCaption.textContent = alt || 'Screenshot Preview';
@@ -5829,8 +6525,24 @@ Calculating the final verification PIN required accounting for three low-level b
     }
 
     function closeLightbox() {
+      if (!imageLightbox || !lightboxImg) return;
       imageLightbox.classList.add('hidden');
       lightboxImg.src = '';
+    }
+
+    function formatSyncTimestamp(lastModifiedHeader) {
+      let dt = null;
+      let prefix = 'FETCHED';
+      if (lastModifiedHeader) {
+        const parsed = new Date(lastModifiedHeader);
+        if (!Number.isNaN(parsed.getTime())) {
+          dt = parsed;
+          prefix = 'MOD';
+        }
+      }
+      if (!dt) dt = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${prefix} ${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())} ${pad(dt.getUTCHours())}:${pad(dt.getUTCMinutes())} UTC`;
     }
 
     function cleanEscapedMd(text) {
@@ -5862,7 +6574,7 @@ Calculating the final verification PIN required accounting for three low-level b
       return `https://raw.githubusercontent.com/OmarRing0/WriteUps/${branch}/${encodeFolderPath(folder)}`;
     }
 
-    function buildCdnRawBase(branch, folder) {
+    function buildJsDelivrBase(branch, folder) {
       return `https://cdn.jsdelivr.net/gh/OmarRing0/WriteUps@${branch}/${encodeFolderPath(folder)}`;
     }
 
@@ -5966,7 +6678,7 @@ Calculating the final verification PIN required accounting for three low-level b
         } else if (line.trim() === '---') {
           html += '<hr />';
         } else if (line.trim()) {
-          let p = escapeHtml(line)
+          const p = escapeHtml(line)
             .replace(/`([^`]+)`/g, '<code>$1</code>')
             .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
           html += `<p>${p}</p>`;
@@ -6028,30 +6740,22 @@ Calculating the final verification PIN required accounting for three low-level b
         if (u && u !== srcUrl && !candidates.includes(u)) candidates.push(u);
       };
 
-      const rawMatch = srcUrl.match(/^https:\/\/raw\.githubusercontent\.com\/OmarRing0\/WriteUps\/(main|master)\/(.+)$/);
-      const cdnMatch = srcUrl.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/OmarRing0\/WriteUps@(main|master)\/(.+)$/);
-
-      let altBranchUrl = null;
+      const rawMatch = srcUrl.match(/^https:\/\/raw\.githubusercontent\.com\/OmarRing0\/WriteUps\/([^/]+)\/(.+)$/);
       if (rawMatch) {
-        const [, branch, rest] = rawMatch;
-        const other = branch === 'main' ? 'master' : 'main';
-        pushUnique(`https://cdn.jsdelivr.net/gh/OmarRing0/WriteUps@${branch}/${rest}`);
-        altBranchUrl = `https://raw.githubusercontent.com/OmarRing0/WriteUps/${other}/${rest}`;
-        pushUnique(altBranchUrl);
-        pushUnique(`https://github.com/OmarRing0/WriteUps/raw/${branch}/${rest}`);
-      } else if (cdnMatch) {
-        const [, branch, rest] = cdnMatch;
-        const other = branch === 'main' ? 'master' : 'main';
-        pushUnique(`https://raw.githubusercontent.com/OmarRing0/WriteUps/${branch}/${rest}`);
-        altBranchUrl = `https://cdn.jsdelivr.net/gh/OmarRing0/WriteUps@${other}/${rest}`;
-        pushUnique(altBranchUrl);
-        pushUnique(`https://github.com/OmarRing0/WriteUps/raw/${branch}/${rest}`);
-      } else if (srcUrl.includes('/WriteUps/main/')) {
-        altBranchUrl = srcUrl.replace('/WriteUps/main/', '/WriteUps/master/');
-        pushUnique(altBranchUrl);
-      } else if (srcUrl.includes('/WriteUps/master/')) {
-        altBranchUrl = srcUrl.replace('/WriteUps/master/', '/WriteUps/main/');
-        pushUnique(altBranchUrl);
+        const [, br, rest] = rawMatch;
+        const altBr = br === 'main' ? 'master' : 'main';
+        pushUnique(`https://cdn.jsdelivr.net/gh/OmarRing0/WriteUps@${br}/${rest}`);
+        pushUnique(`https://raw.githubusercontent.com/OmarRing0/WriteUps/${altBr}/${rest}`);
+        pushUnique(`https://cdn.jsdelivr.net/gh/OmarRing0/WriteUps@${altBr}/${rest}`);
+        pushUnique(`https://github.com/OmarRing0/WriteUps/raw/${br}/${rest}`);
+      }
+
+      const jsdMatch = srcUrl.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/OmarRing0\/WriteUps@([^/]+)\/(.+)$/);
+      if (jsdMatch) {
+        const [, br, rest] = jsdMatch;
+        const altBr = br === 'main' ? 'master' : 'main';
+        pushUnique(`https://raw.githubusercontent.com/OmarRing0/WriteUps/${br}/${rest}`);
+        pushUnique(`https://cdn.jsdelivr.net/gh/OmarRing0/WriteUps@${altBr}/${rest}`);
       }
 
       const extSwap = (url) => {
@@ -6059,7 +6763,6 @@ Calculating the final verification PIN required accounting for three low-level b
           return [
             url.replace(/\.png(\?.*)?$/i, '.jpg$1'),
             url.replace(/\.png(\?.*)?$/i, '.PNG$1'),
-            url.replace(/\.png(\?.*)?$/i, '.JPG$1'),
             url.replace(/\.png(\?.*)?$/i, '.jpeg$1')
           ];
         }
@@ -6074,8 +6777,6 @@ Calculating the final verification PIN required accounting for three low-level b
       };
 
       extSwap(srcUrl).forEach(pushUnique);
-      if (altBranchUrl) extSwap(altBranchUrl).forEach(pushUnique);
-
       return candidates;
     }
 
@@ -6129,313 +6830,249 @@ Calculating the final verification PIN required accounting for three low-level b
       });
     }
 
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 4000, parentSignal = null) {
+    /** Fetch with hard per-request AbortController timeout linked to parent cancel signal. */
+    async function fetchWithTimeout(url, options, timeoutMs, outerSignal) {
       const controller = new AbortController();
-      let timedOut = false;
-
-      const onParentAbort = () => controller.abort();
-      if (parentSignal) {
-        if (parentSignal.aborted) {
-          const abortErr = new Error('Fetch cancelled');
-          abortErr.name = 'AbortError';
-          throw abortErr;
-        }
-        parentSignal.addEventListener('abort', onParentAbort, { once: true });
+      const onOuterAbort = () => controller.abort();
+      if (outerSignal) {
+        if (outerSignal.aborted) throw new DOMException('Cancelled', 'AbortError');
+        outerSignal.addEventListener('abort', onOuterAbort, { once: true });
       }
-
-      const timer = setTimeout(() => {
-        timedOut = true;
-        controller.abort();
-      }, timeoutMs);
-
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const res = await fetch(url, { ...options, signal: controller.signal });
         if (!res.ok) {
-          const httpErr = new Error(`HTTP ${res.status}`);
-          httpErr.status = res.status;
-          throw httpErr;
+          const err = new Error(`HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
         }
         const text = await res.text();
-        return { text, headers: res.headers };
-      } catch (err) {
-        if (timedOut) {
-          const timeoutErr = new Error(`Timed out after ${(timeoutMs / 1000).toFixed(1)}s`);
-          timeoutErr.name = 'TimeoutError';
-          throw timeoutErr;
-        }
-        throw err;
+        return { res, text };
       } finally {
         clearTimeout(timer);
-        if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+        if (outerSignal) outerSignal.removeEventListener('abort', onOuterAbort);
       }
     }
 
-    async function fetchLiveReadme(folder, onProgress, parentSignal) {
-      const errors = [];
+    async function fetchLiveReadme(folder, signal, onAttempt) {
       const encodedFolder = encodeFolderPath(folder);
 
-      const attemptSource = async (label, url, rawBase, branch, sourceTag, options = {}, timeoutMs = 4000) => {
-        if (onProgress) onProgress(label);
-        const { text, headers } = await fetchWithTimeout(url, options, timeoutMs, parentSignal);
-        const lastModified = headers ? headers.get('Last-Modified') : null;
-        return {
-          text,
-          rawBase,
-          branch,
-          sourceTag,
-          syncedAt: formatSyncTimestamp(lastModified)
-        };
-      };
-
-      // 1. Primary: raw.githubusercontent.com (simple GET with strict timeout, no cache:'no-store' overhead)
-      let rawHostDown = false;
-      for (const branch of ['main', 'master']) {
-        if (parentSignal && parentSignal.aborted) {
-          const abortErr = new Error('Fetch cancelled');
-          abortErr.name = 'AbortError';
-          throw abortErr;
+      const hosts = [
+        {
+          label: 'raw.githubusercontent.com',
+          branches: ['main', 'master'],
+          urlFor: (br) => `${buildRepoRawBase(br, folder)}/README.md`,
+          baseFor: (br) => buildRepoRawBase(br, folder),
+          opts: {},
+          timeout: 3800
+        },
+        {
+          label: 'cdn.jsdelivr.net mirror',
+          branches: ['main', 'master'],
+          urlFor: (br) => `${buildJsDelivrBase(br, folder)}/README.md`,
+          baseFor: (br) => buildJsDelivrBase(br, folder),
+          opts: {},
+          timeout: 3800
+        },
+        {
+          label: 'api.github.com',
+          branches: ['main'],
+          urlFor: () => `https://api.github.com/repos/OmarRing0/WriteUps/contents/${encodedFolder}/README.md`,
+          baseFor: (br) => buildRepoRawBase(br, folder),
+          opts: { headers: { Accept: 'application/vnd.github.v3.raw' } },
+          timeout: 3800
         }
-        if (branch === 'master' && rawHostDown) break;
-        const rawBase = buildRepoRawBase(branch, folder);
-        try {
-          return await attemptSource(
-            `Fetching ${folder}/README.md via raw.githubusercontent.com (${branch})...`,
-            `${rawBase}/README.md`,
-            rawBase,
-            branch,
-            'GITHUB LIVE',
-            {},
-            4000
-          );
-        } catch (err) {
-          if (err.name === 'AbortError') throw err;
-          errors.push(`raw/${branch}: ${err.message}`);
-          if (err.status !== 404) {
-            rawHostDown = true;
+      ];
+
+      let lastErr = new Error('All mirrors timed out or blocked');
+      for (const host of hosts) {
+        for (const br of host.branches) {
+          if (signal && signal.aborted) throw new DOMException('Cancelled', 'AbortError');
+          if (onAttempt) onAttempt(`Trying ${host.label} (${br})...`);
+          try {
+            const { res, text } = await fetchWithTimeout(host.urlFor(br), host.opts, host.timeout, signal);
+            const lastModified = res.headers ? res.headers.get('Last-Modified') : null;
+            return { text, rawBase: host.baseFor(br), branch: br, lastModified, host: host.label };
+          } catch (err) {
+            if (signal && signal.aborted) throw err;
+            lastErr = err;
+            // Skip retrying another branch on the same dead/timed-out host unless it returned 404
+            if (err.status !== 404) break;
           }
         }
       }
 
-      // 2. Fallback: jsDelivr GitHub CDN mirror (fast when raw.githubusercontent.com is blocked or stalled)
-      let cdnHostDown = false;
-      for (const branch of ['main', 'master']) {
-        if (parentSignal && parentSignal.aborted) {
-          const abortErr = new Error('Fetch cancelled');
-          abortErr.name = 'AbortError';
-          throw abortErr;
-        }
-        if (branch === 'master' && cdnHostDown) break;
-        const cdnBase = buildCdnRawBase(branch, folder);
-        try {
-          return await attemptSource(
-            `raw.githubusercontent.com unavailable — trying jsDelivr CDN (${branch})...`,
-            `${cdnBase}/README.md`,
-            cdnBase,
-            branch,
-            'JSDELIVR CDN',
-            {},
-            3500
-          );
-        } catch (err) {
-          if (err.name === 'AbortError') throw err;
-          errors.push(`cdn/${branch}: ${err.message}`);
-          if (err.status !== 404) {
-            cdnHostDown = true;
-          }
-        }
-      }
-
-      // 3. Fallback: GitHub REST API raw endpoint
-      if (parentSignal && parentSignal.aborted) {
-        const abortErr = new Error('Fetch cancelled');
-        abortErr.name = 'AbortError';
-        throw abortErr;
-      }
-      try {
-        const apiUrl = `https://api.github.com/repos/OmarRing0/WriteUps/contents/${encodedFolder}/README.md`;
-        const assetBase = rawHostDown && !cdnHostDown
-          ? buildCdnRawBase('main', folder)
-          : buildRepoRawBase('main', folder);
-        return await attemptSource(
-          'Trying GitHub API mirror...',
-          apiUrl,
-          assetBase,
-          'main',
-          'GITHUB API',
-          { headers: { Accept: 'application/vnd.github.v3.raw' } },
-          4000
-        );
-      } catch (err) {
-        if (err.name === 'AbortError') throw err;
-        errors.push(`api: ${err.message}`);
-      }
-
-      throw new Error(errors.join(' | ') || 'All GitHub mirrors failed');
-    }
-
-    function renderOfflineFallback(folder, ghUrl, reasonText) {
-      if (OFFLINE_FALLBACK_MD[folder]) {
-        const rawBase = buildCdnRawBase('main', folder);
-        const fallbackMd = OFFLINE_FALLBACK_MD[folder];
-        const html = parseMarkdownWithBase(fallbackMd, rawBase);
-        activeRawMarkdown = fallbackMd;
-        readerStatus.textContent = 'OFFLINE SNAPSHOT';
-        if (readerSyncedAt) {
-          const snapDate = folder === 'Medusa-Ransomware-Analysis' ? '2026-12-17' : '2026-12-15';
-          readerSyncedAt.textContent = `LAST SYNCED: SNAPSHOT (${snapDate})`;
-        }
-        readerBody.innerHTML = html;
-        enhanceRenderedContent(readerBody, rawBase);
-      } else {
-        activeRawMarkdown = '';
-        readerStatus.textContent = 'OFFLINE // DIRECT LINK';
-        if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: UNAVAILABLE';
-        readerBody.innerHTML = `
-          <div class="py-10 space-y-4 font-mono text-xs">
-            <p class="text-amberx">Could not fetch live Markdown from GitHub right now (${escapeHtml(reasonText || 'Network timeout')}).</p>
-            <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2.5 rounded-lg bg-cyanx text-obsidian font-bold">
-              OPEN FOLDER ON GITHUB ↗
-            </a>
-          </div>
-        `;
-      }
-      readerBody.scrollTop = 0;
-      updateReaderHudState();
+      throw lastErr;
     }
 
     function updateReaderHudState() {
+      if (!readerBody) return;
       const max = readerBody.scrollHeight - readerBody.clientHeight;
       const pct = max > 0 ? Math.min(100, Math.round((readerBody.scrollTop / max) * 100)) : 100;
-      readerProgress.style.width = `${pct}%`;
-      readerDepthBadge.textContent = `READ_DEPTH: ${pct}%`;
+      if (readerProgress) readerProgress.style.width = `${pct}%`;
+      if (readerDepthBadge) readerDepthBadge.textContent = `READ_DEPTH: ${pct}%`;
 
-      if (pct < 25) {
-        readerPhaseBadge.textContent = '[01 // TRIAGE & RECON]';
-        readerPhaseBadge.className = 'px-2 py-0.5 rounded bg-cyanx/15 border border-cyanx/40 text-cyanx font-bold';
-      } else if (pct < 55) {
-        readerPhaseBadge.textContent = '[02 // UNPACKING & BYPASS]';
-        readerPhaseBadge.className = 'px-2 py-0.5 rounded bg-amberx/15 border border-amberx/40 text-amberx font-bold';
-      } else if (pct < 82) {
-        readerPhaseBadge.textContent = '[03 // DISASSEMBLY & LOGIC]';
-        readerPhaseBadge.className = 'px-2 py-0.5 rounded bg-crimson/15 border border-crimson/40 text-crimson font-bold';
-      } else {
-        readerPhaseBadge.textContent = '[04 // IOCS & PAYLOAD]';
-        readerPhaseBadge.className = 'px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-bold';
+      if (readerPhaseBadge) {
+        if (pct < 25) {
+          readerPhaseBadge.textContent = '[01 // TRIAGE & RECON]';
+          readerPhaseBadge.className = 'px-2 py-0.5 rounded bg-cyanx/15 border border-cyanx/40 text-cyanx font-bold';
+        } else if (pct < 55) {
+          readerPhaseBadge.textContent = '[02 // UNPACKING & BYPASS]';
+          readerPhaseBadge.className = 'px-2 py-0.5 rounded bg-amberx/15 border border-amberx/40 text-amberx font-bold';
+        } else if (pct < 82) {
+          readerPhaseBadge.textContent = '[03 // DISASSEMBLY & LOGIC]';
+          readerPhaseBadge.className = 'px-2 py-0.5 rounded bg-crimson/15 border border-crimson/40 text-crimson font-bold';
+        } else {
+          readerPhaseBadge.textContent = '[04 // IOCS & PAYLOAD]';
+          readerPhaseBadge.className = 'px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-bold';
+        }
       }
 
-      const dynamicOpacity = (0.06 + (pct / 100) * 0.11).toFixed(3);
-      const dynamicScale = (0.96 + (pct / 100) * 0.08).toFixed(3);
-      readerSkullHud.style.opacity = dynamicOpacity;
-      readerSkullArt.style.transform = `scale(${dynamicScale})`;
-      const offsetHex = '0x' + (0x00401000 + pct * 0x240).toString(16).toUpperCase().padStart(8, '0');
-      readerHexStream.textContent = `${offsetHex} :: DEPTH_${pct}% :: RING0_TELEMETRY_ACTIVE`;
+      if (readerSkullHud && readerSkullArt && readerHexStream) {
+        const dynamicOpacity = (0.06 + (pct / 100) * 0.11).toFixed(3);
+        const dynamicScale = (0.96 + (pct / 100) * 0.08).toFixed(3);
+        readerSkullHud.style.opacity = dynamicOpacity;
+        readerSkullArt.style.transform = `scale(${dynamicScale})`;
+        const offsetHex = '0x' + (0x00401000 + pct * 0x240).toString(16).toUpperCase().padStart(8, '0');
+        readerHexStream.textContent = `${offsetHex} :: DEPTH_${pct}% :: RING0_TELEMETRY_ACTIVE`;
+      }
+    }
+
+    function loadOfflineSnapshotIntoReader(folder) {
+      if (activeFetchController) {
+        activeFetchController.abort();
+        activeFetchController = null;
+      }
+      const fallbackMd = OFFLINE_FALLBACK_MD[folder];
+      if (!fallbackMd) return;
+      const rawBase = buildRepoRawBase('main', folder);
+      const html = parseMarkdownWithBase(fallbackMd, rawBase);
+      activeRawMarkdown = fallbackMd;
+      if (readerStatus) readerStatus.textContent = 'OFFLINE SNAPSHOT';
+      if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: EMBEDDED SNAPSHOT';
+      if (readerBody) {
+        readerBody.innerHTML = html;
+        enhanceRenderedContent(readerBody, rawBase);
+        readerBody.scrollTop = 0;
+      }
+      updateReaderHudState();
     }
 
     async function openReportModal(folder, customTitle) {
+      if (activeFetchController) {
+        activeFetchController.abort();
+        activeFetchController = null;
+      }
+
       const meta = ARCHIVE_FOLDERS.find((f) => f.folder === folder);
       const title = customTitle || (meta ? meta.title : folder);
       const encodedFolder = encodeFolderPath(folder);
       const ghUrl = `https://github.com/OmarRing0/WriteUps/tree/main/${encodedFolder}`;
 
-      if (activeFetchController) {
-        activeFetchController.abort();
-        activeFetchController = null;
-      }
-      const reqId = ++activeModalReqId;
-
-      readerTitle.textContent = title;
-      readerGhLink.href = ghUrl;
-      readerDockGh.href = ghUrl;
+      if (readerTitle) readerTitle.textContent = title;
+      if (readerGhLink) readerGhLink.href = ghUrl;
+      if (readerDockGh) readerDockGh.href = ghUrl;
       codeBlockJumpIndex = 0;
-      readerProgress.style.width = '0%';
-      readerDepthBadge.textContent = 'READ_DEPTH: 0%';
-      readerModal.classList.remove('hidden');
+      if (readerProgress) readerProgress.style.width = '0%';
+      if (readerDepthBadge) readerDepthBadge.textContent = 'READ_DEPTH: 0%';
+      if (readerModal) readerModal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
 
       if (mdCache[folder]) {
         activeRawMarkdown = mdCache[folder].rawMd;
-        readerStatus.textContent = `SYNCED: ${mdCache[folder].sourceTag || 'GITHUB LIVE'} (CACHED)`;
-        if (readerSyncedAt) readerSyncedAt.textContent = `LAST SYNCED: ${mdCache[folder].syncedAt}`;
-        readerBody.innerHTML = mdCache[folder].html;
-        enhanceRenderedContent(readerBody, mdCache[folder].rawBase);
-        readerBody.scrollTop = 0;
+        if (readerStatus) readerStatus.textContent = 'SYNCED: GITHUB LIVE (CACHED)';
+        if (readerSyncedAt) readerSyncedAt.textContent = `LAST SYNCED: ${mdCache[folder].syncedLabel}`;
+        if (readerBody) {
+          readerBody.innerHTML = mdCache[folder].html;
+          enhanceRenderedContent(readerBody, mdCache[folder].rawBase);
+          readerBody.scrollTop = 0;
+        }
         updateReaderHudState();
         return;
+      }
+
+      const hasSnapshot = Boolean(OFFLINE_FALLBACK_MD[folder]);
+      if (readerStatus) readerStatus.textContent = 'FETCHING: GITHUB LIVE...';
+      if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: CHECKING...';
+      if (readerBody) {
+        readerBody.innerHTML = `
+          <div class="py-14 text-center space-y-4 font-mono">
+            <div class="inline-block w-7 h-7 border-2 border-cyanx border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-cyanx">Fetching ${escapeHtml(folder)}/README.md...</p>
+            <p id="reader-loading-mirror" class="text-[11px] text-slate-400">Connecting to raw.githubusercontent.com...</p>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] font-bold">
+              ${hasSnapshot ? `<button type="button" id="reader-use-snapshot-btn" class="px-3 py-1.5 rounded-lg bg-amberx/20 hover:bg-amberx/35 border border-amberx/50 text-amberx transition-colors">[ USE SNAPSHOT NOW ]</button>` : ''}
+              <a href="${ghUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-card hover:bg-slate-800 border border-white/15 text-slate-200 transition-colors">[ OPEN ON GITHUB ↗ ]</a>
+            </div>
+          </div>
+        `;
+
+        const snapBtn = document.getElementById('reader-use-snapshot-btn');
+        if (snapBtn) {
+          snapBtn.addEventListener('click', () => loadOfflineSnapshotIntoReader(folder));
+        }
       }
 
       const controller = new AbortController();
       activeFetchController = controller;
 
-      readerStatus.textContent = 'FETCHING: GITHUB LIVE...';
-      if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: SYNCING...';
-      readerBody.innerHTML = `
-        <div class="py-16 text-center space-y-4 font-mono">
-          <div class="inline-block w-6 h-6 border-2 border-cyanx border-t-transparent rounded-full animate-spin"></div>
-          <p id="reader-fetch-stage" class="text-xs text-cyanx">Fetching ${escapeHtml(folder)}/README.md from OmarRing0/WriteUps...</p>
-          <div id="reader-fetch-actions" class="pt-2 flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-bold">
-            <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-panel hover:bg-slate-800 border border-white/15 hover:border-cyanx text-cyanx transition-colors">
-              [ OPEN ON GITHUB ↗ ]
-            </a>
-          </div>
-        </div>
-      `;
-
-      if (OFFLINE_FALLBACK_MD[folder]) {
-        const actionsEl = document.getElementById('reader-fetch-actions');
-        if (actionsEl) {
-          const snapBtn = document.createElement('button');
-          snapBtn.type = 'button';
-          snapBtn.textContent = '[ USE SNAPSHOT NOW ]';
-          snapBtn.className = 'px-3.5 py-2 rounded-lg bg-amberx/15 hover:bg-amberx/25 border border-amberx/50 text-amberx transition-colors';
-          snapBtn.addEventListener('click', () => {
-            if (activeFetchController) {
-              activeFetchController.abort();
-              activeFetchController = null;
-            }
-            activeModalReqId += 1;
-            renderOfflineFallback(folder, ghUrl, 'Loaded offline snapshot manually');
-          });
-          actionsEl.prepend(snapBtn);
-        }
-      }
-
       try {
-        const { text, rawBase, syncedAt, sourceTag } = await fetchLiveReadme(
-          folder,
-          (stageMsg) => {
-            if (reqId !== activeModalReqId) return;
-            const stageEl = document.getElementById('reader-fetch-stage');
-            if (stageEl) stageEl.textContent = stageMsg;
-          },
-          controller.signal
-        );
-        if (reqId !== activeModalReqId) return;
+        const { text, rawBase, lastModified } = await fetchLiveReadme(folder, controller.signal, (msg) => {
+          const mirrorEl = document.getElementById('reader-loading-mirror');
+          if (mirrorEl) mirrorEl.textContent = msg;
+        });
+
+        if (activeFetchController !== controller) return;
+        activeFetchController = null;
+
         const html = parseMarkdownWithBase(text, rawBase);
-        mdCache[folder] = { html, rawBase, rawMd: text, syncedAt, sourceTag };
+        const syncedLabel = formatSyncTimestamp(lastModified);
+        mdCache[folder] = { html, rawBase, rawMd: text, syncedLabel };
         activeRawMarkdown = text;
-        readerBody.innerHTML = html;
-        enhanceRenderedContent(readerBody, rawBase);
-        readerStatus.textContent = `SYNCED: ${sourceTag}`;
-        if (readerSyncedAt) readerSyncedAt.textContent = `LAST SYNCED: ${syncedAt}`;
-        readerBody.scrollTop = 0;
+        if (readerBody) {
+          readerBody.innerHTML = html;
+          enhanceRenderedContent(readerBody, rawBase);
+          readerBody.scrollTop = 0;
+        }
+        if (readerStatus) readerStatus.textContent = 'SYNCED: GITHUB LIVE';
+        if (readerSyncedAt) readerSyncedAt.textContent = `LAST SYNCED: ${syncedLabel}`;
         updateReaderHudState();
       } catch (e) {
-        if (reqId !== activeModalReqId || e.name === 'AbortError') return;
-        renderOfflineFallback(folder, ghUrl, e.message);
-      } finally {
-        if (activeFetchController === controller) {
-          activeFetchController = null;
+        if (activeFetchController !== controller) return;
+        activeFetchController = null;
+
+        if (OFFLINE_FALLBACK_MD[folder]) {
+          loadOfflineSnapshotIntoReader(folder);
+        } else {
+          activeRawMarkdown = '';
+          if (readerStatus) readerStatus.textContent = 'OFFLINE // DIRECT LINK';
+          if (readerSyncedAt) readerSyncedAt.textContent = 'LAST SYNCED: UNAVAILABLE';
+          if (readerBody) {
+            readerBody.innerHTML = `
+              <div class="py-10 space-y-4 font-mono text-xs">
+                <p class="text-amberx">Could not fetch live Markdown from GitHub right now (${escapeHtml(e.message || 'timeout')}).</p>
+                <a href="${ghUrl}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2.5 rounded-lg bg-cyanx text-obsidian font-bold">
+                  OPEN FOLDER ON GITHUB ↗
+                </a>
+              </div>
+            `;
+            readerBody.scrollTop = 0;
+          }
+          updateReaderHudState();
         }
       }
     }
 
-    readerBody.addEventListener('scroll', updateReaderHudState);
+    if (readerBody) {
+      readerBody.addEventListener('scroll', updateReaderHudState);
+    }
 
     function scrollReaderTop() {
-      readerBody.scrollTo({ top: 0, behavior: 'smooth' });
+      if (readerBody) readerBody.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function jumpNextCodeBlock() {
+      if (!readerBody) return;
       const blocks = readerBody.querySelectorAll('pre');
       if (!blocks.length) {
         showToast('[ NO CODE BLOCKS IN THIS DOCUMENT ]');
@@ -6461,28 +7098,29 @@ Calculating the final verification PIN required accounting for three low-level b
         activeFetchController.abort();
         activeFetchController = null;
       }
-      activeModalReqId += 1;
       closeLightbox();
-      readerModal.classList.add('hidden');
+      if (readerModal) readerModal.classList.add('hidden');
       document.body.style.overflow = '';
     }
 
-    readerModal.addEventListener('click', (e) => {
-      if (e.target === readerModal) closeReportModal();
-    });
+    if (readerModal) {
+      readerModal.addEventListener('click', (e) => {
+        if (e.target === readerModal) closeReportModal();
+      });
+    }
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!imageLightbox.classList.contains('hidden')) {
+        if (imageLightbox && !imageLightbox.classList.contains('hidden')) {
           closeLightbox();
-        } else if (!readerModal.classList.contains('hidden')) {
+        } else if (readerModal && !readerModal.classList.contains('hidden')) {
           closeReportModal();
         }
       }
     });
 
     // =========================================================================
-    // 4. INTERACTIVE TERMINAL WITH SESSION PERSISTENCE, TAB COMPLETE & FUZZY OPEN
+    // 4. INTERACTIVE TERMINAL (omar@ring0:~$) — PERSISTED + TAB AUTOCOMPLETE
     // =========================================================================
     const termForm = document.getElementById('term-form');
     const termInput = document.getElementById('term-input');
@@ -6494,27 +7132,38 @@ Calculating the final verification PIN required accounting for three low-level b
     const termToggleTrigger = document.getElementById('term-toggle-trigger');
 
     const TERM_OPEN_KEY = 'os_ring0_term_open';
-    const TERM_HIST_KEY = 'os_ring0_term_history';
-    const TERMINAL_COMMANDS = [
+    const TERM_HISTORY_KEY = 'os_ring0_term_history';
+    const TERM_COMMANDS = [
       'help', 'whoami', 'ls', 'malware', 'systorch', 'crackmes',
       'open', 'scan', 'yara', 'skills', 'certs', 'contact', 'crt', 'clear', 'exit'
     ];
 
     let terminalOpen = false;
-    const cmdHistory = [];
+    let cmdHistory = [];
     let historyCursor = -1;
 
-    function persistTerminalState() {
+    try {
+      const savedHistory = sessionStorage.getItem(TERM_HISTORY_KEY);
+      if (savedHistory) {
+        const parsed = JSON.parse(savedHistory);
+        if (Array.isArray(parsed)) cmdHistory = parsed.slice(-40);
+      }
+    } catch (_) {
+      // Ignore storage errors
+    }
+
+    function saveTerminalState() {
       try {
         sessionStorage.setItem(TERM_OPEN_KEY, terminalOpen ? '1' : '0');
-        sessionStorage.setItem(TERM_HIST_KEY, JSON.stringify(cmdHistory.slice(-40)));
+        sessionStorage.setItem(TERM_HISTORY_KEY, JSON.stringify(cmdHistory.slice(-40)));
       } catch (_) {
-        // Ignore storage restrictions
+        // Ignore storage errors
       }
     }
 
-    function setTerminalOpenState(open, shouldFocus = false) {
+    function setTerminalOpen(open, focusInput = false) {
       terminalOpen = Boolean(open);
+      if (!termCollapsible || !termClearBtn || !termMinBtn || !termStateBadge || !termToggleTrigger) return;
       if (terminalOpen) {
         termCollapsible.classList.remove('hidden');
         termClearBtn.classList.remove('hidden');
@@ -6522,7 +7171,7 @@ Calculating the final verification PIN required accounting for three low-level b
         termStateBadge.textContent = '[ACTIVE]';
         termStateBadge.className = 'text-emerald-400 font-semibold truncate';
         termToggleTrigger.setAttribute('aria-expanded', 'true');
-        if (shouldFocus) termInput.focus();
+        if (focusInput && termInput) termInput.focus();
       } else {
         termCollapsible.classList.add('hidden');
         termClearBtn.classList.add('hidden');
@@ -6531,204 +7180,204 @@ Calculating the final verification PIN required accounting for three low-level b
         termStateBadge.className = 'text-amberx font-semibold truncate';
         termToggleTrigger.setAttribute('aria-expanded', 'false');
       }
-      persistTerminalState();
+      saveTerminalState();
     }
 
     function toggleTerminalCollapse() {
-      setTerminalOpenState(!terminalOpen, !terminalOpen);
+      setTerminalOpen(!terminalOpen, true);
     }
 
-    // Restore persisted history & open state from sessionStorage
-    (function restoreTerminalSession() {
-      try {
-        const savedHist = sessionStorage.getItem(TERM_HIST_KEY);
-        if (savedHist) {
-          const parsed = JSON.parse(savedHist);
-          if (Array.isArray(parsed)) {
-            parsed.forEach((entry) => {
-              if (typeof entry === 'string' && entry.trim()) cmdHistory.push(entry);
-            });
-          }
-        }
-        if (sessionStorage.getItem(TERM_OPEN_KEY) === '1') {
-          setTerminalOpenState(true, false);
-        }
-      } catch (_) {
-        // Ignore storage restrictions
+    // Restore persisted terminal open state on load
+    try {
+      if (sessionStorage.getItem(TERM_OPEN_KEY) === '1') {
+        setTerminalOpen(true, false);
       }
-    })();
-
-    // Fuzzy matcher across all 17 ARCHIVE_FOLDERS
-    function resolveArchiveFolder(query) {
-      const q = String(query || '').trim().toLowerCase();
-      if (!q) return null;
-
-      // 1. Exact folder match
-      const exact = ARCHIVE_FOLDERS.find((f) => f.folder.toLowerCase() === q);
-      if (exact) return exact;
-
-      // 2. Prefix match on folder or title
-      const prefix = ARCHIVE_FOLDERS.find(
-        (f) => f.folder.toLowerCase().startsWith(q) || f.title.toLowerCase().startsWith(q)
-      );
-      if (prefix) return prefix;
-
-      // 3. Substring match on folder or title
-      const substr = ARCHIVE_FOLDERS.find(
-        (f) => f.folder.toLowerCase().includes(q) || f.title.toLowerCase().includes(q)
-      );
-      if (substr) return substr;
-
-      // 4. Token / subsequence fuzzy match
-      const tokens = q.split(/[\s\-_']+/).filter(Boolean);
-      if (tokens.length > 1) {
-        const multiToken = ARCHIVE_FOLDERS.find((f) => {
-          const hay = `${f.folder} ${f.title}`.toLowerCase();
-          return tokens.every((tok) => hay.includes(tok));
-        });
-        if (multiToken) return multiToken;
-      }
-
-      const normQ = q.replace(/[^a-z0-9]/g, '');
-      if (!normQ) return null;
-      let bestItem = null;
-      let bestScore = 0;
-      for (const item of ARCHIVE_FOLDERS) {
-        const hay = item.folder.toLowerCase().replace(/[^a-z0-9]/g, '');
-        let qi = 0;
-        for (let hi = 0; hi < hay.length && qi < normQ.length; hi++) {
-          if (hay[hi] === normQ[qi]) qi++;
-        }
-        if (qi === normQ.length) {
-          const score = normQ.length / hay.length;
-          if (score > bestScore) {
-            bestScore = score;
-            bestItem = item;
-          }
-        }
-      }
-      return bestScore >= 0.35 ? bestItem : null;
+    } catch (_) {
+      // Ignore storage errors
     }
-
-    function commonPrefix(strings) {
-      if (!strings.length) return '';
-      let prefix = strings[0];
-      for (let i = 1; i < strings.length; i++) {
-        while (!strings[i].toLowerCase().startsWith(prefix.toLowerCase()) && prefix.length > 0) {
-          prefix = prefix.slice(0, -1);
-        }
-      }
-      return prefix;
-    }
-
-    function handleTerminalTabComplete() {
-      const val = termInput.value;
-      const openMatch = val.match(/^(\s*open\s+)(.*)$/i);
-
-      if (openMatch) {
-        const lead = openMatch[1];
-        const partial = openMatch[2].trim().toLowerCase();
-        const matches = ARCHIVE_FOLDERS
-          .map((f) => f.folder)
-          .filter((name) => name.toLowerCase().startsWith(partial) || (partial && name.toLowerCase().includes(partial)));
-
-        if (matches.length === 1) {
-          termInput.value = `${lead}${matches[0]}`;
-        } else if (matches.length > 1) {
-          const shared = commonPrefix(matches);
-          if (shared.length > partial.length) {
-            termInput.value = `${lead}${shared}`;
-          }
-          writeTerm(`Matches (${matches.length}): ${matches.join('  ')}`, 'text-slate-400');
-          termOutput.scrollTop = termOutput.scrollHeight;
-        }
-        return;
-      }
-
-      const trimmed = val.trim().toLowerCase();
-      if (!trimmed || !trimmed.includes(' ')) {
-        const cmdMatches = TERMINAL_COMMANDS.filter((c) => c.startsWith(trimmed));
-        if (cmdMatches.length === 1) {
-          termInput.value = cmdMatches[0] === 'open' ? 'open ' : cmdMatches[0];
-        } else if (cmdMatches.length > 1) {
-          const shared = commonPrefix(cmdMatches);
-          if (shared.length > trimmed.length) {
-            termInput.value = shared;
-          }
-          writeTerm(`Commands: ${cmdMatches.join('  ')}`, 'text-slate-400');
-          termOutput.scrollTop = termOutput.scrollHeight;
-        }
-      }
-    }
-
-    termInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        handleTerminalTabComplete();
-      } else if (e.key === 'ArrowUp') {
-        if (!cmdHistory.length) return;
-        e.preventDefault();
-        if (historyCursor < cmdHistory.length - 1) historyCursor++;
-        termInput.value = cmdHistory[cmdHistory.length - 1 - historyCursor];
-      } else if (e.key === 'ArrowDown') {
-        if (!cmdHistory.length) return;
-        e.preventDefault();
-        if (historyCursor > 0) {
-          historyCursor--;
-          termInput.value = cmdHistory[cmdHistory.length - 1 - historyCursor];
-        } else {
-          historyCursor = -1;
-          termInput.value = '';
-        }
-      }
-    });
 
     function writeTerm(text, cls = 'text-slate-300') {
+      if (!termOutput) return;
       const line = document.createElement('div');
       line.className = cls;
       line.textContent = text;
       termOutput.appendChild(line);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    /** Fuzzy-matches any query against all 17 folders in ARCHIVE_FOLDERS. */
+    function resolveArchiveFolder(rawQuery) {
+      const q = String(rawQuery || '').trim().toLowerCase();
+      if (!q) return null;
+
+      const aliases = {
+        medusa: 'Medusa-Ransomware-Analysis',
+        ransom: 'Medusa-Ransomware-Analysis',
+        mdslk: 'Medusa-Ransomware-Analysis',
+        smoke: 'SmokeLoader-UACModule-Analysis',
+        smokeloader: 'SmokeLoader-UACModule-Analysis',
+        mbr: 'SmokeLoader-UACModule-Analysis',
+        wiper: 'SmokeLoader-UACModule-Analysis',
+        deo: 'Find-the-Decryption-Key-Custom-Packer',
+        eleven: 'Find-the-Decryption-Key-Custom-Packer',
+        kowf: 'Kowfsun-Custom-Packed-Crackme',
+        kowfsun: 'Kowfsun-Custom-Packed-Crackme',
+        gran: "SirWardrake's-GrannysQuest",
+        granny: "SirWardrake's-GrannysQuest",
+        grannysquest: "SirWardrake's-GrannysQuest",
+        niko: "niko122's-impossible-console-crack-me",
+        anti: 'Your-Guide-Towards-Anti-Debugging',
+        vending: 'Existential-Vending-Machine',
+        japa: "JapaCZECH's-Medium-Crackme",
+        mobile: 'MobileGamer-Teardown',
+        login: "NoOff's-LoginCrackme",
+        keygenme: "SirWardrake's-KeygenMe_3_SWD",
+        lsd: "Tut's-LSDtrip",
+        tut: "Tut's-LSDtrip",
+        admin31: 'cantcrack-admin31',
+        nuclear: 'nuclearhp-crack',
+        pitou: "pitou's-Evaisve"
+      };
+
+      if (aliases[q]) {
+        return ARCHIVE_FOLDERS.find((f) => f.folder === aliases[q]) || null;
+      }
+
+      const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const nq = norm(q);
+
+      const exact = ARCHIVE_FOLDERS.find(
+        (f) => f.folder.toLowerCase() === q || norm(f.folder) === nq
+      );
+      if (exact) return exact;
+
+      const substr = ARCHIVE_FOLDERS.find(
+        (f) => f.folder.toLowerCase().includes(q) || f.title.toLowerCase().includes(q) || norm(f.folder).includes(nq)
+      );
+      if (substr) return substr;
+
+      // Subsequence fuzzy scoring fallback
+      let best = null;
+      let bestScore = 0;
+      for (const item of ARCHIVE_FOLDERS) {
+        const hay = norm(item.folder);
+        let hi = 0;
+        let qi = 0;
+        while (hi < hay.length && qi < nq.length) {
+          if (hay[hi] === nq[qi]) qi++;
+          hi++;
+        }
+        if (qi === nq.length && nq.length >= 2) {
+          const score = nq.length / hay.length;
+          if (score > bestScore) {
+            bestScore = score;
+            best = item;
+          }
+        }
+      }
+      return best;
+    }
+
+    function handleTabAutocomplete() {
+      if (!termInput) return;
+      const val = termInput.value;
+      const parts = val.split(/\s+/);
+
+      if (parts.length === 1) {
+        const prefix = parts[0].toLowerCase();
+        const matches = TERM_COMMANDS.filter((cmd) => cmd.startsWith(prefix));
+        if (matches.length === 1) {
+          termInput.value = matches[0] + (['open', 'scan', 'yara'].includes(matches[0]) ? ' ' : '');
+        } else if (matches.length > 1) {
+          writeTerm(`matches: ${matches.join('  ')}`, 'text-slate-400');
+        }
+        return;
+      }
+
+      const cmd = parts[0].toLowerCase();
+      const argPrefix = parts.slice(1).join(' ').toLowerCase();
+      let pool = [];
+      if (cmd === 'open') {
+        pool = ARCHIVE_FOLDERS.map((f) => f.folder);
+      } else if (cmd === 'yara') {
+        pool = ['medusa', 'smokeloader'];
+      } else if (cmd === 'scan') {
+        pool = ['medusa', 'random.exe'];
+      }
+      if (!pool.length) return;
+
+      const matches = pool.filter((item) => item.toLowerCase().startsWith(argPrefix));
+      if (matches.length === 1) {
+        termInput.value = `${parts[0]} ${matches[0]}`;
+      } else if (matches.length > 1) {
+        writeTerm(`matches (${matches.length}): ${matches.join('  ')}`, 'text-slate-400');
+      }
+    }
+
+    if (termInput) {
+      termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          handleTabAutocomplete();
+        } else if (e.key === 'ArrowUp') {
+          if (!cmdHistory.length) return;
+          e.preventDefault();
+          if (historyCursor < cmdHistory.length - 1) historyCursor++;
+          termInput.value = cmdHistory[cmdHistory.length - 1 - historyCursor];
+        } else if (e.key === 'ArrowDown') {
+          if (!cmdHistory.length) return;
+          e.preventDefault();
+          if (historyCursor > 0) {
+            historyCursor--;
+            termInput.value = cmdHistory[cmdHistory.length - 1 - historyCursor];
+          } else {
+            historyCursor = -1;
+            termInput.value = '';
+          }
+        }
+      });
     }
 
     function execCmd(raw) {
-      const clean = raw.trim();
+      const clean = String(raw || '').trim();
       if (!clean) return;
 
-      if (!terminalOpen) setTerminalOpenState(true, true);
+      if (!terminalOpen) setTerminalOpen(true, false);
 
-      cmdHistory.push(clean);
+      if (cmdHistory[cmdHistory.length - 1] !== clean) {
+        cmdHistory.push(clean);
+        if (cmdHistory.length > 40) cmdHistory.shift();
+      }
       historyCursor = -1;
-      persistTerminalState();
+      saveTerminalState();
 
-      const prompt = document.createElement('div');
-      prompt.innerHTML = `<span class="text-cyanx font-bold">os@ring0:~$</span> <span class="text-white">${escapeHtml(clean)}</span>`;
-      termOutput.appendChild(prompt);
+      if (termOutput) {
+        const prompt = document.createElement('div');
+        prompt.innerHTML = `<span class="text-cyanx font-bold">omar@ring0:~$</span> <span class="text-white">${escapeHtml(clean)}</span>`;
+        termOutput.appendChild(prompt);
+      }
 
       const parts = clean.split(/\s+/);
       const cmd = parts[0].toLowerCase();
       const arg = parts.slice(1).join(' ');
+      const argLower = arg.toLowerCase();
 
       switch (cmd) {
         case 'help':
           writeTerm('Available Commands (Tab autocomplete enabled):', 'text-cyanx font-bold');
-          writeTerm('  whoami           - Operator profile (Omar Salah / Os)');
-          writeTerm('  ls               - List 17 write-up folders in OmarRing0/WriteUps');
-          writeTerm('  malware          - Jump to 01 // Malware Analysis');
-          writeTerm('  systorch         - Jump to 02 // SysTorch Tooling');
-          writeTerm('  crackmes         - Jump to 03 // Crackme Archive');
-          writeTerm('  open <query>     - Fuzzy-open any of the 17 reports (e.g. open medusa)');
-          writeTerm('  scan random.exe  - Run simulated SysTorch triage verdict');
-          writeTerm('  yara [rule]      - Copy YARA rule (medusa | smokeloader)');
-          writeTerm('  crt              - Toggle optional CRT scanline overlay');
-          writeTerm('  skills           - Display reversing & malware analysis stack');
-          writeTerm('  certs            - Display education & certifications');
-          writeTerm('  contact          - Display GitHub & LinkedIn links');
-          writeTerm('  clear            - Clear terminal screen');
-          writeTerm('  exit             - Close terminal drawer');
+          writeTerm('  whoami                  - Operator profile (Omar Salah / OmarRing0)');
+          writeTerm('  ls                      - List all 17 write-up folders');
+          writeTerm('  open <folder|query>     - Fuzzy-open any of the 17 write-ups');
+          writeTerm('  scan [medusa|random.exe]- Simulated SysTorch triage verdict');
+          writeTerm('  yara [medusa|smokeloader]- Copy YARA rule (defaults to MedusaLocker)');
+          writeTerm('  malware / systorch / crackmes - Jump to portfolio sections');
+          writeTerm('  skills / certs / contact- Stack, education, links');
+          writeTerm('  crt                     - Toggle CRT scanline overlay');
+          writeTerm('  clear / exit            - Clear screen or close terminal');
           break;
 
         case 'whoami':
-          writeTerm('Omar Salah (Os) — Malware Analyst & Reverse Engineer', 'text-cyanx font-bold');
+          writeTerm('Omar Salah (OmarRing0) — Malware Analyst & Reverse Engineer', 'text-cyanx font-bold');
           writeTerm('Cairo University CS: Cybersecurity & Networks (2024–2028) | NTI Certified');
           break;
 
@@ -6740,11 +7389,11 @@ Calculating the final verification PIN required accounting for three low-level b
           break;
 
         case 'scan':
-          if (arg.toLowerCase().includes('medusa')) {
-            writeTerm('[+] Static Triage Summary: MedusaLocker sample', 'text-rose-400 font-bold');
-            writeTerm('    Packer:  None (direct Ghidra static RE)', 'text-emerald-400');
-            writeTerm('    MITRE:   T1486 (RSA+AES), T1490 (Shadow Copy Wipe), T1548.002 (COM UAC)', 'text-crimson');
-            writeTerm('    IOC:     HKCU\\SOFTWARE\\MDSLK | gvlay6u4g53rxdi5.onion', 'text-amberx');
+          if (argLower.includes('medusa') || argLower.includes('ransom')) {
+            writeTerm('[+] SysTorch Static Triage: MedusaLocker.exe', 'text-rose-400 font-bold');
+            writeTerm('    Status:  Unpacked PE | Mutex: {8761ABBD-7F85-42EE-B272-A76179687C63}', 'text-amberx');
+            writeTerm('    MITRE:   T1486 (RSA+AES), T1490 (VSS/Backup Wipe), T1548.002 (UAC Bypass)', 'text-crimson');
+            writeTerm('    Verdict: High-severity ransomware -> Run `open medusa` or `yara medusa`.', 'text-white');
           } else {
             writeTerm(`[+] SysTorch Static Triage: ${arg || 'random.exe'}`, 'text-cyanx font-bold');
             writeTerm('    Entropy: 7.95438 [PACKED 99%] | Stub: Themida / WinLicense (.taggant)', 'text-amberx');
@@ -6754,48 +7403,49 @@ Calculating the final verification PIN required accounting for three low-level b
           break;
 
         case 'malware':
-          document.getElementById('malware').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('malware')?.scrollIntoView({ behavior: 'smooth' });
           writeTerm('[+] Jumped to 01 // MALWARE ANALYSIS', 'text-crimson');
           break;
 
         case 'systorch':
-          document.getElementById('systorch').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('systorch')?.scrollIntoView({ behavior: 'smooth' });
           writeTerm('[+] Jumped to 02 // SECURITY TOOLING — SYSTORCH', 'text-cyanx');
           break;
 
         case 'crackmes':
-          document.getElementById('crackmes').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('crackmes')?.scrollIntoView({ behavior: 'smooth' });
           writeTerm('[+] Jumped to 03 // REVERSE ENGINEERING & CRACKME ARCHIVE', 'text-amberx');
           break;
 
         case 'open': {
-          if (!arg) {
-            writeTerm('Usage: open <folder_or_keyword> (press Tab to autocomplete all 17 folders)', 'text-amberx');
-            break;
-          }
-          const matched = resolveArchiveFolder(arg);
-          if (matched) {
-            writeTerm(`[+] Opening ${matched.folder}...`, 'text-cyanx');
-            openReportModal(matched.folder, matched.title);
+          const match = resolveArchiveFolder(arg);
+          if (match) {
+            const colorCls = match.highlight === 'crimson'
+              ? 'text-crimson'
+              : match.highlight === 'amber'
+                ? 'text-amberx'
+                : 'text-cyanx';
+            writeTerm(`[+] Opening ${match.folder}...`, colorCls);
+            openReportModal(match.folder, match.title);
           } else {
-            writeTerm(`[!] No write-up matched "${arg}". Run 'ls' to list all 17 folders.`, 'text-crimson');
+            writeTerm('Usage: open <folder or keyword> (try Tab autocomplete or `ls`)', 'text-amberx');
           }
           break;
         }
 
-        case 'crt':
-          toggleCrtOverlay();
-          writeTerm(`[+] CRT scanline overlay ${crtEnabled ? 'enabled' : 'disabled'}.`, 'text-amberx');
-          break;
-
         case 'yara':
-          if (arg.toLowerCase().includes('smoke') || arg.toLowerCase().includes('mbr')) {
+          if (argLower.includes('smoke') || argLower.includes('mbr') || argLower.includes('wiper')) {
             copyYaraRule(null, 'yara-rule-raw', 'UACModuleSmokeLoader_Themida_MBR_GPT_Wiper');
             writeTerm('[+] YARA rule UACModuleSmokeLoader_Themida_MBR_GPT_Wiper copied.', 'text-amberx');
           } else {
             copyYaraRule(null, 'yara-rule-medusa-raw', 'MedusaLocker_Ransomware_Static');
-            writeTerm('[+] YARA rule MedusaLocker_Ransomware_Static copied. (Use "yara smokeloader" for wiper rule.)', 'text-rose-300');
+            writeTerm('[+] YARA rule MedusaLocker_Ransomware_Static copied.', 'text-rose-300');
           }
+          break;
+
+        case 'crt':
+          toggleCrtOverlay();
+          writeTerm(`[+] CRT scanline overlay ${crtEnabled ? 'ENABLED' : 'DISABLED'}.`, 'text-amberx');
           break;
 
         case 'skills':
@@ -6814,81 +7464,85 @@ Calculating the final verification PIN required accounting for three low-level b
           break;
 
         case 'clear':
-          termOutput.innerHTML = '';
+          if (termOutput) termOutput.innerHTML = '';
           return;
 
         case 'exit':
-          if (terminalOpen) setTerminalOpenState(false, false);
+          if (terminalOpen) setTerminalOpen(false, false);
           return;
 
         default:
-          writeTerm(`os@ring0: command not found: ${cmd} (type 'help')`, 'text-crimson');
+          writeTerm(`omar@ring0: command not found: ${cmd} (type 'help')`, 'text-crimson');
       }
 
-      termOutput.scrollTop = termOutput.scrollHeight;
+      if (termOutput) termOutput.scrollTop = termOutput.scrollHeight;
     }
 
-    termForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = termInput.value;
-      termInput.value = '';
-      execCmd(val);
-    });
+    if (termForm) {
+      termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = termInput ? termInput.value : '';
+        if (termInput) termInput.value = '';
+        execCmd(val);
+      });
+    }
 
     // =========================================================================
     // 5. CLIPBOARD & TOAST UTILITIES
     // =========================================================================
     function copyTextToClipboard(text, label) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        const safeLabel = String(label || 'TEXT').toUpperCase();
-        const preview = String(text || '');
-        showToast(preview.length > 48 ? `[ COPIED ${safeLabel} ]` : `[ COPIED ${safeLabel}: ${preview} ]`);
-      } catch (_) {
-        showToast('[ COPY FAILED ]');
+      const doFallback = () => {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast(`[ COPIED ${String(label || 'TEXT').toUpperCase()} ]`);
+        } catch (_) {
+          showToast('[ COPY FAILED ]');
+        }
+        document.body.removeChild(temp);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(`[ COPIED ${String(label || 'TEXT').toUpperCase()} ]`),
+          () => doFallback()
+        );
+      } else {
+        doFallback();
       }
-      document.body.removeChild(temp);
     }
 
     function copyTextFromTextarea(textareaId, label, btnEl) {
       const el = document.getElementById(textareaId);
-      if (!el) {
-        showToast(`[ ${label.toUpperCase()} NOT FOUND ]`);
-        return;
+      if (!el) return;
+      copyTextToClipboard(el.value, label);
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = '[ COPIED ✓ ]';
+        setTimeout(() => { btnEl.textContent = orig; }, 1800);
       }
-      const temp = document.createElement('textarea');
-      temp.value = el.value;
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast(`[ ${label.toUpperCase()} COPIED TO CLIPBOARD ]`);
-        if (btnEl) {
-          const orig = btnEl.textContent;
-          btnEl.textContent = `[ COPIED ✓ ]`;
-          setTimeout(() => { btnEl.textContent = orig; }, 2000);
-        }
-      } catch (_) {
-        showToast('[ COPY FAILED ]');
-      }
-      document.body.removeChild(temp);
     }
 
-    function copyYaraRule(btnEl, textareaId = 'yara-rule-medusa-raw', label = 'MedusaLocker_Ransomware_Static') {
-      copyTextFromTextarea(textareaId, `YARA RULE (${label})`, btnEl);
+    function copyYaraRule(btnEl, textareaId = 'yara-rule-raw', ruleName = 'UACModuleSmokeLoader_Themida_MBR_GPT_Wiper') {
+      const el = document.getElementById(textareaId);
+      if (!el) return;
+      copyTextToClipboard(el.value, `YARA: ${ruleName}`);
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = '[ COPIED YARA ✓ ]';
+        setTimeout(() => { btnEl.textContent = orig; }, 2000);
+      }
     }
 
     let toastTimer;
     function showToast(msg) {
       const box = document.getElementById('toast-box');
+      if (!box) return;
       box.textContent = msg;
       box.classList.remove('translate-y-20', 'opacity-0');
       clearTimeout(toastTimer);
