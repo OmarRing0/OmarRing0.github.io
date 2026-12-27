@@ -870,19 +870,161 @@
       color: #e4e4e7;
       background: #18181b;
     }
+
+    /* Asymmetric Scrim: readable dark backing under text while keeping Boss Stage vivid */
+    .hero-scrim {
+      background:
+        linear-gradient(180deg, rgba(5, 6, 8, 0.04) 0%, rgba(5, 6, 8, 0.08) 34%, rgba(5, 6, 8, 0.56) 58%, rgba(5, 6, 8, 0.68) 100%);
+    }
+
+    @media (min-width: 1024px) {
+      .hero-scrim {
+        background:
+          linear-gradient(90deg, rgba(5, 6, 8, 0.72) 0%, rgba(5, 6, 8, 0.48) 44%, rgba(5, 6, 8, 0.05) 72%, rgba(5, 6, 8, 0.22) 100%),
+          radial-gradient(ellipse 65% 65% at 72% 35%, rgba(5, 6, 8, 0) 0%, rgba(5, 6, 8, 0.44) 100%);
+      }
+    }
+
+    /* Sticky Navbar Top Scroll-Progress Laser */
+    .scroll-laser-track {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    #scroll-laser-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00f0ff 0%, #ffb800 55%, #ff2a55 100%);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.85), 0 0 6px rgba(255, 42, 85, 0.8);
+      transition: width 60ms linear;
+    }
+
+    /* Active Nav Link Glow */
+    .nav-link-active {
+      color: #ffffff !important;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.75);
+      position: relative;
+    }
+
+    .nav-link-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #00f0ff, #ff2a55);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+    }
+
+    /* Animated Neon Sheen Sweep for Primary CTA & Boss Switcher HUD */
+    .neon-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .neon-sheen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.22) 48%, transparent 72%);
+      transform: translateX(-140%);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .neon-sheen::after {
+        animation: neon-sheen-sweep 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      .pulse-btn-alive {
+        animation: pulse-crimson-glow 2.4s ease-in-out infinite;
+      }
+
+      /* Cyber Scroll-Reveal Materialization (Works on both Mobile & PC) */
+      .cyber-reveal {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+        transition:
+          opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .cyber-reveal.is-revealed {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* MITRE Heat Bar Animated Fill & Energy Pulse */
+      .mitre-heat-fill {
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mitre-heat-fill.heat-live {
+        transform: scaleX(1);
+      }
+
+      .mitre-heat-fill.heat-live::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+        transform: translateX(-100%);
+        animation: heat-bar-shimmer 2.8s ease-in-out infinite;
+      }
+
+      /* Mobile Boss Stage Live Corner Reticle Breathing */
+      .stage-corner-glow {
+        animation: corner-breathe 3.2s ease-in-out infinite;
+      }
+    }
+
+    @keyframes neon-sheen-sweep {
+      0%, 72% { transform: translateX(-140%); }
+      100% { transform: translateX(140%); }
+    }
+
+    @keyframes pulse-crimson-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(255, 42, 85, 0.25); }
+      50% { box-shadow: 0 0 18px rgba(255, 42, 85, 0.62), 0 0 6px rgba(0, 240, 255, 0.25); }
+    }
+
+    @keyframes heat-bar-shimmer {
+      0%, 55% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    @keyframes corner-breathe {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+
+    section[id] {
+      scroll-margin-top: 108px;
+    }
+
+    @media (min-width: 1024px) {
+      section[id] {
+        scroll-margin-top: 72px;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen relative antialiased selection:bg-cyanx selection:text-obsidian">
 
-  <!-- Full-Viewport Always-On Cybernetic Entity Canvas (HiDPI, Reactive & Motion Aware) -->
+  <!-- Full-Viewport Always-On Cybernetic Boss Canvas (HiDPI, Always-Alive & Touch-Reactive) -->
   <canvas id="entity-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
 
-  <!-- Subtle Radial Scrim: keeps neon entity vivid at edges while guaranteeing crisp foreground text contrast -->
-  <div
-    aria-hidden="true"
-    class="fixed inset-0 z-[1] pointer-events-none"
-    style="background: radial-gradient(ellipse 72% 68% at 50% 42%, rgba(5,6,8,0.62) 0%, rgba(5,6,8,0.34) 55%, rgba(5,6,8,0.72) 100%);"
-  ></div>
+  <!-- Asymmetric Scrim: keeps foreground text crisp while leaving Boss Stage full-brightness vivid -->
+  <div aria-hidden="true" class="hero-scrim fixed inset-0 z-[1] pointer-events-none"></div>
 
   <!-- Optional CRT / Scanline Overlay (Toggled from Header) -->
   <div id="crt-overlay" aria-hidden="true" class="crt-overlay fixed inset-0 z-30 pointer-events-none hidden"></div>
@@ -900,10 +1042,10 @@
 
       <!-- Recruiter-Focused Section Navigation -->
       <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 font-mono text-xs font-semibold text-slate-400">
-        <a href="#malware" class="hover:text-crimson transition-colors">01. Malware Analysis</a>
-        <a href="#systorch" class="hover:text-cyanx transition-colors">02. SysTorch</a>
-        <a href="#crackmes" class="hover:text-amberx transition-colors">03. Crackmes</a>
-        <a href="#credentials" class="hover:text-white transition-colors">04. Credentials</a>
+        <a href="#malware" data-nav-target="malware" class="hover:text-crimson transition-colors">01. Malware Analysis</a>
+        <a href="#systorch" data-nav-target="systorch" class="hover:text-cyanx transition-colors">02. SysTorch</a>
+        <a href="#crackmes" data-nav-target="crackmes" class="hover:text-amberx transition-colors">03. Crackmes</a>
+        <a href="#credentials" data-nav-target="credentials" class="hover:text-white transition-colors">04. Credentials</a>
       </nav>
 
       <!-- External Profile Links, Quick Jump & Optional CRT Toggle -->
@@ -974,10 +1116,15 @@
 
     <!-- Mobile Jump Bar -->
     <div class="flex lg:hidden items-center justify-around px-2 py-2 border-t border-white/10 bg-obsidian/95 font-mono text-[10px] sm:text-[11px] font-semibold text-slate-400">
-      <a href="#malware" class="hover:text-crimson whitespace-nowrap px-1">01. Malware</a>
-      <a href="#systorch" class="hover:text-cyanx whitespace-nowrap px-1">02. SysTorch</a>
-      <a href="#crackmes" class="hover:text-amberx whitespace-nowrap px-1">03. Crackmes</a>
-      <a href="#credentials" class="hover:text-white whitespace-nowrap px-1">04. Creds</a>
+      <a href="#malware" data-nav-target="malware" class="hover:text-crimson whitespace-nowrap px-1 transition-colors">01. Malware</a>
+      <a href="#systorch" data-nav-target="systorch" class="hover:text-cyanx whitespace-nowrap px-1 transition-colors">02. SysTorch</a>
+      <a href="#crackmes" data-nav-target="crackmes" class="hover:text-amberx whitespace-nowrap px-1 transition-colors">03. Crackmes</a>
+      <a href="#credentials" data-nav-target="credentials" class="hover:text-white whitespace-nowrap px-1 transition-colors">04. Creds</a>
+    </div>
+
+    <!-- Scroll-Progress Neon Laser Bar -->
+    <div class="scroll-laser-track" aria-hidden="true">
+      <div id="scroll-laser-bar"></div>
     </div>
   </header>
 
@@ -987,7 +1134,74 @@
     <!-- ===================================================================== -->
     <!-- HERO SECTION                                                          -->
     <!-- ===================================================================== -->
-    <section id="hero-section" class="py-12 sm:py-16 lg:py-20">
+    <section id="hero-section" class="pt-4 pb-12 sm:pt-8 sm:pb-16 lg:py-20">
+      <!-- Dedicated Mobile / Tablet Full-Brightness Boss Stage + Switcher (Visible < 1024px) -->
+      <div class="lg:hidden mb-6 space-y-2.5">
+        <div
+          id="mobile-boss-stage"
+          onclick="handleStageTap(event)"
+          role="button"
+          tabindex="0"
+          aria-label="Interactive Cybernetic Boss Stage — tap to fire EMP pulse"
+          class="relative h-[250px] sm:h-[290px] w-full rounded-2xl bg-transparent border border-white/10 overflow-hidden cursor-pointer select-none active:scale-[0.995] transition-transform"
+        >
+          <!-- Animated Corner Reticle Brackets -->
+          <span aria-hidden="true" class="stage-corner-glow pointer-events-none absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-cyanx/80 rounded-tl-sm"></span>
+          <span aria-hidden="true" class="stage-corner-glow pointer-events-none absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-crimson/80 rounded-tr-sm"></span>
+          <span aria-hidden="true" class="stage-corner-glow pointer-events-none absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-crimson/80 rounded-bl-sm"></span>
+          <span aria-hidden="true" class="stage-corner-glow pointer-events-none absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-cyanx/80 rounded-br-sm"></span>
+
+          <div class="relative z-10 flex items-center justify-between px-3.5 pt-2.5 font-mono text-[10px] tracking-widest pointer-events-none">
+            <span class="inline-flex items-center gap-1.5 text-slate-300/90 bg-obsidian/55 px-2 py-0.5 rounded border border-white/10 backdrop-blur-[2px]">
+              <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
+              RING0_STAGE // LIVE
+            </span>
+            <span class="text-cyanx/90 bg-obsidian/55 px-2 py-0.5 rounded border border-cyanx/25 backdrop-blur-[2px]">
+              TAP :: EMP_PULSE
+            </span>
+          </div>
+        </div>
+
+        <!-- Mobile Boss Switcher HUD Pill (Directly beneath mobile stage) -->
+        <div class="neon-sheen rounded-xl bg-[#080b12]/90 border border-white/12 px-3 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] shadow-[0_8px_24px_rgba(0,0,0,0.55)]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span data-entity-dot class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#ff2a55] shrink-0"></span>
+            <span class="text-slate-400 shrink-0">BOSS:</span>
+            <span data-entity-name class="text-white font-extrabold tracking-wider">DRAKE</span>
+            <span data-entity-sub class="text-cyanx/85 hidden sm:inline truncate">// GHIDRA CYBER-DRAGON</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 font-bold">
+            <button
+              type="button"
+              onclick="cycleHeroEntity(-1)"
+              title="Previous cybernetic entity"
+              aria-label="Previous cybernetic entity"
+              class="px-2 py-1 rounded bg-card hover:bg-slate-800 border border-white/10 hover:border-cyanx text-slate-300 hover:text-cyanx transition-colors"
+            >◀</button>
+            <button
+              type="button"
+              onclick="randomizeHeroEntity()"
+              title="Random cybernetic entity"
+              aria-label="Random cybernetic entity"
+              class="px-2 py-1 rounded bg-card hover:bg-slate-800 border border-white/10 hover:border-amberx text-slate-300 hover:text-amberx transition-colors"
+            >↻</button>
+            <button
+              type="button"
+              onclick="cycleHeroEntity(1)"
+              title="Next cybernetic entity"
+              aria-label="Next cybernetic entity"
+              class="px-2 py-1 rounded bg-card hover:bg-slate-800 border border-white/10 hover:border-cyanx text-slate-300 hover:text-cyanx transition-colors"
+            >▶</button>
+            <button
+              type="button"
+              onclick="triggerEntityPulse()"
+              title="Trigger EMP shockwave & boss flare"
+              class="pulse-btn-alive px-2.5 py-1 rounded bg-crimson/15 hover:bg-crimson/30 border border-crimson/45 text-crimson transition-colors"
+            >⚡ PULSE</button>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
         <!-- Left Column (6 cols): Recruiter Identity & CTA Bar -->
@@ -1050,7 +1264,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 font-mono text-xs font-bold">
             <a
               href="#malware"
-              class="px-4 py-3 rounded-lg bg-crimson hover:bg-rose-500 text-white text-center tracking-wider transition-colors shadow-[0_0_24px_rgba(255,42,85,0.28)]"
+              class="neon-sheen px-4 py-3 rounded-lg bg-crimson hover:bg-rose-500 text-white text-center tracking-wider transition-colors shadow-[0_0_24px_rgba(255,42,85,0.28)]"
             >
               01. MALWARE ANALYSIS
             </a>
@@ -1091,21 +1305,28 @@
 
         <!-- Right Column (6 cols): Unobstructed Boss Entity Stage + Switcher HUD + Docked Terminal -->
         <div class="lg:col-span-6 flex flex-col justify-between gap-4">
-          <!-- Unobstructed Showcase Negative Space Framing the Hero Cybernetic Boss -->
-          <div class="hidden lg:flex flex-col justify-between min-h-[370px] pointer-events-none select-none" aria-hidden="true">
-            <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-slate-500/80 px-1">
-              <span>RING0_STAGE // LIVE_VECTOR</span>
-              <span id="hero-entity-coords" class="text-cyanx/60">CLICK_BG :: EMP_PULSE</span>
+          <!-- Unobstructed Showcase Negative Space Framing the Hero Cybernetic Boss (Desktop) -->
+          <div
+            id="desktop-boss-stage"
+            onclick="handleStageTap(event)"
+            class="hidden lg:flex flex-col justify-between min-h-[370px] cursor-crosshair select-none rounded-2xl"
+          >
+            <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-slate-400/85 px-1 pointer-events-none">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
+                RING0_STAGE // LIVE_VECTOR
+              </span>
+              <span id="hero-entity-coords" class="text-cyanx/75">CLICK_STAGE :: EMP_PULSE</span>
             </div>
           </div>
 
-          <!-- Entity Boss Switcher HUD Pill -->
-          <div class="rounded-xl bg-[#080b12]/90 border border-white/12 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
+          <!-- Entity Boss Switcher HUD Pill (Desktop) -->
+          <div class="neon-sheen hidden lg:flex rounded-xl bg-[#080b12]/90 border border-white/12 px-3.5 py-2.5 flex-wrap items-center justify-between gap-2 font-mono text-[11px] shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
             <div class="flex items-center gap-2 min-w-0">
-              <span id="hero-entity-dot" class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#ff2a55] shrink-0"></span>
+              <span id="hero-entity-dot" data-entity-dot class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#ff2a55] shrink-0"></span>
               <span class="text-slate-400 shrink-0">BOSS:</span>
-              <span id="hero-entity-name" class="text-white font-extrabold tracking-wider">DRAKE</span>
-              <span id="hero-entity-subtitle" class="text-cyanx/85 hidden sm:inline truncate">// GHIDRA CYBER-DRAGON</span>
+              <span id="hero-entity-name" data-entity-name class="text-white font-extrabold tracking-wider">DRAKE</span>
+              <span id="hero-entity-subtitle" data-entity-sub class="text-cyanx/85 hidden sm:inline truncate">// GHIDRA CYBER-DRAGON</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0 font-bold">
               <button
@@ -1133,7 +1354,7 @@
                 type="button"
                 onclick="triggerEntityPulse()"
                 title="Trigger EMP shockwave & boss flare"
-                class="px-2.5 py-1 rounded bg-crimson/15 hover:bg-crimson/30 border border-crimson/45 text-crimson transition-colors"
+                class="pulse-btn-alive px-2.5 py-1 rounded bg-crimson/15 hover:bg-crimson/30 border border-crimson/45 text-crimson transition-colors"
               >⚡ PULSE</button>
             </div>
           </div>
@@ -1349,7 +1570,7 @@
               <div class="text-sm font-extrabold text-white group-hover:text-rose-300 mt-1 transition-colors">T1486</div>
               <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Data Encrypted Impact</div>
               <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
-                <div class="h-full bg-rose-500 w-full"></div>
+                <div class="mitre-heat-fill h-full bg-rose-500 w-full"></div>
               </div>
               <div class="mt-2 text-[10px] text-rose-300/90 group-hover:text-white flex items-center justify-between">
                 <span>CASE 02-RSM-0002</span>
@@ -1374,7 +1595,7 @@
               <div class="text-sm font-extrabold text-white group-hover:text-amberx mt-1 transition-colors">T1490</div>
               <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Inhibit System Recovery</div>
               <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
-                <div class="h-full bg-amberx w-[96%]"></div>
+                <div class="mitre-heat-fill h-full bg-amberx w-[96%]"></div>
               </div>
               <div class="mt-2 text-[10px] text-amberx/90 group-hover:text-white flex items-center justify-between">
                 <span>CASE 02-RSM-0002</span>
@@ -1399,7 +1620,7 @@
               <div class="text-sm font-extrabold text-white group-hover:text-crimson mt-1 transition-colors">T1548.002</div>
               <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Bypass UAC Moniker</div>
               <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
-                <div class="h-full bg-crimson w-[98%]"></div>
+                <div class="mitre-heat-fill h-full bg-crimson w-[98%]"></div>
               </div>
               <div class="mt-2 text-[10px] text-crimson/90 group-hover:text-white flex items-center justify-between">
                 <span>2 PUBLISHED CASES</span>
@@ -1424,7 +1645,7 @@
               <div class="text-sm font-extrabold text-white group-hover:text-crimson mt-1 transition-colors">T1561.002</div>
               <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Disk Structure Wipe</div>
               <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
-                <div class="h-full bg-crimson w-[95%]"></div>
+                <div class="mitre-heat-fill h-full bg-crimson w-[95%]"></div>
               </div>
               <div class="mt-2 text-[10px] text-crimson/90 group-hover:text-white flex items-center justify-between">
                 <span>CASE 01-UAC-0001</span>
@@ -1449,7 +1670,7 @@
               <div class="text-sm font-extrabold text-white group-hover:text-sky-300 mt-1 transition-colors">T1071</div>
               <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Application Layer C2</div>
               <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
-                <div class="h-full bg-sky-400 w-[94%]"></div>
+                <div class="mitre-heat-fill h-full bg-sky-400 w-[94%]"></div>
               </div>
               <div class="mt-2 text-[10px] text-sky-300/90 group-hover:text-white flex items-center justify-between">
                 <span>CASE 03-TRJ-0003 (NEW)</span>
@@ -1474,7 +1695,7 @@
               <div class="text-sm font-extrabold text-white group-hover:text-indigo-300 mt-1 transition-colors">T1055.012</div>
               <div class="text-[11px] text-slate-300 mt-0.5 line-clamp-1">Process Hollowing</div>
               <div class="mt-2.5 h-1.5 w-full rounded-full bg-obsidian overflow-hidden">
-                <div class="h-full bg-indigo-400 w-[85%]"></div>
+                <div class="mitre-heat-fill h-full bg-indigo-400 w-[85%]"></div>
               </div>
               <div class="mt-2 text-[10px] text-indigo-300/90 group-hover:text-white flex items-center justify-between">
                 <span>CASE 07-FLS-0007</span>
@@ -3770,28 +3991,139 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       else drawBackgroundFrame(performance.now());
     }
 
+    let pointerTrail = [];
+    let clickSparks = [];
+    let hexColumns = [];
+    let meshPackets = [];
+    let lastPointerActiveAt = 0;
+
+    function cyberDecodeText(el, finalText, durationMs = 280) {
+      if (!el) return;
+      const target = String(finalText || '');
+      if (prefersReducedMotion || !target) {
+        el.textContent = target;
+        return;
+      }
+      if (el._decodeRaf) cancelAnimationFrame(el._decodeRaf);
+      const glyphs = '0123456789ABCDEF#$%/@';
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - start) / durationMs);
+        const locked = Math.floor(progress * target.length);
+        let out = '';
+        for (let i = 0; i < target.length; i++) {
+          const ch = target[i];
+          if (i < locked || ch === ' ' || ch === '/' || ch === '-' || ch === '—') {
+            out += ch;
+          } else {
+            out += glyphs[Math.floor(Math.random() * glyphs.length)];
+          }
+        }
+        el.textContent = out;
+        if (progress < 1) {
+          el._decodeRaf = requestAnimationFrame(step);
+        } else {
+          el.textContent = target;
+          el._decodeRaf = null;
+        }
+      }
+      el._decodeRaf = requestAnimationFrame(step);
+    }
+
+    function spawnSparks(x, y, count = 12, slot = 's') {
+      if (prefersReducedMotion) return;
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const spd = Math.random() * 4.4 + 1.8;
+        clickSparks.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: Math.random() * 2.1 + 0.9,
+          life: 1.0,
+          slot: i % 3 === 0 ? 'a' : slot
+        });
+      }
+      if (clickSparks.length > 96) clickSparks = clickSparks.slice(-96);
+    }
+
+    function pushPointerTrail(x, y, isTouch = false) {
+      if (prefersReducedMotion) return;
+      lastPointerActiveAt = performance.now();
+      const prev = pointerTrail.length > 0 ? pointerTrail[pointerTrail.length - 1] : null;
+      const dist = prev ? Math.hypot(x - prev.x, y - prev.y) : 99;
+      if (dist < (isTouch ? 4 : 6)) return;
+      pointerTrail.push({
+        x,
+        y,
+        life: 1.0,
+        slot: Math.random() > 0.42 ? 's' : 'p'
+      });
+      if (pointerTrail.length > 28) pointerTrail.shift();
+      if (dist > 18 || isTouch) {
+        clickSparks.push({
+          x: x + (Math.random() - 0.5) * 6,
+          y: y + (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 1.6,
+          vy: (Math.random() - 0.5) * 1.6 - 0.4,
+          r: Math.random() * 1.6 + 0.7,
+          life: 0.78,
+          slot: Math.random() > 0.5 ? 's' : 'p'
+        });
+        if (clickSparks.length > 96) clickSparks = clickSparks.slice(-96);
+      }
+    }
+
     function spawnShockwave(x, y, slot = 's') {
+      const sx = typeof x === 'number' ? x : getEntityAnchor().cx;
+      const sy = typeof y === 'number' ? y : getEntityAnchor().cy;
       shockwaves.push({
-        x: typeof x === 'number' ? x : getEntityAnchor().cx,
-        y: typeof y === 'number' ? y : getEntityAnchor().cy,
+        x: sx,
+        y: sy,
         r: 12,
-        maxR: Math.max(240, Math.min(cw, ch) * 0.48),
-        alpha: 0.78,
+        maxR: Math.max(240, Math.min(cw, ch) * 0.52),
+        alpha: 0.88,
         slot
       });
-      if (shockwaves.length > 6) shockwaves.shift();
+      if (shockwaves.length > 8) shockwaves.shift();
+      spawnSparks(sx, sy, 14, slot);
       // Push nearby mesh nodes outward
       for (const n of nodes) {
-        const dx = n.x - (typeof x === 'number' ? x : getEntityAnchor().cx);
-        const dy = n.y - (typeof y === 'number' ? y : getEntityAnchor().cy);
+        const dx = n.x - sx;
+        const dy = n.y - sy;
         const dist = Math.hypot(dx, dy);
-        if (dist > 1 && dist < 240) {
-          const push = (1 - dist / 240) * 3.4;
+        if (dist > 1 && dist < 260) {
+          const push = (1 - dist / 260) * 4.2;
           n.vx += (dx / dist) * push;
           n.vy += (dy / dist) * push;
         }
       }
-      triggerAggroFlare(1.1);
+      triggerAggroFlare(1.25);
+    }
+
+    function handleStageTap(e) {
+      if (prefersReducedMotion) return;
+      const a = getEntityAnchor();
+      const x = e && typeof e.clientX === 'number' && e.clientX > 0 ? e.clientX : a.cx;
+      const y = e && typeof e.clientY === 'number' && e.clientY > 0 ? e.clientY : a.cy;
+      mouse.tx = x;
+      mouse.ty = y;
+      lastPointerActiveAt = performance.now();
+      spawnShockwave(x, y, 'p');
+      spawnShockwave(x, y, 's');
+      for (let i = 0; i < 16; i++) {
+        embers.push({
+          x: x + (Math.random() - 0.5) * 120,
+          y: y + (Math.random() - 0.3) * 70,
+          vx: (Math.random() - 0.5) * 2.0,
+          vy: -(Math.random() * 2.2 + 0.9),
+          r: Math.random() * 2.4 + 1.0,
+          life: 1.0,
+          slot: Math.random() > 0.4 ? 'p' : 'a'
+        });
+      }
+      if (embers.length > 80) embers = embers.slice(-80);
     }
 
     function triggerEntityPulse() {
@@ -3799,35 +4131,38 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       spawnShockwave(a.cx, a.cy, 'p');
       spawnShockwave(a.cx, a.cy, 's');
       // Burst extra embers upward
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 18; i++) {
         embers.push({
           x: a.cx + (Math.random() - 0.5) * 180,
           y: a.cy + (Math.random() - 0.3) * 90,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: -(Math.random() * 1.8 + 0.8),
-          r: Math.random() * 2.2 + 1.0,
+          vx: (Math.random() - 0.5) * 1.8,
+          vy: -(Math.random() * 2.2 + 0.9),
+          r: Math.random() * 2.4 + 1.0,
           life: 1.0,
           slot: Math.random() > 0.45 ? 'p' : 'a'
         });
       }
-      if (embers.length > 64) embers = embers.slice(-64);
+      if (embers.length > 80) embers = embers.slice(-80);
     }
 
-    const ENTITY_ALPHA = 0.86;
+    const ENTITY_ALPHA = 0.90;
     let currentEntity = 'DRAKE';
     let systorchEntity = 'PE_STRUCT';
 
-    function updateEntityHud() {
+    function updateEntityHud(animate = false) {
       const meta = ENTITY_META[currentEntity] || { label: currentEntity, sub: '// RING-0 ENTITY', dot: '#ff2a55' };
-      const nameEl = document.getElementById('hero-entity-name');
-      const subEl = document.getElementById('hero-entity-subtitle');
-      const dotEl = document.getElementById('hero-entity-dot');
-      if (nameEl) nameEl.textContent = meta.label;
-      if (subEl) subEl.textContent = meta.sub;
-      if (dotEl) {
+      document.querySelectorAll('[data-entity-name]').forEach((el) => {
+        if (animate) cyberDecodeText(el, meta.label, 240);
+        else el.textContent = meta.label;
+      });
+      document.querySelectorAll('[data-entity-sub]').forEach((el) => {
+        if (animate) cyberDecodeText(el, meta.sub, 320);
+        else el.textContent = meta.sub;
+      });
+      document.querySelectorAll('[data-entity-dot]').forEach((dotEl) => {
         dotEl.style.backgroundColor = meta.dot;
         dotEl.style.boxShadow = `0 0 10px ${meta.dot}`;
-      }
+      });
 
       const mascotLabel = document.getElementById('systorch-entity-label');
       const mascotHex = document.getElementById('systorch-entity-hex');
@@ -3857,7 +4192,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       try {
         sessionStorage.setItem('os_ring0_prev_entity', currentEntity);
       } catch (_) {}
-      updateEntityHud();
+      updateEntityHud(!silent);
       triggerEntityPulse();
       drawBackgroundFrame(performance.now());
       if (!silent) {
@@ -3887,7 +4222,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       try {
         sessionStorage.setItem('os_ring0_prev_mascot', systorchEntity);
       } catch (_) {}
-      updateEntityHud();
+      updateEntityHud(false);
       drawMascotFrame(performance.now());
     }
 
@@ -3915,7 +4250,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         : SUB_ENTITY_KEYS;
       systorchEntity = mascotPool[Math.floor(Math.random() * mascotPool.length)];
 
-      updateEntityHud();
+      updateEntityHud(false);
 
       try {
         sessionStorage.setItem('os_ring0_prev_entity', currentEntity);
@@ -3930,19 +4265,33 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     window.addEventListener('mousemove', (e) => {
       mouse.tx = e.clientX;
       mouse.ty = e.clientY;
+      pushPointerTrail(e.clientX, e.clientY, false);
     });
+
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length > 0) {
+        const tx = e.touches[0].clientX;
+        const ty = e.touches[0].clientY;
+        mouse.tx = tx;
+        mouse.ty = ty;
+        pushPointerTrail(tx, ty, true);
+      }
+    }, { passive: true });
 
     window.addEventListener('touchmove', (e) => {
       if (e.touches && e.touches.length > 0) {
-        mouse.tx = e.touches[0].clientX;
-        mouse.ty = e.touches[0].clientY;
+        const tx = e.touches[0].clientX;
+        const ty = e.touches[0].clientY;
+        mouse.tx = tx;
+        mouse.ty = ty;
+        pushPointerTrail(tx, ty, true);
       }
     }, { passive: true });
 
     // Click empty background space to trigger an EMP shockwave & boss eye flare
     document.addEventListener('click', (e) => {
       if (prefersReducedMotion) return;
-      if (e.target && e.target.closest('a, button, input, textarea, select, label, summary, [role="dialog"], .dossier-sheet, #term-collapsible')) {
+      if (e.target && e.target.closest('a, button, input, textarea, select, label, summary, [role="dialog"], .dossier-sheet, #term-collapsible, #mobile-boss-stage, #desktop-boss-stage')) {
         return;
       }
       spawnShockwave(e.clientX, e.clientY, 's');
@@ -3961,64 +4310,128 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       'rep movsw'
     ];
 
+    const hexTokens = [
+      '0x4D5A', '0x0F05', '0x55AA', 'RING0', 'XOR', 'JMP', 'NOP', 'INT3', 'PEB', 'IAT', '0x7C00', 'RDTSC', '0xC000'
+    ];
+
     let nodes = [];
     let codeFloaters = [];
 
     function initScene() {
-      const nodeCount = Math.min(44, Math.max(14, Math.floor((cw * ch) / 28000)));
+      const nodeCount = Math.min(48, Math.max(18, Math.floor((cw * ch) / 24000)));
       nodes = [];
       for (let i = 0; i < nodeCount; i++) {
         nodes.push({
           x: Math.random() * cw,
           y: Math.random() * ch,
-          vx: (Math.random() - 0.5) * 0.32,
-          vy: (Math.random() - 0.5) * 0.32,
-          r: Math.random() * 1.4 + 0.8,
-          crimson: Math.random() > 0.65
+          vx: (Math.random() - 0.5) * 0.36,
+          vy: (Math.random() - 0.5) * 0.36,
+          r: Math.random() * 1.5 + 0.85,
+          crimson: Math.random() > 0.62
+        });
+      }
+
+      meshPackets = [];
+      const pktCount = cw >= 1024 ? 10 : 6;
+      for (let i = 0; i < pktCount; i++) {
+        meshPackets.push({
+          a: i % Math.max(1, nodes.length),
+          b: (i + 3) % Math.max(1, nodes.length),
+          t: Math.random(),
+          speed: 0.012 + Math.random() * 0.014,
+          slot: i % 2 === 0 ? 's' : 'p'
         });
       }
 
       codeFloaters = [];
-      const fCount = Math.min(9, Math.max(4, Math.floor(cw / 160)));
+      const fCount = Math.min(11, Math.max(5, Math.floor(cw / 135)));
       for (let i = 0; i < fCount; i++) {
         codeFloaters.push({
           text: opcodes[i % opcodes.length],
           x: Math.random() * cw,
           y: Math.random() * ch,
-          vy: -(Math.random() * 0.2 + 0.08),
-          a: Math.random() * 0.12 + 0.04
+          vy: -(Math.random() * 0.24 + 0.10),
+          a: Math.random() * 0.14 + 0.06
         });
       }
 
+      // Subtle vertical edge hex/opcode rain columns on both mobile and desktop
+      hexColumns = [];
+      const colPositions = cw >= 1024
+        ? [16, 76, cw - 122, cw - 62]
+        : [10, cw - 52];
+      colPositions.forEach((cxPos, idx) => {
+        hexColumns.push({
+          x: cxPos,
+          y: Math.random() * ch,
+          vy: 0.42 + (idx % 2) * 0.22,
+          len: cw >= 1024 ? 7 : 5,
+          seed: idx * 3
+        });
+      });
+
       embers = [];
-      for (let i = 0; i < 24; i++) {
+      const emberCount = cw >= 1024 ? 36 : 26;
+      for (let i = 0; i < emberCount; i++) {
         embers.push({
           x: cw * (cw >= 1024 ? 0.72 : 0.5) + (Math.random() - 0.5) * 320,
-          y: Math.random() * ch * 0.72,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: -(Math.random() * 0.65 + 0.25),
-          r: Math.random() * 1.7 + 0.7,
+          y: Math.random() * ch * 0.78,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: -(Math.random() * 0.75 + 0.30),
+          r: Math.random() * 1.9 + 0.75,
           life: Math.random(),
-          slot: Math.random() > 0.45 ? 'p' : 'a'
+          slot: Math.random() > 0.42 ? 'p' : 'a'
         });
       }
     }
 
-    function getEntityAnchor() {
-      const paraX = Math.max(-12, Math.min(12, ((mouse.x / Math.max(1, cw)) - 0.5) * 20));
-      const paraY = Math.max(-10, Math.min(10, ((mouse.y / Math.max(1, ch)) - 0.5) * 16));
+    function getEntityAnchor(time = performance.now()) {
+      const idleScan = (time - lastPointerActiveAt) > 2200;
       const scrollRatio = Math.min(1, Math.max(0, (window.scrollY || 0) / Math.max(360, ch * 0.65)));
-      // On desktop, frame the full boss (horns, wings, jaw) cleanly inside the unobstructed right showcase column
-      const baseX = cw >= 1024
-        ? cw * (0.71 - scrollRatio * 0.21)
-        : cw * 0.50;
-      const baseY = cw >= 1024
-        ? Math.min(ch * 0.32, 286) + scrollRatio * 96
-        : Math.min(ch * 0.30, 240);
+
+      if (cw < 1024) {
+        // Mobile / Tablet: pin pixel-perfectly inside #mobile-boss-stage while visible, then glide to center
+        const stageEl = document.getElementById('mobile-boss-stage');
+        const rect = stageEl ? stageEl.getBoundingClientRect() : null;
+        const stageVisible = rect && rect.width > 0 && rect.bottom > 56;
+        let baseX = cw * 0.50;
+        let baseY = ch * 0.44;
+        let scale = Math.min(cw, ch) * 0.00148;
+
+        if (stageVisible) {
+          const blend = Math.min(1, Math.max(0, (rect.bottom - 56) / Math.max(120, rect.height * 0.65)));
+          const stageCx = rect.left + rect.width * 0.5;
+          const stageCy = rect.top + rect.height * 0.59;
+          const stageScale = Math.min(rect.width, rect.height) * 0.00188;
+          baseX = cw * 0.50 * (1 - blend) + stageCx * blend;
+          baseY = (ch * 0.44) * (1 - blend) + stageCy * blend;
+          scale = scale * (1 - blend) + stageScale * blend;
+        }
+
+        const autoX = Math.sin(time * 0.0015) * 7.5;
+        const autoY = Math.cos(time * 0.0012) * 5.0;
+        const paraX = idleScan ? autoX : Math.max(-10, Math.min(10, ((mouse.x / Math.max(1, cw)) - 0.5) * 18));
+        const paraY = idleScan ? autoY : Math.max(-8, Math.min(8, ((mouse.y / Math.max(1, ch)) - 0.5) * 14));
+        const cx = baseX + paraX;
+        const cy = baseY + paraY;
+        const lookTargetX = idleScan ? cx + Math.sin(time * 0.0016) * 85 : mouse.x;
+        const lookTargetY = idleScan ? cy + Math.cos(time * 0.0012) * 48 : mouse.y;
+        return { cx, cy, scale, lookTargetX, lookTargetY, isBg: true };
+      }
+
+      // Desktop: frame the full boss cleanly inside the unobstructed right showcase column, gliding center on scroll
+      const autoX = Math.sin(time * 0.0013) * 6;
+      const autoY = Math.cos(time * 0.0011) * 4;
+      const paraX = idleScan ? autoX : Math.max(-14, Math.min(14, ((mouse.x / Math.max(1, cw)) - 0.5) * 24));
+      const paraY = idleScan ? autoY : Math.max(-11, Math.min(11, ((mouse.y / Math.max(1, ch)) - 0.5) * 18));
+      const baseX = cw * (0.71 - scrollRatio * 0.21);
+      const baseY = Math.min(ch * 0.32, 286) + scrollRatio * 104;
       const cx = baseX + paraX;
       const cy = baseY + paraY;
-      const scale = Math.min(cw, ch) * (cw >= 1024 ? 0.00126 : 0.00155);
-      return { cx, cy, scale, lookTargetX: mouse.x, lookTargetY: mouse.y, isBg: true };
+      const scale = Math.min(cw, ch) * 0.00126;
+      const lookTargetX = idleScan ? cx + Math.sin(time * 0.0014) * 90 : mouse.x;
+      const lookTargetY = idleScan ? cy + Math.cos(time * 0.0011) * 50 : mouse.y;
+      return { cx, cy, scale, lookTargetX, lookTargetY, isBg: true };
     }
 
     function getMascotAnchor(time = performance.now()) {
@@ -5239,13 +5652,36 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         c.quadraticCurveTo(158, 56, 118, 66);
         c.stroke();
 
-        // Wing-Tip Energy Nodes
-        [[148, -142 - wingLift * 0.6], [286, -98 - wingLift], [268, 36 - wingLift * 0.2]].forEach(([wx, wy]) => {
+        // Wing-Tip Energy Nodes + Crackling Plasma Arcs
+        const wingPts = [[148, -142 - wingLift * 0.6], [286, -98 - wingLift], [268, 36 - wingLift * 0.2]];
+        wingPts.forEach(([wx, wy]) => {
           c.fillStyle = themeRgba('a', Math.min(1, baseAlpha * 1.8));
           c.beginPath();
-          c.arc(wx, wy, 3.2, 0, Math.PI * 2);
+          c.arc(wx, wy, 3.4, 0, Math.PI * 2);
           c.fill();
         });
+
+        const arcPulse = Math.sin(time * 0.0085 + dir * 2.1);
+        if (arcPulse > 0.35 || flare > 0.25) {
+          const arcAlpha = Math.min(0.92, (arcPulse > 0.35 ? (arcPulse - 0.35) * 1.3 : 0) + flare * 0.65);
+          c.save();
+          c.strokeStyle = themeRgba('s', arcAlpha);
+          c.shadowColor = themeRgba('s', 0.9);
+          c.shadowBlur = 10;
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(wingPts[0][0], wingPts[0][1]);
+          const midX1 = (wingPts[0][0] + wingPts[1][0]) * 0.5 + Math.sin(time * 0.03) * 12;
+          const midY1 = (wingPts[0][1] + wingPts[1][1]) * 0.5 + Math.cos(time * 0.025) * 10;
+          c.lineTo(midX1, midY1);
+          c.lineTo(wingPts[1][0], wingPts[1][1]);
+          const midX2 = (wingPts[1][0] + wingPts[2][0]) * 0.5 + Math.cos(time * 0.034) * 14;
+          const midY2 = (wingPts[1][1] + wingPts[2][1]) * 0.5 + Math.sin(time * 0.028) * 10;
+          c.lineTo(midX2, midY2);
+          c.lineTo(wingPts[2][0], wingPts[2][1]);
+          c.stroke();
+          c.restore();
+        }
 
         // Swept-Back Curved Cyber-Horns (Primary + Lower Cheek Horn)
         c.fillStyle = '#070a11';
@@ -5282,15 +5718,43 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         c.restore();
       });
 
-      // Glowing Plasma Throat Reactor Core Behind Hinged Jaw
-      const throatGrad = c.createRadialGradient(0, 74 + jawDrop * 0.4, 4, 0, 74 + jawDrop * 0.4, 58 + flare * 20);
-      throatGrad.addColorStop(0, themeRgba('a', Math.min(1, 0.78 + flare * 0.25)));
-      throatGrad.addColorStop(0.45, themeRgba('p', Math.min(0.9, 0.55 + flare * 0.25)));
+      // Glowing Plasma Throat Reactor Core & Exhaling Breath Plume
+      const breathWave = Math.min(1, Math.max(0, (Math.sin(time * 0.0022) - 0.1) / 0.9) + flare * 0.85);
+      const throatY = 74 + jawDrop * 0.4;
+      const throatGrad = c.createRadialGradient(0, throatY, 4, 0, throatY, 62 + flare * 24 + breathWave * 18);
+      throatGrad.addColorStop(0, themeRgba('a', Math.min(1, 0.82 + flare * 0.25)));
+      throatGrad.addColorStop(0.45, themeRgba('p', Math.min(0.95, 0.58 + breathWave * 0.3)));
       throatGrad.addColorStop(1, 'rgba(5, 6, 8, 0)');
       c.fillStyle = throatGrad;
       c.beginPath();
-      c.arc(0, 74 + jawDrop * 0.4, 58 + flare * 20, 0, Math.PI * 2);
+      c.arc(0, throatY, 62 + flare * 24 + breathWave * 18, 0, Math.PI * 2);
       c.fill();
+
+      if (breathWave > 0.08) {
+        const coneLen = 115 + breathWave * 95;
+        const coneW = 28 + breathWave * 42;
+        const breathGrad = c.createLinearGradient(0, throatY + 12, 0, throatY + coneLen);
+        breathGrad.addColorStop(0, themeRgba('a', Math.min(0.85, breathWave * 0.72)));
+        breathGrad.addColorStop(0.38, themeRgba('p', Math.min(0.65, breathWave * 0.52)));
+        breathGrad.addColorStop(1, 'rgba(5, 6, 8, 0)');
+        c.save();
+        c.fillStyle = breathGrad;
+        c.beginPath();
+        c.moveTo(-14, throatY + 12);
+        c.quadraticCurveTo(-coneW * 0.7, throatY + coneLen * 0.62, -coneW, throatY + coneLen);
+        c.lineTo(coneW, throatY + coneLen);
+        c.quadraticCurveTo(coneW * 0.7, throatY + coneLen * 0.62, 14, throatY + 12);
+        c.closePath();
+        c.fill();
+        // Hot inner core stream
+        c.strokeStyle = themeRgba('a', Math.min(0.9, breathWave * 0.75));
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.moveTo(0, throatY + 10);
+        c.quadraticCurveTo(Math.sin(time * 0.015) * 9, throatY + coneLen * 0.45, Math.sin(time * 0.011) * 14, throatY + coneLen * 0.85);
+        c.stroke();
+        c.restore();
+      }
 
       // Articulated Lower Mandible & Metallic Fangs
       c.save();
@@ -5457,8 +5921,41 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       }
       c.restore();
 
-      // Floating Golden Solar Diamond Crest Between Tall Ears
+      // Floating Golden Solar Diamond Crest + Pulsing Solar Rays & Rising Runes
       const sunY = -172 + Math.sin(time * 0.003) * 5;
+      const rayPulse = 0.55 + Math.sin(time * 0.004) * 0.35 + flare * 0.45;
+      c.save();
+      c.translate(0, sunY);
+      for (let r = 0; r < 8; r++) {
+        const ra = (r * Math.PI) / 4 + time * 0.0007;
+        const rLen = (r % 2 === 0 ? 74 : 52) + rayPulse * 24;
+        const rayGrad = c.createLinearGradient(0, 0, Math.cos(ra) * rLen, Math.sin(ra) * rLen);
+        rayGrad.addColorStop(0, themeRgba('a', Math.min(0.8, 0.38 * rayPulse)));
+        rayGrad.addColorStop(1, 'rgba(5, 6, 8, 0)');
+        c.strokeStyle = rayGrad;
+        c.lineWidth = r % 2 === 0 ? 2.2 : 1.3;
+        c.beginPath();
+        c.moveTo(Math.cos(ra) * 14, Math.sin(ra) * 14);
+        c.lineTo(Math.cos(ra) * rLen, Math.sin(ra) * rLen);
+        c.stroke();
+      }
+      c.restore();
+
+      // Rising Golden Runes Around Halo
+      const anubisGlyphs = ['☥', '◈', '0x0', '⟁', '☥', '◈'];
+      c.save();
+      c.font = 'bold 12px "JetBrains Mono", monospace';
+      c.textAlign = 'center';
+      for (let g = 0; g < 6; g++) {
+        const phase = ((time * 0.00038 + g * 0.167) % 1);
+        const gx = Math.sin(g * 2.1 + time * 0.001) * 135;
+        const gy = 110 - phase * 290;
+        const ga = Math.sin(phase * Math.PI) * (0.55 + flare * 0.35);
+        c.fillStyle = g % 2 === 0 ? themeRgba('a', ga) : themeRgba('s', ga * 0.85);
+        c.fillText(anubisGlyphs[g], gx, gy);
+      }
+      c.restore();
+
       c.shadowColor = themeRgba('a', 0.85);
       c.shadowBlur = 22 + flare * 12;
       c.fillStyle = themeRgba('a', 0.24);
@@ -5650,6 +6147,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       c.restore();
 
       // 10 Multi-Segment Coiled Kinematic Mechanical Serpents (5 Left, 5 Right)
+      const sideTips = { '-1': [], '1': [] };
       [-1, 1].forEach((dir) => {
         const serpentConfigs = [
           { baseA: -1.32, len: 185, amp: 26, freq: 2.3, phase: 0.4, slot: 'p' },
@@ -5706,6 +6204,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
 
           // Armored Mechanical Viper Head + Forked Tongue
           const tip = pts[steps];
+          sideTips[String(dir)].push(tip);
           const prev = pts[steps - 1];
           const ang = Math.atan2(tip[1] - prev[1], tip[0] - prev[0]);
           c.save();
@@ -5748,6 +6247,32 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
 
           c.restore();
         });
+      });
+
+      // Crackling Electric Arcs Jumping Between Adjacent Viper Heads
+      [-1, 1].forEach((dir) => {
+        const list = sideTips[String(dir)];
+        for (let i = 0; i < list.length - 1; i++) {
+          const snap = Math.sin(time * 0.009 + i * 2.3 + dir * 1.7);
+          if (snap > 0.42 || flare > 0.25) {
+            const p1 = list[i];
+            const p2 = list[i + 1];
+            const mx = (p1[0] + p2[0]) * 0.5 + Math.sin(time * 0.04 + i) * 14;
+            const my = (p1[1] + p2[1]) * 0.5 + Math.cos(time * 0.036 + i) * 14;
+            const a = Math.min(0.95, (snap > 0.42 ? (snap - 0.42) * 1.5 : 0) + flare * 0.65);
+            c.save();
+            c.strokeStyle = i % 2 === 0 ? themeRgba('s', a) : themeRgba('p', a);
+            c.shadowColor = i % 2 === 0 ? themeRgba('s', 0.9) : themeRgba('p', 0.9);
+            c.shadowBlur = 10;
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.moveTo(p1[0], p1[1]);
+            c.lineTo(mx, my);
+            c.lineTo(p2[0], p2[1]);
+            c.stroke();
+            c.restore();
+          }
+        }
       });
 
       // Sharp Armored Gorgon Cyber-Visor Mask
@@ -5868,17 +6393,35 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
           c.fill();
           c.stroke();
 
-          // Inner neon quill vein
+          // Inner neon quill vein + traveling plasma spark
           c.strokeStyle = themeRgba(f.slot, baseAlpha * 0.85);
           c.lineWidth = 1.1;
           c.beginPath();
           c.moveTo(f.x1 + dx * 0.12, f.y1 + dy * 0.12);
           c.lineTo(f.x2 - dx * 0.12, (f.y2 - lift) - dy * 0.12);
           c.stroke();
+
+          const pulseT = ((time * 0.0012 + idx * 0.17) % 1);
+          const px = f.x1 + dx * (0.14 + pulseT * 0.78);
+          const py = f.y1 + dy * (0.14 + pulseT * 0.78);
+          c.fillStyle = themeRgba('a', Math.min(1, 0.7 + flare * 0.3));
+          c.beginPath();
+          c.arc(px, py, 2.6 + flare * 1.1, 0, Math.PI * 2);
+          c.fill();
         });
 
         c.restore();
       });
+
+      // Rising Golden-Crimson Phoenix Thermal Updraft Aura
+      const thermalGrad = c.createRadialGradient(0, 12, 12, 0, 12, 148 + flare * 32);
+      thermalGrad.addColorStop(0, themeRgba('a', Math.min(0.45, 0.22 + flare * 0.2)));
+      thermalGrad.addColorStop(0.55, themeRgba('p', Math.min(0.28, 0.12 + flare * 0.15)));
+      thermalGrad.addColorStop(1, 'rgba(5, 6, 8, 0)');
+      c.fillStyle = thermalGrad;
+      c.beginPath();
+      c.arc(0, 12, 148 + flare * 32, 0, Math.PI * 2);
+      c.fill();
 
       // Armored Cyber-Raptor Shoulders, Torso & Tail Keel
       c.shadowColor = themeRgba('p', 0.55);
@@ -6062,6 +6605,28 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       };
 
       rings.forEach((r) => drawRingHalf(r, false));
+
+      // Sweeping Crimson/Cyan Laser-Scan Cone Radiating from Ring-0 Core
+      const scanAng = time * 0.0014;
+      c.save();
+      c.rotate(scanAng);
+      const beamGrad = c.createRadialGradient(0, 0, 18, 0, 0, 215 + flare * 30);
+      beamGrad.addColorStop(0, themeRgba('p', Math.min(0.65, 0.34 + flare * 0.28)));
+      beamGrad.addColorStop(0.55, themeRgba('s', Math.min(0.32, 0.14 + flare * 0.16)));
+      beamGrad.addColorStop(1, 'rgba(5, 6, 8, 0)');
+      c.fillStyle = beamGrad;
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.arc(0, 0, 215 + flare * 30, -0.24, 0.24);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = themeRgba('p', Math.min(0.85, 0.45 + flare * 0.35));
+      c.lineWidth = 1.4;
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.lineTo(210 + flare * 25, 0);
+      c.stroke();
+      c.restore();
 
       // Blazing Central Ring-0 Iris Core
       const coreGlow = c.createRadialGradient(0, 0, 8, 0, 0, 88 + flare * 24);
@@ -6272,34 +6837,59 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         entityAggro = 0;
       }
 
-      mouse.x += (mouse.tx - mouse.x) * 0.07;
-      mouse.y += (mouse.ty - mouse.y) * 0.07;
+      mouse.x += (mouse.tx - mouse.x) * 0.085;
+      mouse.y += (mouse.ty - mouse.y) * 0.085;
 
-      // Ambient radial cursor glow synced to active threat theme
-      const grad = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 350);
-      grad.addColorStop(0, themeRgba('s', 0.085));
-      grad.addColorStop(0.5, themeRgba('p', 0.045));
+      // Ambient radial cursor/touch glow synced to active threat theme
+      const grad = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 380);
+      grad.addColorStop(0, themeRgba('s', 0.11));
+      grad.addColorStop(0.45, themeRgba('p', 0.055));
       grad.addColorStop(1, 'rgba(5, 6, 8, 0)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, cw, ch);
 
-      const anchor = getEntityAnchor();
+      // Subtle Vertical Edge Hex/Opcode Telemetry Rain (pulses brighter on EMP/aggro)
+      ctx.save();
+      ctx.font = '10px "JetBrains Mono", monospace';
+      for (const col of hexColumns) {
+        if (!prefersReducedMotion) {
+          col.y += col.vy * (1 + entityAggro * 0.9);
+          if (col.y - col.len * 18 > ch + 20) {
+            col.y = -20;
+            col.seed = (col.seed + 5) % hexTokens.length;
+          }
+        }
+        for (let k = 0; k < col.len; k++) {
+          const ty = col.y - k * 18;
+          if (ty < -16 || ty > ch + 16) continue;
+          const fade = (1 - k / col.len);
+          const alpha = (0.09 + entityAggro * 0.16) * fade;
+          const tok = hexTokens[(col.seed + k + Math.floor(time * 0.0008)) % hexTokens.length];
+          ctx.fillStyle = k === 0
+            ? themeRgba('a', Math.min(0.75, alpha * 2.4))
+            : themeRgba('s', Math.min(0.45, alpha));
+          ctx.fillText(tok, col.x, ty);
+        }
+      }
+      ctx.restore();
+
+      const anchor = getEntityAnchor(time);
 
       // Rising Atmospheric Embers / Ash Sparks Around Hero Boss
       for (const em of embers) {
         if (!prefersReducedMotion) {
-          em.x += em.vx + Math.sin(time * 0.002 + em.y * 0.02) * 0.18;
-          em.y += em.vy * (1 + entityAggro * 0.8);
-          em.life -= 0.0045;
+          em.x += em.vx + Math.sin(time * 0.002 + em.y * 0.02) * 0.22;
+          em.y += em.vy * (1 + entityAggro * 0.85);
+          em.life -= 0.0042;
           if (em.life <= 0 || em.y < -20) {
-            em.x = anchor.cx + (Math.random() - 0.5) * 320;
-            em.y = anchor.cy + 120 + Math.random() * 80;
-            em.vx = (Math.random() - 0.5) * 0.45;
-            em.vy = -(Math.random() * 0.75 + 0.3);
-            em.life = 0.7 + Math.random() * 0.3;
+            em.x = anchor.cx + (Math.random() - 0.5) * (cw < 1024 ? 250 : 340);
+            em.y = anchor.cy + (cw < 1024 ? 95 : 130) + Math.random() * 80;
+            em.vx = (Math.random() - 0.5) * 0.5;
+            em.vy = -(Math.random() * 0.8 + 0.32);
+            em.life = 0.72 + Math.random() * 0.28;
           }
         }
-        ctx.fillStyle = themeRgba(em.slot, em.life * 0.58);
+        ctx.fillStyle = themeRgba(em.slot, em.life * 0.68);
         ctx.beginPath();
         ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
         ctx.fill();
@@ -6311,29 +6901,82 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         console.warn('Background entity render error:', currentEntity, err);
       }
 
-      // Expanding EMP Click Shockwaves
+      // Expanding Triple-Ring EMP Shockwaves
       for (let i = shockwaves.length - 1; i >= 0; i--) {
         const sw = shockwaves[i];
-        sw.r += (sw.maxR - sw.r) * 0.085 + 3.5;
-        sw.alpha *= 0.92;
+        sw.r += (sw.maxR - sw.r) * 0.088 + 3.8;
+        sw.alpha *= 0.925;
         if (sw.alpha < 0.02 || sw.r >= sw.maxR) {
           shockwaves.splice(i, 1);
           continue;
         }
         ctx.save();
+        // Outer luminous halo ring
+        ctx.strokeStyle = themeRgba(sw.slot, sw.alpha * 0.32);
+        ctx.lineWidth = 7.0;
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.r * 1.03, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Crisp primary ring
         ctx.strokeStyle = themeRgba(sw.slot, sw.alpha);
-        ctx.lineWidth = 2.0;
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.strokeStyle = themeRgba('a', sw.alpha * 0.45);
-        ctx.lineWidth = 1.0;
-        ctx.setLineDash([8, 8]);
+        // Inner dashed harmonic ring
+        ctx.strokeStyle = themeRgba('a', sw.alpha * 0.62);
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([8, 7]);
         ctx.beginPath();
-        ctx.arc(sw.x, sw.y, sw.r * 0.78, 0, Math.PI * 2);
+        ctx.arc(sw.x, sw.y, sw.r * 0.76, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
+      }
+
+      // Cursor & Touch Plasma Ribbon Trail
+      if (pointerTrail.length > 1) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (let i = 1; i < pointerTrail.length; i++) {
+          const p0 = pointerTrail[i - 1];
+          const p1 = pointerTrail[i];
+          const segAlpha = Math.min(p0.life, p1.life) * 0.55;
+          if (segAlpha <= 0.02) continue;
+          ctx.strokeStyle = themeRgba(p1.slot, segAlpha);
+          ctx.lineWidth = Math.max(0.8, (i / pointerTrail.length) * 3.4);
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      for (let i = pointerTrail.length - 1; i >= 0; i--) {
+        pointerTrail[i].life -= 0.045;
+        if (pointerTrail[i].life <= 0) pointerTrail.splice(i, 1);
+      }
+
+      // Radial EMP / Tap / Trail Sparks
+      for (let i = clickSparks.length - 1; i >= 0; i--) {
+        const sp = clickSparks[i];
+        if (!prefersReducedMotion) {
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.94;
+          sp.vy *= 0.94;
+          sp.life -= 0.028;
+        }
+        if (sp.life <= 0.02) {
+          clickSparks.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = themeRgba(sp.slot, sp.life * 0.9);
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * sp.life + 0.4, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       // Drifting Opcodes
@@ -6350,15 +6993,25 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         ctx.fillText(f.text, f.x, f.y);
       }
 
-      // Neural Mesh Nodes (dampened velocity after shockwave impulses)
+      // Neural Mesh Nodes (magnetic pointer deflection + dampened shockwave impulse)
+      const linkDist = cw < 1024 ? 115 : 138;
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (!prefersReducedMotion) {
+          // Subtle magnetic drift near pointer/touch
+          const mdx = n.x - mouse.x;
+          const mdy = n.y - mouse.y;
+          const mdist = Math.hypot(mdx, mdy);
+          if (mdist > 4 && mdist < 130 && (time - lastPointerActiveAt) < 1800) {
+            const rep = (1 - mdist / 130) * 0.14;
+            n.vx += (mdx / mdist) * rep;
+            n.vy += (mdy / mdist) * rep;
+          }
           n.x += n.vx;
           n.y += n.vy;
           // Gently relax shocked velocity back toward ambient drift
           const speed = Math.hypot(n.vx, n.vy);
-          if (speed > 0.42) {
+          if (speed > 0.46) {
             n.vx *= 0.96;
             n.vy *= 0.96;
           }
@@ -6368,27 +7021,60 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = n.crimson ? themeRgba('p', 0.45) : themeRgba('s', 0.38);
+        ctx.fillStyle = n.crimson ? themeRgba('p', 0.52) : themeRgba('s', 0.44);
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
           const n2 = nodes[j];
           const d = Math.hypot(n.x - n2.x, n.y - n2.y);
-          if (d < 130) {
+          if (d < linkDist) {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(n2.x, n2.y);
-            ctx.strokeStyle = themeRgba('s', (1 - d / 130) * 0.13);
-            ctx.lineWidth = 0.7;
+            ctx.strokeStyle = themeRgba('s', (1 - d / linkDist) * 0.17);
+            ctx.lineWidth = 0.75;
             ctx.stroke();
+          }
+        }
+      }
+
+      // Live Data Packets Racing Along Active Neural Mesh Edges
+      if (!prefersReducedMotion && nodes.length > 2) {
+        for (const pkt of meshPackets) {
+          const na = nodes[pkt.a];
+          const nb = nodes[pkt.b];
+          const dist = na && nb ? Math.hypot(na.x - nb.x, na.y - nb.y) : 999;
+          if (!na || !nb || dist > linkDist * 1.45 || pkt.t >= 1) {
+            // Re-target a connected neighbor pair
+            const startIdx = Math.floor(Math.random() * nodes.length);
+            let bestIdx = (startIdx + 1) % nodes.length;
+            let bestDist = Infinity;
+            for (let k = 0; k < nodes.length; k++) {
+              if (k === startIdx) continue;
+              const dd = Math.hypot(nodes[startIdx].x - nodes[k].x, nodes[startIdx].y - nodes[k].y);
+              if (dd < bestDist) {
+                bestDist = dd;
+                bestIdx = k;
+              }
+            }
+            pkt.a = startIdx;
+            pkt.b = bestIdx;
+            pkt.t = 0;
+          } else {
+            pkt.t += pkt.speed * (1 + entityAggro * 0.65);
+            const px = na.x + (nb.x - na.x) * pkt.t;
+            const py = na.y + (nb.y - na.y) * pkt.t;
+            ctx.fillStyle = themeRgba(pkt.slot, 0.85);
+            ctx.beginPath();
+            ctx.arc(px, py, 2.0, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
       }
     }
 
     function backgroundAnimationStep(time) {
-      const needsTransientFrame = shockwaves.length > 0 || entityAggro > 0.01 || aggroHold || isThemeTransitioning();
-      if (document.hidden || prefersReducedMotion || (!isHeroInView && !needsTransientFrame)) {
+      if (document.hidden || prefersReducedMotion) {
         bgRafId = null;
         return;
       }
@@ -6399,8 +7085,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     function startBackgroundLoop() {
       if (!ctx) return;
       drawBackgroundFrame(performance.now());
-      const needsTransientFrame = shockwaves.length > 0 || entityAggro > 0.01 || aggroHold || isThemeTransitioning();
-      if (prefersReducedMotion || document.hidden || (!isHeroInView && !needsTransientFrame) || bgRafId !== null) return;
+      if (prefersReducedMotion || document.hidden || bgRafId !== null) return;
       bgRafId = requestAnimationFrame(backgroundAnimationStep);
     }
 
@@ -6461,8 +7146,8 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         const heroObserver = new IntersectionObserver(
           (entries) => {
             isHeroInView = entries[0].isIntersecting;
-            if (isHeroInView) startBackgroundLoop();
-            else stopBackgroundLoop();
+            // Background canvas stays alive across all sections; ensure running if visible
+            if (!document.hidden && !prefersReducedMotion) startBackgroundLoop();
           },
           { threshold: 0 }
         );
@@ -7821,19 +8506,24 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
 
       const activeLabel = document.getElementById('file-look-active-label');
       if (activeLabel) {
+        let nextLabel = 'SHOWING ALL 8 BEHAVIOR-ADAPTIVE DOSSIER ARCHETYPES';
         if (category === 'latest' && latestArticle) {
           const dt = latestArticle.getAttribute('data-date') || '';
           const h3 = latestArticle.querySelector('h3');
           const shortTitle = h3 ? h3.textContent.split('—')[0].trim().toUpperCase() : latestMwType.toUpperCase();
-          activeLabel.textContent = `MOST RECENT (${dt}) // ${latestMwType.toUpperCase()} — ${shortTitle}`;
+          nextLabel = `MOST RECENT (${dt}) // ${latestMwType.toUpperCase()} — ${shortTitle}`;
         } else if (FILE_LOOK_LABELS[category]) {
-          activeLabel.textContent = FILE_LOOK_LABELS[category];
+          nextLabel = FILE_LOOK_LABELS[category];
         } else if (category === 'published') {
-          activeLabel.textContent = 'SHOWING PUBLISHED REPORTS (3) — NEWEST FIRST';
+          nextLabel = 'SHOWING PUBLISHED REPORTS (3) — NEWEST FIRST';
         } else if (category === 'pipeline') {
-          activeLabel.textContent = 'SHOWING ACTIVE LAB QUEUE (5 ARCHETYPES)';
+          nextLabel = 'SHOWING ACTIVE LAB QUEUE (5 ARCHETYPES)';
+        }
+        if (window._malwareFilterInitialized) {
+          cyberDecodeText(activeLabel, nextLabel, 240);
         } else {
-          activeLabel.textContent = 'SHOWING ALL 8 BEHAVIOR-ADAPTIVE DOSSIER ARCHETYPES';
+          activeLabel.textContent = nextLabel;
+          window._malwareFilterInitialized = true;
         }
       }
 
@@ -7847,6 +8537,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       requestAnimationFrame(() => {
         resumeVisibleSpecimenLoops();
         inkVisibleStamps();
+        if (typeof revealVisibleCyberCards === 'function') revealVisibleCyberCards();
       });
     }
 
@@ -8014,27 +8705,128 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       obs.observe(chart);
     })();
 
-    // Scroll-reactive dimming keeps the cybernetic boss vivid in the hero & readable below
+    // Cyber Scroll-Reveal Materialization (Works on Mobile & PC, zero stuck-hidden risk)
+    function revealVisibleCyberCards() {
+      document.querySelectorAll('.cyber-reveal:not(.is-revealed)').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0 && rect.top <= window.innerHeight * 1.05 && rect.bottom >= -40) {
+          el.classList.add('is-revealed');
+        }
+      });
+    }
+
+    (function initCyberReveals() {
+      const targets = document.querySelectorAll(
+        '.dossier-jacket, #systorch .rounded-xl, #crackmes .crackme-desk-wrap, #credentials .rounded-xl'
+      );
+      if (!targets.length) return;
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.04, rootMargin: '0px 0px -12px 0px' }
+      );
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        el.classList.add('cyber-reveal');
+        if (rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight * 0.96) {
+          el.classList.add('is-revealed');
+        } else {
+          obs.observe(el);
+        }
+      });
+    })();
+
+    // MITRE ATT&CK Heat-Bar Animated Fill & Shimmer Observer
+    (function initMitreHeatBars() {
+      const bars = document.querySelectorAll('.mitre-heat-fill');
+      if (!bars.length) return;
+      let triggered = false;
+      function activateAll() {
+        if (triggered) return;
+        triggered = true;
+        bars.forEach((bar, idx) => {
+          setTimeout(() => bar.classList.add('heat-live'), prefersReducedMotion ? 0 : idx * 75);
+        });
+      }
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        activateAll();
+        return;
+      }
+      const container = bars[0].closest('.rounded-xl') || bars[0];
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            activateAll();
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      obs.observe(container);
+    })();
+
+    // Scroll-Reactive Canvas Opacity, Neon Laser Progress Bar & Active Nav Scroll-Spy
     (function initCanvasScrollDim() {
       const canvas = document.getElementById('entity-canvas');
-      if (!canvas) return;
+      const laserBar = document.getElementById('scroll-laser-bar');
+      const navLinks = document.querySelectorAll('[data-nav-target]');
+      const trackedSections = ['malware', 'systorch', 'crackmes', 'credentials']
+        .map((id) => ({ id, el: document.getElementById(id) }))
+        .filter((s) => s.el);
       let ticking = false;
-      function updateDim() {
+
+      function updateScrollTelemetry() {
         const y = window.scrollY || 0;
         const heroH = Math.max(420, window.innerHeight * 0.72);
         const progress = Math.min(1, Math.max(0, y / heroH));
-        // 0.92 opacity in hero -> smoothly dims to 0.24 while reading lower sections
-        const targetOpacity = (0.92 - progress * 0.68).toFixed(3);
-        canvas.style.opacity = targetOpacity;
+        // 0.98 opacity in hero -> stays vividly alive at 0.42 (mobile) / 0.38 (desktop) below
+        if (canvas) {
+          const minOpacity = window.innerWidth < 1024 ? 0.42 : 0.38;
+          const targetOpacity = (0.98 - progress * (0.98 - minOpacity)).toFixed(3);
+          canvas.style.opacity = targetOpacity;
+        }
+
+        // Scroll-Progress Neon Laser Bar
+        if (laserBar) {
+          const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.min(100, Math.max(0, (y / docH) * 100));
+          laserBar.style.width = `${pct.toFixed(2)}%`;
+        }
+
+        // Active Nav Scroll-Spy (Desktop + Mobile Jump Bar)
+        let activeId = '';
+        const spyOffset = window.innerHeight * 0.34;
+        for (const sec of trackedSections) {
+          const rect = sec.el.getBoundingClientRect();
+          if (rect.top <= spyOffset && rect.bottom > 100) {
+            activeId = sec.id;
+          }
+        }
+        navLinks.forEach((link) => {
+          const match = activeId && link.getAttribute('data-nav-target') === activeId;
+          link.classList.toggle('nav-link-active', Boolean(match));
+        });
+
+        // Safety catch for newly scrolled cyber-reveal cards
+        revealVisibleCyberCards();
         ticking = false;
       }
+
       window.addEventListener('scroll', () => {
         if (!ticking) {
           ticking = true;
-          requestAnimationFrame(updateDim);
+          requestAnimationFrame(updateScrollTelemetry);
         }
       }, { passive: true });
-      updateDim();
+      window.addEventListener('resize', updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
     })();
 
     function showSystorchSlide(idx) {
