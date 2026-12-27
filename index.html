@@ -871,17 +871,16 @@
       background: #18181b;
     }
 
-    /* Asymmetric Scrim: readable dark backing under text while keeping Boss Stage vivid */
+    /* Seamless Ambient Scrim: keeps text crisp while letting full-bleed background art glow through */
     .hero-scrim {
-      background:
-        linear-gradient(180deg, rgba(5, 6, 8, 0.04) 0%, rgba(5, 6, 8, 0.08) 34%, rgba(5, 6, 8, 0.56) 58%, rgba(5, 6, 8, 0.68) 100%);
+      background: radial-gradient(ellipse 92% 70% at 50% 38%, rgba(5, 6, 8, 0.22) 0%, rgba(5, 6, 8, 0.36) 58%, rgba(5, 6, 8, 0.62) 100%);
     }
 
     @media (min-width: 1024px) {
       .hero-scrim {
         background:
-          linear-gradient(90deg, rgba(5, 6, 8, 0.72) 0%, rgba(5, 6, 8, 0.48) 44%, rgba(5, 6, 8, 0.05) 72%, rgba(5, 6, 8, 0.22) 100%),
-          radial-gradient(ellipse 65% 65% at 72% 35%, rgba(5, 6, 8, 0) 0%, rgba(5, 6, 8, 0.44) 100%);
+          linear-gradient(90deg, rgba(5, 6, 8, 0.62) 0%, rgba(5, 6, 8, 0.36) 46%, rgba(5, 6, 8, 0.06) 72%, rgba(5, 6, 8, 0.22) 100%),
+          radial-gradient(ellipse 70% 70% at 68% 40%, rgba(5, 6, 8, 0) 0%, rgba(5, 6, 8, 0.44) 100%);
       }
     }
 
@@ -1134,80 +1133,13 @@
     <!-- ===================================================================== -->
     <!-- HERO SECTION                                                          -->
     <!-- ===================================================================== -->
-    <section id="hero-section" class="pt-4 pb-12 sm:pt-8 sm:pb-16 lg:py-20">
-      <!-- Dedicated Mobile / Tablet Full-Brightness Boss Stage + Switcher (Visible < 1024px) -->
-      <div class="lg:hidden mb-6 space-y-2.5">
-        <div
-          id="mobile-boss-stage"
-          onclick="handleStageTap(event)"
-          role="button"
-          tabindex="0"
-          aria-label="Interactive Cybernetic Boss Stage — tap to fire EMP pulse"
-          class="relative h-[250px] sm:h-[290px] w-full rounded-2xl bg-transparent border border-white/10 overflow-hidden cursor-pointer select-none active:scale-[0.995] transition-transform"
-        >
-          <!-- Animated Corner Reticle Brackets -->
-          <span aria-hidden="true" class="stage-corner-glow pointer-events-none absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-cyanx/80 rounded-tl-sm"></span>
-          <span aria-hidden="true" class="stage-corner-glow pointer-events-none absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-crimson/80 rounded-tr-sm"></span>
-          <span aria-hidden="true" class="stage-corner-glow pointer-events-none absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-crimson/80 rounded-bl-sm"></span>
-          <span aria-hidden="true" class="stage-corner-glow pointer-events-none absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-cyanx/80 rounded-br-sm"></span>
-
-          <div class="relative z-10 flex items-center justify-between px-3.5 pt-2.5 font-mono text-[10px] tracking-widest pointer-events-none">
-            <span class="inline-flex items-center gap-1.5 text-slate-300/90 bg-obsidian/55 px-2 py-0.5 rounded border border-white/10 backdrop-blur-[2px]">
-              <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
-              RING0_STAGE // LIVE
-            </span>
-            <span class="text-cyanx/90 bg-obsidian/55 px-2 py-0.5 rounded border border-cyanx/25 backdrop-blur-[2px]">
-              TAP :: EMP_PULSE
-            </span>
-          </div>
-        </div>
-
-        <!-- Mobile Boss Switcher HUD Pill (Directly beneath mobile stage) -->
-        <div class="neon-sheen rounded-xl bg-[#080b12]/90 border border-white/12 px-3 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] shadow-[0_8px_24px_rgba(0,0,0,0.55)]">
-          <div class="flex items-center gap-2 min-w-0">
-            <span data-entity-dot class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#ff2a55] shrink-0"></span>
-            <span class="text-slate-400 shrink-0">BOSS:</span>
-            <span data-entity-name class="text-white font-extrabold tracking-wider">DRAKE</span>
-            <span data-entity-sub class="text-cyanx/85 hidden sm:inline truncate">// GHIDRA CYBER-DRAGON</span>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0 font-bold">
-            <button
-              type="button"
-              onclick="cycleHeroEntity(-1)"
-              title="Previous cybernetic entity"
-              aria-label="Previous cybernetic entity"
-              class="px-2 py-1 rounded bg-card hover:bg-slate-800 border border-white/10 hover:border-cyanx text-slate-300 hover:text-cyanx transition-colors"
-            >◀</button>
-            <button
-              type="button"
-              onclick="randomizeHeroEntity()"
-              title="Random cybernetic entity"
-              aria-label="Random cybernetic entity"
-              class="px-2 py-1 rounded bg-card hover:bg-slate-800 border border-white/10 hover:border-amberx text-slate-300 hover:text-amberx transition-colors"
-            >↻</button>
-            <button
-              type="button"
-              onclick="cycleHeroEntity(1)"
-              title="Next cybernetic entity"
-              aria-label="Next cybernetic entity"
-              class="px-2 py-1 rounded bg-card hover:bg-slate-800 border border-white/10 hover:border-cyanx text-slate-300 hover:text-cyanx transition-colors"
-            >▶</button>
-            <button
-              type="button"
-              onclick="triggerEntityPulse()"
-              title="Trigger EMP shockwave & boss flare"
-              class="pulse-btn-alive px-2.5 py-1 rounded bg-crimson/15 hover:bg-crimson/30 border border-crimson/45 text-crimson transition-colors"
-            >⚡ PULSE</button>
-          </div>
-        </div>
-      </div>
-
+    <section id="hero-section" class="py-10 sm:py-16 lg:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
         <!-- Left Column (6 cols): Recruiter Identity & CTA Bar -->
         <div class="lg:col-span-6 space-y-5">
           <!-- Unified Single Telemetry Strip -->
-          <div class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3 py-1.5 rounded-md bg-[#0a0e16]/90 border border-white/12 font-mono text-[11px] font-semibold">
+          <div class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3 py-1.5 rounded-md bg-[#0a0e16]/72 backdrop-blur-md border border-white/12 font-mono text-[11px] font-semibold">
             <span class="inline-flex items-center gap-1.5 text-cyanx">
               <span class="w-2 h-2 rounded-full bg-cyanx animate-pulse"></span>
               CAIRO UNIVERSITY CS // CYBERSECURITY '28
@@ -1228,21 +1160,21 @@
             <h1
               id="hero-title"
               data-text="OmarRing0 // OMAR SALAH"
-              class="glitch-hero font-mono text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]"
+              class="glitch-hero font-mono text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] drop-shadow-[0_2px_18px_rgba(0,0,0,0.85)]"
             >
               OmarRing0 // OMAR SALAH
             </h1>
-            <div class="font-mono text-base sm:text-lg text-slate-300 font-semibold">
+            <div class="font-mono text-base sm:text-lg text-slate-200 font-semibold drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
               Malware Analyst <span class="text-crimson mx-1">&amp;</span> Reverse Engineer
             </div>
           </div>
 
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p class="text-slate-200/95 text-sm sm:text-base leading-relaxed drop-shadow-[0_1px_10px_rgba(0,0,0,0.85)]">
             Specializing in Windows PE malware triage, commercial protector unpacking (Themida, ElevenPack), Windows internals (PEB spoofing, UAC bypasses, boot-sector analysis), YARA detection engineering, and static analysis automation.
           </p>
 
           <!-- Plain-language summary for non-specialist visitors -->
-          <div class="rounded-lg bg-[#0a0e16]/92 border border-white/10 p-4 space-y-2 text-sm text-slate-300 leading-relaxed">
+          <div class="rounded-lg bg-[#0a0e16]/74 backdrop-blur-md border border-white/12 p-4 space-y-2 text-sm text-slate-300 leading-relaxed shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
             <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-amberx">Start here</div>
             <p>
               I reverse-engineer malicious Windows programs to find out what they do and how to detect them. My latest write-up dissects <strong>SimpleRemoter v1.3.9 (Gh0st RAT lineage)</strong> (KCP/UDP transport, in-memory plugin loader, and host beacon), alongside my <strong>MedusaLocker ransomware</strong> and <strong>MBR/GPT wiper</strong> breakdowns, all three with free YARA detection rules.
@@ -1254,10 +1186,10 @@
 
           <!-- Core Competency Tags -->
           <div class="flex flex-wrap gap-2 font-mono text-[11px] font-semibold">
-            <span class="px-2.5 py-1 rounded bg-[#0c1018]/95 border border-crimson/40 text-crimson">Malware Triage &amp; Unpacking</span>
-            <span class="px-2.5 py-1 rounded bg-[#0c1018]/95 border border-cyanx/40 text-cyanx">Windows Internals (PEB / UAC / Kernel)</span>
-            <span class="px-2.5 py-1 rounded bg-[#0c1018]/95 border border-amberx/40 text-amberx">YARA &amp; Detection Engineering</span>
-            <span class="px-2.5 py-1 rounded bg-[#0c1018]/95 border border-white/15 text-slate-200">C/C++ &amp; Python Automation</span>
+            <span class="px-2.5 py-1 rounded bg-[#0c1018]/76 backdrop-blur-sm border border-crimson/40 text-crimson">Malware Triage &amp; Unpacking</span>
+            <span class="px-2.5 py-1 rounded bg-[#0c1018]/76 backdrop-blur-sm border border-cyanx/40 text-cyanx">Windows Internals (PEB / UAC / Kernel)</span>
+            <span class="px-2.5 py-1 rounded bg-[#0c1018]/76 backdrop-blur-sm border border-amberx/40 text-amberx">YARA &amp; Detection Engineering</span>
+            <span class="px-2.5 py-1 rounded bg-[#0c1018]/76 backdrop-blur-sm border border-white/15 text-slate-200">C/C++ &amp; Python Automation</span>
           </div>
 
           <!-- Primary CTA Grid -->
@@ -1278,7 +1210,7 @@
               href="https://github.com/OmarRing0"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3.5 py-3 rounded-lg bg-[#0c1018]/90 hover:bg-panel border border-white/10 hover:border-cyanx text-slate-200 hover:text-cyanx text-center tracking-wider transition-colors whitespace-nowrap"
+              class="px-3.5 py-3 rounded-lg bg-[#0c1018]/74 backdrop-blur-sm hover:bg-panel border border-white/12 hover:border-cyanx text-slate-200 hover:text-cyanx text-center tracking-wider transition-colors whitespace-nowrap"
             >
               GITHUB // OmarRing0 ↗
             </a>
@@ -1286,14 +1218,14 @@
               href="https://www.linkedin.com/in/omarcy"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3.5 py-3 rounded-lg bg-[#0c1018]/90 hover:bg-panel border border-white/10 hover:border-crimson text-slate-200 hover:text-crimson text-center tracking-wider transition-colors whitespace-nowrap"
+              class="px-3.5 py-3 rounded-lg bg-[#0c1018]/74 backdrop-blur-sm hover:bg-panel border border-white/12 hover:border-crimson text-slate-200 hover:text-crimson text-center tracking-wider transition-colors whitespace-nowrap"
             >
               LINKEDIN // in/omarcy ↗
             </a>
             <a
               href="Omar_Salah_CV.pdf"
               download="Omar_Salah_CV.pdf"
-              class="sm:col-span-2 px-4 py-2.5 rounded-lg bg-amberx/10 hover:bg-amberx hover:text-obsidian border border-amberx/50 text-amberx text-center tracking-wider transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              class="sm:col-span-2 px-4 py-2.5 rounded-lg bg-amberx/10 backdrop-blur-sm hover:bg-amberx hover:text-obsidian border border-amberx/50 text-amberx text-center tracking-wider transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
             >
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M4 20h16" />
@@ -1303,65 +1235,13 @@
           </div>
         </div>
 
-        <!-- Right Column (6 cols): Unobstructed Boss Entity Stage + Switcher HUD + Docked Terminal -->
+        <!-- Right Column (6 cols): Open Atmospheric Negative Space Over Background Art + Docked Terminal -->
         <div class="lg:col-span-6 flex flex-col justify-between gap-4">
-          <!-- Unobstructed Showcase Negative Space Framing the Hero Cybernetic Boss (Desktop) -->
-          <div
-            id="desktop-boss-stage"
-            onclick="handleStageTap(event)"
-            class="hidden lg:flex flex-col justify-between min-h-[370px] cursor-crosshair select-none rounded-2xl"
-          >
-            <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-slate-400/85 px-1 pointer-events-none">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
-                RING0_STAGE // LIVE_VECTOR
-              </span>
-              <span id="hero-entity-coords" class="text-cyanx/75">CLICK_STAGE :: EMP_PULSE</span>
-            </div>
-          </div>
+          <div class="hidden lg:block min-h-[410px] pointer-events-none select-none" aria-hidden="true"></div>
 
-          <!-- Entity Boss Switcher HUD Pill (Desktop) -->
-          <div class="neon-sheen hidden lg:flex rounded-xl bg-[#080b12]/90 border border-white/12 px-3.5 py-2.5 flex-wrap items-center justify-between gap-2 font-mono text-[11px] shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="hero-entity-dot" data-entity-dot class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#ff2a55] shrink-0"></span>
-              <span class="text-slate-400 shrink-0">BOSS:</span>
-              <span id="hero-entity-name" data-entity-name class="text-white font-extrabold tracking-wider">DRAKE</span>
-              <span id="hero-entity-subtitle" data-entity-sub class="text-cyanx/85 hidden sm:inline truncate">// GHIDRA CYBER-DRAGON</span>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0 font-bold">
-              <button
-                type="button"
-                onclick="cycleHeroEntity(-1)"
-                title="Previous cybernetic entity"
-                aria-label="Previous cybernetic entity"
-                class="px-2 py-1 rounded bg-card hover:bg-slate-800 border border-white/10 hover:border-cyanx text-slate-300 hover:text-cyanx transition-colors"
-              >◀</button>
-              <button
-                type="button"
-                onclick="randomizeHeroEntity()"
-                title="Random cybernetic entity"
-                aria-label="Random cybernetic entity"
-                class="px-2 py-1 rounded bg-card hover:bg-slate-800 border border-white/10 hover:border-amberx text-slate-300 hover:text-amberx transition-colors"
-              >↻</button>
-              <button
-                type="button"
-                onclick="cycleHeroEntity(1)"
-                title="Next cybernetic entity"
-                aria-label="Next cybernetic entity"
-                class="px-2 py-1 rounded bg-card hover:bg-slate-800 border border-white/10 hover:border-cyanx text-slate-300 hover:text-cyanx transition-colors"
-              >▶</button>
-              <button
-                type="button"
-                onclick="triggerEntityPulse()"
-                title="Trigger EMP shockwave & boss flare"
-                class="pulse-btn-alive px-2.5 py-1 rounded bg-crimson/15 hover:bg-crimson/30 border border-crimson/45 text-crimson transition-colors"
-              >⚡ PULSE</button>
-            </div>
-          </div>
-
-          <!-- Interactive Terminal Drawer (Docked Cleanly Beneath Boss Stage) -->
-          <div class="rounded-xl bg-[#07090e]/92 border border-white/12 shadow-[0_12px_36px_rgba(0,0,0,0.65)] overflow-hidden">
-            <div class="px-4 py-3 bg-panel/95 flex items-center justify-between gap-2">
+          <!-- Interactive Terminal Drawer -->
+          <div class="rounded-xl bg-[#07090e]/78 backdrop-blur-md border border-white/12 shadow-[0_12px_36px_rgba(0,0,0,0.6)] overflow-hidden">
+            <div class="px-4 py-3 bg-panel/85 flex items-center justify-between gap-2">
               <button
                 type="button"
                 id="term-toggle-trigger"
@@ -4291,7 +4171,7 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
     // Click empty background space to trigger an EMP shockwave & boss eye flare
     document.addEventListener('click', (e) => {
       if (prefersReducedMotion) return;
-      if (e.target && e.target.closest('a, button, input, textarea, select, label, summary, [role="dialog"], .dossier-sheet, #term-collapsible, #mobile-boss-stage, #desktop-boss-stage')) {
+      if (e.target && e.target.closest('a, button, input, textarea, select, label, summary, [role="dialog"], .dossier-sheet, #term-collapsible')) {
         return;
       }
       spawnShockwave(e.clientX, e.clientY, 's');
@@ -4390,47 +4270,33 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
       const scrollRatio = Math.min(1, Math.max(0, (window.scrollY || 0) / Math.max(360, ch * 0.65)));
 
       if (cw < 1024) {
-        // Mobile / Tablet: pin pixel-perfectly inside #mobile-boss-stage while visible, then glide to center
-        const stageEl = document.getElementById('mobile-boss-stage');
-        const rect = stageEl ? stageEl.getBoundingClientRect() : null;
-        const stageVisible = rect && rect.width > 0 && rect.bottom > 56;
-        let baseX = cw * 0.50;
-        let baseY = ch * 0.44;
-        let scale = Math.min(cw, ch) * 0.00148;
-
-        if (stageVisible) {
-          const blend = Math.min(1, Math.max(0, (rect.bottom - 56) / Math.max(120, rect.height * 0.65)));
-          const stageCx = rect.left + rect.width * 0.5;
-          const stageCy = rect.top + rect.height * 0.59;
-          const stageScale = Math.min(rect.width, rect.height) * 0.00188;
-          baseX = cw * 0.50 * (1 - blend) + stageCx * blend;
-          baseY = (ch * 0.44) * (1 - blend) + stageCy * blend;
-          scale = scale * (1 - blend) + stageScale * blend;
-        }
-
-        const autoX = Math.sin(time * 0.0015) * 7.5;
-        const autoY = Math.cos(time * 0.0012) * 5.0;
-        const paraX = idleScan ? autoX : Math.max(-10, Math.min(10, ((mouse.x / Math.max(1, cw)) - 0.5) * 18));
-        const paraY = idleScan ? autoY : Math.max(-8, Math.min(8, ((mouse.y / Math.max(1, ch)) - 0.5) * 14));
+        // Mobile / Tablet: full-bleed monumental background presence embedded behind the entire viewport
+        const baseX = cw * 0.50;
+        const baseY = ch * (0.37 + scrollRatio * 0.11);
+        const scale = Math.min(cw, ch) * (0.00215 - scrollRatio * 0.00042);
+        const autoX = Math.sin(time * 0.0015) * 9.0;
+        const autoY = Math.cos(time * 0.0012) * 6.0;
+        const paraX = idleScan ? autoX : Math.max(-12, Math.min(12, ((mouse.x / Math.max(1, cw)) - 0.5) * 20));
+        const paraY = idleScan ? autoY : Math.max(-10, Math.min(10, ((mouse.y / Math.max(1, ch)) - 0.5) * 16));
         const cx = baseX + paraX;
         const cy = baseY + paraY;
-        const lookTargetX = idleScan ? cx + Math.sin(time * 0.0016) * 85 : mouse.x;
-        const lookTargetY = idleScan ? cy + Math.cos(time * 0.0012) * 48 : mouse.y;
+        const lookTargetX = idleScan ? cx + Math.sin(time * 0.0016) * 90 : mouse.x;
+        const lookTargetY = idleScan ? cy + Math.cos(time * 0.0012) * 52 : mouse.y;
         return { cx, cy, scale, lookTargetX, lookTargetY, isBg: true };
       }
 
-      // Desktop: frame the full boss cleanly inside the unobstructed right showcase column, gliding center on scroll
-      const autoX = Math.sin(time * 0.0013) * 6;
-      const autoY = Math.cos(time * 0.0011) * 4;
-      const paraX = idleScan ? autoX : Math.max(-14, Math.min(14, ((mouse.x / Math.max(1, cw)) - 0.5) * 24));
-      const paraY = idleScan ? autoY : Math.max(-11, Math.min(11, ((mouse.y / Math.max(1, ch)) - 0.5) * 18));
-      const baseX = cw * (0.71 - scrollRatio * 0.21);
-      const baseY = Math.min(ch * 0.32, 286) + scrollRatio * 104;
+      // Desktop: monumental full-bleed background presence behind the hero, gliding organically to center on scroll
+      const autoX = Math.sin(time * 0.0013) * 8;
+      const autoY = Math.cos(time * 0.0011) * 5;
+      const paraX = idleScan ? autoX : Math.max(-16, Math.min(16, ((mouse.x / Math.max(1, cw)) - 0.5) * 26));
+      const paraY = idleScan ? autoY : Math.max(-12, Math.min(12, ((mouse.y / Math.max(1, ch)) - 0.5) * 20));
+      const baseX = cw * (0.68 - scrollRatio * 0.18);
+      const baseY = Math.min(ch * 0.39, 345) + scrollRatio * 75;
       const cx = baseX + paraX;
       const cy = baseY + paraY;
-      const scale = Math.min(cw, ch) * 0.00126;
-      const lookTargetX = idleScan ? cx + Math.sin(time * 0.0014) * 90 : mouse.x;
-      const lookTargetY = idleScan ? cy + Math.cos(time * 0.0011) * 50 : mouse.y;
+      const scale = Math.min(cw, ch) * (0.00158 - scrollRatio * 0.00018);
+      const lookTargetX = idleScan ? cx + Math.sin(time * 0.0014) * 95 : mouse.x;
+      const lookTargetY = idleScan ? cy + Math.cos(time * 0.0011) * 54 : mouse.y;
       return { cx, cy, scale, lookTargetX, lookTargetY, isBg: true };
     }
 
@@ -8786,10 +8652,12 @@ TEMPORARLY. IF YOU DON'T CONTACT US WITHIN 72 HOURS, PRICE WILL BE HIGHER.</text
         const y = window.scrollY || 0;
         const heroH = Math.max(420, window.innerHeight * 0.72);
         const progress = Math.min(1, Math.max(0, y / heroH));
-        // 0.98 opacity in hero -> stays vividly alive at 0.42 (mobile) / 0.38 (desktop) below
+        // Vivid integrated presence in hero -> stays smoothly alive at 0.42 (mobile) / 0.38 (desktop) below
         if (canvas) {
-          const minOpacity = window.innerWidth < 1024 ? 0.42 : 0.38;
-          const targetOpacity = (0.98 - progress * (0.98 - minOpacity)).toFixed(3);
+          const isMobile = window.innerWidth < 1024;
+          const maxOpacity = isMobile ? 0.84 : 0.94;
+          const minOpacity = isMobile ? 0.42 : 0.38;
+          const targetOpacity = (maxOpacity - progress * (maxOpacity - minOpacity)).toFixed(3);
           canvas.style.opacity = targetOpacity;
         }
 
